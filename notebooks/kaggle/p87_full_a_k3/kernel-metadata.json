@@ -1,0 +1,13 @@
+{
+ "id": "farasatali/p87-full-a-k3",
+ "title": "p87-full-a-k3",
+ "code_file": "run.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}
