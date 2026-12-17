@@ -29,3 +29,27 @@ Derived by hand from the noisy-seed model of P87c: noisy distribution lambda p_i
 Statevector sizes limit Part 1 to N <= 20; the random-sign arm stops at 18; theta is not the hardware angle; no hardware data here.
 
 ## Results
+
+Run 2026-12-17: `experiments/p87f/run.py`, `experiments/p87f/part2_and_baseline.py`; summaries `results/p87f/summary.json`, `results/p87f/part2_baseline.json`; landscape arrays in ~/research-store/p87/p87f/. Validation passed: at N = 8 the Pauli-term exponential equals the exact exponential of the real form to 6e-17.
+
+Part 1 (P1 = probability that one sample is optimal; g = mean-energy gain in sd; P100 = probability that 100 samples or the pool contain an optimum):
+| N | arm | P1 | g | P100 |
+|---|---|---|---|---|
+| 16 | uniform | 0.00049 | 0 | 0.048 |
+| 16 | ideal circuit | 0.00374 | 0.65 | 0.31 |
+| 16 | random-sign circuit (3 draws) | 0.00090 (sd 0.00006) | -0.004 | n/a |
+| 16 | annealing | 0.043 | 1.28 | 0.988 |
+| 16 | diversity pool | n/a | -0.009 | 0.045 |
+| 18 | uniform | 0.00006 | 0 | 0.006 |
+| 18 | ideal circuit | 0.00078 | 0.66 | 0.075 |
+| 18 | random-sign circuit | 0.00012 (sd 0.00006) | 0.056 | n/a |
+| 18 | annealing | 0.0327 | 1.35 | 0.964 |
+| 18 | diversity pool | n/a | 0.001 | 0.005 |
+| 20 | uniform | 0.00001 | 0 | 0.0008 |
+| 20 | ideal circuit | 0.00020 | 0.64 | 0.019 |
+| 20 | annealing | 0.0015 | 1.39 | 0.139 |
+| 20 | diversity pool | n/a | 0.001 | 0.000 |
+- Signal rule: the ideal circuit exceeds the random-sign control at N = 16 (0.00374 against 0.00090, about 46 control sds) and N = 18 (0.00078 against 0.00012, about 11 sds; three draws, indicative). Annealing is 11.5, 42 and 7.5 times the ideal circuit's P1 at N = 16, 18, 20. The max-min Hamming pool of uniform candidates does no better than uniform sampling.
+Part 2: break-even cost ratio (quantum cost per sample over annealing cost per sample) = P1_ideal / P1_SA = 0.087, 0.024, 0.131 at N = 16, 18, 20, i.e. 56, 17 and 105 annealing proposals per circuit sample; consistent with the 13 to 130 range of Table 4 of the paper (different annealing sample counts). With the device loss lambda = exp(-c CZ) of P87c the break-even is lambda-weighted and is zero for all N >= 10 on today's device. The rule: a quantum seed wins at matched cost iff c_q / c_c < P1_u (1 + lambda (r - 1)) / P1_c.
+Part 3: share of annealing samples that are optimal 0.16% (N = 20), 0.08% (24), 0.035% (28), 0.0095% (32), 0.002% (36). Mean Hamming distance of the other samples to the nearest of the 8 symmetry images of an optimum: 6.8, 8.5, 10.2, 11.9, 13.6, against 7.0, 8.5, 10.3, 11.9, 13.8 for random sequences (simulation with 8 independent random images), and a correlation of the energy gap with the distance of -0.01 to 0.04. Annealing local minima are no closer to the optimum than random sequences, although their energies are far lower. The N = 36 estimate rests on 4 optimal samples (3 distinct optima).
+Departures: random-sign arm stops at N = 18 (as registered); the random-baseline uses independent random images, an approximation to the 8 dependent symmetry images.

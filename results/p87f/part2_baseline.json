@@ -1,0 +1,47 @@
+{
+ "breakeven": {
+  "16": {
+   "P1_ideal": 0.0037362790256712597,
+   "P1_sa": 0.043,
+   "ratio_q_over_c": 0.08689020989933163,
+   "cost_ratio_threshold": 0.08689020989933163,
+   "rho_star_proposals": 55.60973433557224
+  },
+  "18": {
+   "P1_ideal": 0.0007817092018238667,
+   "P1_sa": 0.0327,
+   "ratio_q_over_c": 0.0239054801780999,
+   "cost_ratio_threshold": 0.0239054801780999,
+   "rho_star_proposals": 17.211945728231925
+  },
+  "20": {
+   "P1_ideal": 0.00019615902045399028,
+   "P1_sa": 0.0015,
+   "ratio_q_over_c": 0.13077268030266018,
+   "cost_ratio_threshold": 0.13077268030266018,
+   "rho_star_proposals": 104.61814424212815
+  }
+ },
+ "random_distance_baseline": {
+  "20": {
+   "mean": 6.98515,
+   "median": 7.0
+  },
+  "24": {
+   "mean": 8.5494,
+   "median": 9.0
+  },
+  "28": {
+   "mean": 10.34335,
+   "median": 10.0
+  },
+  "32": {
+   "mean": 11.85435,
+   "median": 12.0
+  },
+  "36": {
+   "mean": 13.7706,
+   "median": 14.0
+  }
+ }
+}
