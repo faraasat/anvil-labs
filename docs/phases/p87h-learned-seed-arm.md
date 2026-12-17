@@ -28,7 +28,10 @@ Local CPU only (no cloud, no paid service, no hardware access). Estimate: model 
 Raw outputs (per-run table) go to ~/research-store/p87/p87h/ with a MANIFEST.tsv row if over 200 KB; summary to results/p87h/summary.json.
 
 ## Departures to log
-(none yet)
+- First sampler draft had a malformed context-update line; replaced before any data were drawn (no result seen). 8 local worker processes as registered; 3.4 core-hours used (60 units of 10 runs).
 
 ## Results
-(pending)
+Run 2026-12-17 on the local Mac, free CPU, no cloud and no hardware. Model: k = 6 chosen by held-out log-likelihood (-22.23 per sequence against -22.49 at k = 8 and worse for 10 to 14); trained on the lowest 2% of 1e5 annealing samples at each N = 22..32 (data cost 1.2e9 evaluations, one-time). Code: experiments/p87h/learned.py, run.py, analyze.py; summaries results/p87h/model.json, tier1.json, summary.json; raw per-run table ~/research-store/p87/p87h/raw.json (55 KB).
+Seed quality (2e5 model samples): P1 (Wilson 95%) at N=16 0.00068 [0.00057, 0.00080], N=18 0.00005 [0.00003, 0.00009], N=20 0.00001 [0.000003, 0.000036]; uniform 0.00049, 0.000061, 0.0000076; ideal circuit 0.0037, 0.00078, 0.00020; annealing 0.043, 0.033, 0.0015. Mean-energy gain g = -0.18, -0.18, -0.16 (worse than uniform). The model does not beat the circuit (intervals far below) and is at most 1.4 times uniform.
+TTS KM median (R / C-SA-DIV / L-DIV / L-1M): N=40 2.2e7 / 3.7e6 / 1.4e7 / 1.8e7; N=42 2.5e8 / 1.4e7 / 2.3e8 / 5.3e8; N=44 6.3e8 / 3.3e7 / 2.8e8 / 4.0e8. Ratio L-DIV/R: 0.65 [0.29, 1.49], 0.94 [0.15, 2.70], 0.44 [0.07, 1.66]: no effect resolved; L-1M/R 0.82, 2.16, 0.64, all intervals contain 1. L-DIV/C-SA-DIV: 3.8 [1.3, 748], 16.5 [1.3, 124], 8.4 [0.93, 36]: the learned pool is slower than the annealing pool at N=40 and 42 and unresolved at 44. Pool best sample optimal: 0 of 100 at every length for L arms (annealing 40%, 36%, 30%).
+Verdict: negative. The learned seed shortens nothing, does not beat the circuit and does not beat annealing. Single instance per length.
