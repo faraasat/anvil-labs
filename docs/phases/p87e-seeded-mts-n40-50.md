@@ -28,3 +28,17 @@ Once annealing seeds stop being optimal (P87d: from about N = 40), does a classi
 Cap 2e9 instead of 2e8; 10 replicates and 20 runs instead of 30 and 100; three arms instead of seven; N step of two.
 
 ## Results
+
+Run 2026-12-17 on Modal CPU (ephemeral app, stopped; no deployed app remains). 180 units finished (6 lengths x 3 arms x 10 replicates x 20 runs), results in `results/p87e/raw.json` and `summary.json`, analysis `experiments/p87e/analyze.py`. The first launch was stopped after 120 units; the second launch ran only the 60 missing units and kept the finished ones.
+
+Cost: 208,481 core-seconds measured by the runner (57.9 core-hours; preempted and restarted containers are not counted) at about 0.047 USD per core-hour, so about 2.7 USD plus memory; the Modal dashboard was not read, so the figure is an estimate, below the 10 USD cap. Wall time: 1710 s for the first launch's recorded part and 3834 s for the second.
+
+Medians of per-replicate median TTS, evaluations (bootstrap 95% interval), share of runs censored at 2e9:
+- R: N=40 1.75e7 (4%); 42 3.2e8 (35%); 44 9.0e8 (34%); 46 2.6e7 (14%); 48 2.0e9 (76%); 50 2.0e9 (58%).
+- C-SA-40N: 1.2e8 (7%); 1.1e9 (39%); 1.5e9 (33%); 1.1e9 (34%); 2.0e9 (83%); 2.0e9 (71%). Share of replicates whose seed is optimal: 0.3, 0.4, 0.1, 0.4, 0.1, 0.1.
+- C-RAND: 3.0e7 (3%); 4.2e8 (34%); 2.6e8 (30%); 3.9e7 (16%); 2.0e9 (79%); 2.0e9 (57%).
+- kappa over N=40-50: R 1.442 [1.318, 1.523]; C-RAND 1.407 [1.235, 1.511]; C-SA-40N 1.251 [0.882, 4.738]. All three are lower bounds (more than half the runs censored at N=48 and 50). Differences to R: C-RAND -0.035 [-0.223, 0.129]; C-SA-40N -0.191 [-0.540, 3.325].
+- Rule 3 (seed shortens the search if the upper limit of the seeded/R ratio is below 1): never met. Ratios C-SA-40N/R: 6.8, 3.4, 1.6, 43, 1.0, 1.0 with intervals that all contain 1 or exceed it; C-RAND/R: 1.7, 1.3, 0.29, 1.5, 1.0, 1.0, intervals contain 1.
+- Verdict: no seed effect resolved at any length; kappa differences not distinguishable from 0. Result is null and inconclusive: the TTS is heavy-tailed (per-replicate medians at one length differ by more than a factor of 100 between replicates), 10 replicates are too few, and the non-monotone medians (R at N=44 versus 46) show it.
+
+Departures: none from the registered design beyond those listed above. One observation outside the registered rules, not tested: the annealing seed fills the population with K copies of one sequence, and when that sequence is not optimal the search starts without diversity; ratios above 1 at N=40 to 46 are consistent with that but their intervals include 1.

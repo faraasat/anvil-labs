@@ -47,9 +47,13 @@ def unit(args):
 
 @app.local_entrypoint()
 def main():
-    units = [(N, a, r) for N in sorted(OPT, reverse=True) for a in ARMS for r in range(NREP)]
-    t0 = time.time(); done = []; core_s = 0.0
     out = os.path.join(here, "..", "..", "results", "p87e"); os.makedirs(out, exist_ok=True)
+    rawp = os.path.join(out, "raw.json")
+    done = json.load(open(rawp)) if os.path.exists(rawp) else []   # resume: finished cells are kept, not rerun
+    have = {(x["N"], x["arm"], x["rep"]) for x in done}
+    units = [(N, a, r) for N in sorted(OPT, reverse=True) for a in ARMS for r in range(NREP) if (N, a, r) not in have]
+    t0 = time.time(); core_s = sum(x["sec"] for x in done)
+    print("resuming:", len(done), "done,", len(units), "to run, core_s so far", round(core_s), flush=True)
     for res in unit.map(units, order_outputs=False, return_exceptions=True):
         if isinstance(res, Exception):
             print("ERR", repr(res)[:200], flush=True); continue
