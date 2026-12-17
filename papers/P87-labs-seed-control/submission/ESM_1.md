@@ -1,0 +1,327 @@
+# Online Resource 1: Supplementary methods and results
+
+**Article:** A descriptive classical-seed control for quantum-seeded memetic tabu search on LABS
+
+**Journal:** Quantum Machine Intelligence
+
+**Author:** Farasat Ali, independent researcher, Karachi, Pakistan. Corresponding author: farasataliazeemi1@gmail.com
+
+This file holds the registration history, the full list of arms and checks, the pilot, the quantum-circuit and hardware work, the matched controls, the landscape analysis, the learned-seed arm, and the departures from the registrations. Section and table numbers with the prefix S refer to this file. Numbers without a prefix, and bracketed citations, refer to the main article and its reference list. Arm and check names are the labels used in the registrations. Nothing reported in the project has been left out of this file or the article.
+
+## S1 Registration and audit history
+
+### S1.1 Registration and workflow
+
+The first protocol was written and committed to the project repository before any code or run (`docs/phases/p87-labs-seed-control.md`, registered 8 November 2026). It was revised three times after audit passes, before any data, and received one further entry of implementation facts before the dry-run data. The file fixes the arms, thresholds, gates, kill rules and a compute ladder. From the first dry-run gate result onward the registered sections were locked, and results were appended afterwards.
+
+A correction block, written after the audit of the results, amends the results section only. It changes no gate outcome or kill-rule verdict, but it is more than rewording: one correction changed a count (the number of lengths, out of 11, at which the descriptive cost flag is true for C-SA-4N, from 8 to 9) and another added an arm to the list of censored arms. A dry run (five replicates at $N\in\{20,24,27,30\}$, with $N=33$ added for timing) preceded the full run.
+
+Later studies were registered in separate files before their runs: P87b (quantum arm on a device), P87c (noise and a weakened search), P87d (ceiling beyond $N=37$), P87e (pilot at $N=40$ to 50), P87f (matched controls and landscape), P87g (100-run study with pools) and P87h (learned seed). Each is in `docs/phases/` and carries its registration, its departures and its results.
+
+### S1.2 Findings of the audit pass
+
+A separate audit pass (`docs/research/audit-p87-results-2026-11-08.md`) checked 38 claims of the first results, verified 28, found 10 failures and left 7 unchecked. The findings that remain open are these.
+
+1. **Censored arms.** The arms R (4 cells), C-RAND (4) and C-SA-4N (3) have more than two cells in which fewer than 98% of runs reached the optimum, so their growth bases are lower bounds; the shares reaching the optimum for R at $N=34$ to $37$ were 0.971, 0.878, 0.928 and 0.862. C-SA-40N (2), C-SA-400N (2) and C-DIV (1) have two or fewer failing cells; exactly two is a case the registration did not define, and we treated it as not censored. C-SA-4N was omitted from the first version of the results and was added in the correction block.
+2. **Missing power simulation.** The registration required `sim_power.py` to be written and its output logged before the full run. The file does not exist and nothing was logged; only an analytic standard error was recorded.
+3. **Evaluator committed after the data.** The script that produced every gate number (`full_eval.py`) was first committed after the run. Confidence in it rests on the audit's recomputation of the gate values from the summary, not on a pre-data commit.
+4. **No raw-array hash.** The full-run summary carries no hash of the raw arrays, and the determinism check was executed only in the dry run. Reproducibility of the full run rests on the stream design. Raw arrays are not in the repository, so the bootstrap intervals cannot be re-derived from it; the audit could not recompute them either.
+5. **Narrow optimum-table check.** On the final data, the check inspects only the minimum energies seen by the seed generators, not those visited inside the MTS. One flag is hard-coded. Our own exact search covers $N=20$, $24$, $27$ and $28$ only, and the optima for $N=29$ to $37$ rest on the published table [1].
+6. **Missing tables.** The cost-excluded and charged crossover lengths with their undefined share, and the wall-clock TTS tables, are not produced. "No crossover claimed" therefore means not computed.
+7. **Compute accounting.** The full run used 95.1 core-hours against a dry-run projection of 18.4 core-hours (a factor of 5.2). The projection took the median TTS of annealing-seeded arms to be 1 for all budgets and so counted no MTS time for them; the three annealing arms in fact used about 28.2 core-hours of MTS time because the replicates with non-optimal seeds ran to the cap. R alone used 15.8 core-hours against 1.9 projected. The measured evaluation rate was lower than the dry-run rate: the dry run measured $2.42\times10^{7}$ evaluations per second on one process and $1.45\times10^{7}$ per core on four, against the $2.42\times10^{7}$ used for the projection. The break-even error on the registered ladder was a factor of 6.0, so a slightly larger error would have changed the registered entry. No cap was breached (95.1 of 110 core-hours; the owner approved the run on the lower estimate).
+8. **Sign convention and tie-breaks.** The first report printed the G-NEG(a) difference with the opposite sign to the registration (corrected in Section S2.3); the annealing temperatures for the larger budgets were not tuned.
+9. **Instrument limits.** One instance per $N$ exists, intervals reflect run and replicate variance only, and the evaluation count is our convention, not the paper's. The relation of our count to the published TTS is unknown.
+
+None of these changes a gate or kill-rule outcome computed from `summary.json`.
+
+## S2 Arms, gates and kill rules
+
+### S2.1 Arms
+
+The random-initialization arm (R) is the classical baseline. In every seeded arm of the first study the population is $K$ copies of the lowest-energy sequence among $10^5$ generated samples. The arms differ in the generator:
+
+- C-SA-$b$: simulated annealing (SA) with a single-flip budget $b\in\{4N,40N,400N\}$ per sample, giving C-SA-4N, C-SA-40N and C-SA-400N. The primary arm is C-SA-40N, fixed before the data.
+- C-TABU: short tabu walks from random starts.
+- C-RAND: uniform random sequences.
+- C-DIV: an exploratory variant with $K$ distinct annealing samples.
+
+The annealing temperatures for each budget were frozen before the full run. Two instrument controls were part of the design: a second independent random-initialization stream (R2) and a single random seed copied $K$ times, both at $N=27$ to $31$. The seed cost is the exact number of proposals or evaluations the generator uses, $10^5(b+1)$ for annealing. It is not a matched-compute comparison with any quantum seed, and none is claimed. The arms of the later studies are C-SA-DIV and C-RAND-DIV (Section S3.4 and main text), and L-DIV and L-1M (Section S6).
+
+### S2.2 Gates and kill rules
+
+The registration defines gates that decide whether a result may be claimed at all.
+
+- **G-REP(a):** $\kappa(\mathrm{R})$ on $N=27$ to $37$ must lie in $[1.29, 1.45]$, a tolerance we chose around the published 1.37. This is the baseline check of the main text.
+- **G-REP(b):** the optimum must be reached in at least 98% of runs per cell. Failing cells are kept and flagged, and an arm with more than two failing cells is reported as a lower bound with no verdict.
+- **G-REP(c):** the optimum table must match exact search.
+- **G-NEG:** the interval for the difference between R and an independent R2 stream must contain 0; the single-seed arm must not be entirely faster than R; and the worst of $10^5$ annealing samples must not be more than twice as fast.
+- **G-POS:** a planted near-optimal seed must be at least ten times faster than R.
+- **G-DET:** raw arrays must be byte-identical for runs in different process orders.
+- **G-CEIL:** for each seeded arm, any length at which at least half the replicates already start from the optimum is dropped. An arm with fewer than seven remaining lengths is descriptive only (kill rule K3). This is the ceiling rule of the main text.
+
+The quantum arm had its own checks, G-Q(a) to (e).
+
+### S2.3 Gate results
+
+The classical gates passed except one cell group, and the quantum gate G-Q failed. In the dry run, G-REP(b) and (c), G-POS, G-NEG(c) and G-DET passed. The planted seed was faster than R by a factor of 1754 at $N=27$ and 113 at $N=30$ (threshold 10); the pooled log ratio for G-NEG(c) was 0.225 with 95% interval $[-0.004, 0.362]$; the hashes were byte-identical for one process and four shuffled processes. The dry-run sanity fit gave $\kappa=1.257$ and raised no flag.
+
+G-Q failed on item (d). The median best-of-$10^5$ seed energy at $N=20$ was 26 for the reconstructed DCQO seed and 26 for uniform sampling, which is the optimum, so the registered "below" condition could not hold. The other quantum checks passed (term counts 2280 at $N=20$ and 5200 at $N=26$; KS test $p=1.0$). By the registered rule Tier B was not run and H2 is untested. This is a gate failure and not a null result, and no re-tuning was done.
+
+On the full data (330 units), G-REP(a), G-REP(c) and the negative controls passed. G-REP(b) failed in 16 of 87 cells, all at $N\ge34$. For G-NEG(a) the difference of the second stream minus R (the registered sign) was $+0.008$ with 95% interval $[-0.037, 0.041]$ over $N=27$ to $31$. Here $\kappa(\mathrm{R})=0.923$ and $\kappa(\mathrm{R2})=0.931$, and a half-width of 0.039 serves as the realized noise floor. For G-NEG(b) the single-seed arm had $\kappa=0.916$ and a difference to R of $-0.008$, 95% interval $[-0.059, 0.030]$, not entirely below 0. No repeat was needed.
+
+## S3 Classical results in detail
+
+### S3.1 Baseline
+
+The smallest 0.50 quantile in Table 2 of the main text is 213892 at $N=28$; the ceiling gate reads a different field of the summary (`R_median_TTS_by_N`), whose minimum is 212675. Both are far above its threshold of $10^{3}$ evaluations.
+
+### S3.2 Seeds at the ceiling
+
+For the primary arm (C-SA-40N, $b=40N$) the best of $10^5$ samples was the exact optimum in all 30 replicates for $N=27$ to $34$, and in 97%, 83% and 93% of replicates at $N=35$, 36 and 37. The same share was at least 63% for C-SA-4N, 90% for C-SA-400N and 70% for C-DIV, and the tabu-walk arm (C-TABU) reached the optimum in 100% of replicates at every $N$. By the registered ceiling rule every cell of these arms is a ceiling cell, no arm has seven non-ceiling lengths, kill rule K3 fires and H1 is descriptive only. No SUPPORTED, NULL or INCONCLUSIVE label is given, and no growth base or difference to R is fitted for any annealing or tabu arm.
+
+The annealing temperatures for the 40N and 400N budgets came from a development grid in which most settings already reached the optimum at $N=24$, so those two choices were list-order tie-breaks and not tuned. Only one seeded arm is not at the ceiling: C-RAND, the best of $10^5$ uniform samples (seed energies about 73 at $N=27$ to 178 at $N=37$; the seed was optimal in 0 to 3% of replicates). Its growth base is $\kappa=1.336$ and the difference to R is $-0.065$, 95% interval $[-0.094, -0.042]$. Both arms are censored lower bounds, so this is a companion result with no verdict.
+
+**Table S1.** Random-initialization median TTS (evaluations, 0.50 quantile over 30 replicates), share of replicates whose C-SA-40N seed is the exact optimum, annealing seed cost in $10^{8}$ evaluations (weight 1) and the descriptive $D=\log(\text{charged C-SA-40N median TTS}/\text{R median TTS})$. Values are read from `summary.json`; R is censored at $N\ge34$.
+
+| $N$ | R median TTS | C-SA-40N optimal seed (%) | seed cost ($10^8$) | $D$ |
+|---|---|---|---|---|
+| 27 | 391908 | 100 | 1.081 | 5.62 |
+| 28 | 213892 | 100 | 1.121 | 6.26 |
+| 29 | 310593 | 100 | 1.161 | 5.92 |
+| 30 | 229154 | 100 | 1.201 | 6.26 |
+| 31 | 254035 | 100 | 1.241 | 6.19 |
+| 32 | 744883 | 100 | 1.281 | 5.15 |
+| 33 | 1789817 | 100 | 1.321 | 4.30 |
+| 34 | 2175371 | 100 | 1.361 | 4.14 |
+| 35 | 3225575 | 97 | 1.401 | 3.77 |
+| 36 | 3166986 | 83 | 1.441 | 3.82 |
+| 37 | 5096486 | 93 | 1.481 | 3.37 |
+
+### S3.3 Seed cost
+
+The annealing seed costs more than half of the random-start median TTS at every length. The charged comparison (H3) was declared before any data to be not informative at the primary setting, because the per-run cap of $2\times10^{8}$ evaluations makes its precondition (seed cost at most half the R median) impossible. The seed cost of C-SA-40N is $1.081\times10^{8}$ evaluations at $N=27$ and $1.481\times10^{8}$ at $N=37$, above half of the R median at every $N$. The descriptive $D$ falls from 5.62 at $N=27$ to 3.37 at $N=37$ (Table S1).
+
+For annealing at $b=4N$ and an assumed cost of 0.01 per proposal, $D$ lies between $-0.64$ and $-3.53$ and the precondition holds in 9 of 11 lengths. This is exploratory, depends on a proposal weight we did not measure, and carries no verdict. The other budgets cost $1.09\times10^{7}$ proposals and evaluations per replicate at $b=4N$, $N=27$, and about $1.0801\times10^{9}$ at $b=400N$, $N=27$.
+
+### S3.4 Pilot at N = 40 to 50 (P87e)
+
+A fifth registration (`docs/phases/p87e-seeded-mts-n40-50.md`, committed before the run) put the memetic search itself on the lengths where the annealing seed is no longer optimal. The arms were R, C-SA-40N and C-RAND at $N=40$, 42, 44, 46, 48 and 50, with 10 replicates per arm and length and 20 MTS runs per replicate, on cloud CPU containers. The search is the one of the main text with the per-run cap raised to $2\times10^{9}$ evaluations, since TTS exceeds the old cap at these lengths. The total was 58 core-hours, estimated at about 3 USD, and the run was split over two launches because it was stopped once and the 60 missing units were then run without repeating the finished ones.
+
+**Table S2.** Median over replicates of the per-replicate median TTS (evaluations) and the share of runs censored at the cap. The seed column is the share of replicates whose C-SA-40N seed was already optimal.
+
+| $N$ | R | R censored | C-RAND | C-SA-40N | C-SA-40N censored | optimal seed |
+|---|---|---|---|---|---|---|
+| 40 | 1.8e7 | 4% | 3.0e7 | 1.2e8 | 7% | 3/10 |
+| 42 | 3.2e8 | 35% | 4.2e8 | 1.1e9 | 39% | 4/10 |
+| 44 | 9.0e8 | 34% | 2.6e8 | 1.5e9 | 33% | 1/10 |
+| 46 | 2.6e7 | 14% | 3.9e7 | 1.1e9 | 34% | 4/10 |
+| 48 | 2.0e9 | 76% | 2.0e9 | 2.0e9 | 83% | 1/10 |
+| 50 | 2.0e9 | 58% | 2.0e9 | 2.0e9 | 71% | 1/10 |
+
+The registered rule was that a seed shortens the search at a length if the upper limit of the bootstrap interval of the seeded-to-R ratio is below 1. It was met nowhere. For C-SA-40N the ratios are 6.8, 3.4, 1.6, 43, 1.0 and 1.0 from $N=40$ to 50 and for C-RAND 1.7, 1.3, 0.29, 1.5, 1.0 and 1.0, and every interval contains 1 or lies above it. The growth bases over $N=40$ to 50 are 1.442 (interval 1.318 to 1.523) for R, 1.407 (1.235 to 1.511) for C-RAND and 1.251 (0.882 to 4.738) for C-SA-40N. The differences to R are $-0.035$ (interval $-0.223$ to 0.129) for C-RAND and $-0.191$ ($-0.540$ to 3.325) for C-SA-40N, so neither is distinguishable from 0. All three bases are lower bounds, because more than half the runs hit the cap at $N=48$ and 50 in every arm.
+
+The data are too noisy to say more. The TTS is heavy-tailed: for R the per-replicate medians at one length differ by a factor of 3.6 at $N=40$, 15 at $N=44$ and 8 at $N=46$, and the medians in Table S2 are not monotone in $N$. With 10 replicates the intervals are wide. The result is neither a confirmation that a classical seed helps nor evidence that it does not. The annealing seed fills the population with $K$ copies of one sequence, and when that sequence is not optimal the search starts with no diversity; the ratios above 1 at $N=40$ to 46 are consistent with that, but their intervals include 1 and the explanation was not tested. The 100-run study of the main text replaced this design.
+
+### S3.5 The 100-run study: registration and cost
+
+The registered study of the main text (`docs/phases/p87g-bootstrap-tts-n40-50.md`, committed before the run) used the arms R, C-SA-DIV and C-RAND-DIV at $N=40$ to 50 with 100 independent runs per arm and length. In the two seeded arms the population is the $K=100$ lowest-energy distinct sequences out of $10^{5}$ annealing samples ($40N$ proposals) or $10^{5}$ uniform samples, and every run draws its own pool. The 600 000 core-second budget was not reached: the runs used 107,931 core-seconds (30 core-hours), estimated at about 1.4 USD. The first launch stopped at 70 of 180 units when the local disk filled; the second launch ran the 110 missing units and kept the finished ones. The table of all 1800 runs is Online Resource 2.
+
+## S4 Quantum-circuit seeds
+
+### S4.1 Design: Tier B as registered, and the hardware arm (P87b)
+
+Tier B was to implement the $l=1$ DCQO operator of [2] in the impulse limit on an exact statevector for $N=18$ to $24$, with one scalar angle chosen on development streams. It would have been our own reconstruction at lengths that do not overlap the published range $N=27$ to $37$, and not the authors' circuit. Its checks ran in the dry run only, and G-Q(d) failed because the best of $10^{5}$ uniform samples was already optimal at $N=20$.
+
+The first registration locks its design after the first gate result, so the quantum question moved to a second registration, P87b, written before any quantum run (`docs/phases/p87b-quantum-arm.md`). It changes the endpoint. Time-to-solution cannot be measured at lengths where every arm finds the optimum in one batch, so P87b measures seed quality. For a sampled distribution we report the mean-energy gain $g$, the drop in mean LABS energy relative to uniform sampling in units of the standard deviation of the energy over all $2^N$ sequences. We also report the optimum enrichment $r$, the probability of sampling an optimal sequence divided by the same probability under uniform sampling.
+
+The circuit prepares $|+\rangle^{\otimes N}$ and applies one first-order Trotter step of $\exp(-i\theta B)$. Here $B$ is the operator of Eq. 7 in [2] on all $N$ spins, with the two-body index read as $i+2k$ (a reading fixed in the first registration), and $\theta=-0.005$. The circuit was compiled to single-qubit rotations and CZ gates on the coupling graph of the IQM Garnet superconducting processor, keeping the best of three transpiler seeds. This gave 56, 128, 243 and 415 CZ gates at $N=5$, 6, 7 and 8. The control keeps the Pauli strings and rotation magnitudes and draws an independent random sign for every term, the matched-control idea of [4]; the sign patterns are our own draws.
+
+Each $N$ used 3 encoded and 6 control circuits at 4000 shots each, 144,000 shots in all, after a pilot of 2200 shots that also confirmed the bit order. The angle was fixed after inspecting noiseless exact distributions at seven angles for $N=5$ to $8$; no hardware data entered that choice. Classical comparators are uniform sampling and simulated annealing with $40N$ single-flip proposals per sample (temperature 2 to 0.2, untuned). The decision rule fixed beforehand was that a hardware signal is present at a given $N$ if the encoded gain exceeds the control gain with a Welch $z\ge3$ on the pooled shots.
+
+### S4.2 Device result (P87b)
+
+The encoded circuit shows a signal at $N=5$ and none at larger $N$ (Table S3, Figure S1a). At $N=5$ it lowered the mean energy by $g=0.085$ (standard error 0.008), while the sign-scrambled control moved it by $-0.028$ (0.007). The Welch statistic of the difference is $z=10.7$, so the pre-set rule is met. At $N=6$, 7 and 8 the rule is not met ($z=0.14$, 2.06 and 0.47).
+
+The noiseless gain of the same circuit is 0.38 to 0.48 at every $N$, so the fraction retained on the device is 0.21 at 56 controlled-Z (CZ) gates, 0.03 at 128, 0.02 at 243 and $-0.01$ at 415. From $\ln(0.207)/56$ and $\ln(0.033)/128$, the loss is about 2.8% and 2.7% of the signal per CZ gate. This lumps together two-qubit error, the many single-qubit rotations, idling and readout. It is larger than the 0.47% per two-qubit gate reported for IBM Heron in [4] for pruned circuits, and the two are not like for like. The optimum enrichment on the device was 1.07 at $N=5$ against 1.67 noiseless, and between 0.97 and 1.06 at $N=6$ to 8 against 1.47 to 2.22 noiseless; we computed no interval for it.
+
+**Table S3.** Hardware result under P87b. $g$ is the mean-energy gain over uniform sampling in standard deviations of the energy over all $2^N$ sequences (standard error in brackets); $z$ is the Welch statistic of encoded minus control; $r$ is the optimum enrichment; SA is the probability that one simulated-annealing sample ($40N$ proposals, 2000 samples) is optimal, next to the uniform probability.
+
+| $N$ | CZ gates | $g$ noiseless | $g$ Garnet, encoded | $g$ Garnet, control | $z$ | $r$ Garnet / noiseless | SA / uniform P(optimal) |
+|---|---|---|---|---|---|---|---|
+| 5 | 56 | 0.412 | 0.085 (0.008) | -0.028 (0.007) | 10.7 | 1.07 / 1.67 | 0.557 / 0.125 |
+| 6 | 128 | 0.382 | 0.013 (0.009) | 0.011 (0.006) | 0.1 | 1.02 / 1.47 | 1.000 / 0.438 |
+| 7 | 243 | 0.378 | 0.007 (0.009) | -0.017 (0.007) | 2.1 | 0.97 / 2.20 | 0.583 / 0.031 |
+| 8 | 415 | 0.481 | -0.004 (0.009) | -0.009 (0.007) | 0.5 | 1.06 / 2.22 | 0.935 / 0.063 |
+
+![Quantum arm on IQM Garnet and noiseless scaling.](figures/fig_quantum_arm.png)
+
+**Figure S1.** (a) Mean-energy gain $g$ of the noiseless circuit, of the encoded circuit on IQM Garnet (12,000 shots per $N$) and of the sign-scrambled control (24,000 shots per $N$, six sign patterns); error bars are 1.96 standard errors; the number of CZ gates is in brackets. (b) Noiseless exact evolution with the Eq. 7 operator at $\theta=-0.002$ for $N=5$ to 20: mean gain and optimum enrichment $r$. Data: `results/p87b/summary.json`.
+
+Against the classical comparator the circuit is not close at these lengths. One annealing sample is optimal with probability 0.56, 1.00, 0.58 and 0.93 at $N=5$ to 8, which is 4.5, 2.3, 18.6 and 15.0 times the uniform probability. The noiseless circuit enriches the optimum 1.5 to 2.2 times and the device 1.0 to 1.1 times. An annealing sample costs $40N$ proposals (200 to 320) and a shot is not charged, so nothing here is compute-matched.
+
+Figure S1b is a noiseless calculation with the exact exponential of the operator, not the Trotter circuit that ran on the device. It uses a smaller angle than the hardware angle, because the series for $\theta=-0.005$ did not converge for $N\ge14$. For $N=5$ to 20 the mean gain rises from 0.21 to 0.64 and the enrichment from 1.3 to 25.7, so the shift of the sampling distribution toward optimal sequences grows with $N$ in the noiseless calculation. We did not compile circuits above $N=10$ (986 CZ gates), where the device signal was already gone at $N=6$.
+
+### S4.3 Gate-count sweep on the device
+
+The retained fraction of the signal falls from about 1 at 6 to 13 CZ gates to 0.2 at 44 to 56 gates and to zero by 89 gates (Table S4). The two lengths in Section S4.2 give a loss figure from two points only, so we ran a second batch with circuits that keep only the first $K$ terms of the Eq. 7 operator in the Trotter product, at $N=4$, 5 and 6, spanning 6 to 128 CZ gates. Each setting had 3 encoded and 3 sign-scrambled control circuits at 4000 shots (168,000 shots; the full circuits of Section S4.2 supply the points at 56 and 128 gates). The retained fraction is the Garnet gain divided by the noiseless gain of the same truncated circuit.
+
+**Table S4.** Retained fraction of the noiseless mean-energy gain against CZ gate count. $K$ is the number of operator terms kept; $z$ is encoded minus control as in Table S3.
+
+| $N$ | $K$ | CZ gates | $g$ noiseless | $g$ Garnet | retained (standard error) | $z$ |
+|---|---|---|---|---|---|---|
+| 5 | 6 | 6 | 0.053 | 0.063 | 1.19 (0.15) | 4.6 |
+| 6 | 10 | 13 | 0.056 | 0.064 | 1.14 (0.14) | 6.9 |
+| 5 | 10 | 17 | 0.135 | 0.073 | 0.54 (0.06) | 0.1 |
+| 4 | 8 | 19 | 0.305 | 0.156 | 0.51 (0.03) | 13.3 |
+| 5 | 14 | 32 | 0.260 | 0.195 | 0.75 (0.03) | 15.1 |
+| 6 | 20 | 44 | 0.224 | 0.058 | 0.26 (0.04) | 2.9 |
+| 5 | 20 | 56 | 0.412 | 0.085 | 0.21 (0.02) | 10.7 |
+| 6 | 30 | 89 | 0.344 | -0.037 | -0.11 (0.03) | -3.1 |
+| 6 | 40 | 128 | 0.382 | 0.013 | 0.03 (0.02) | 0.1 |
+
+The curve is not clean. The setting $N=5$, $K=10$ has no resolved difference from its control ($z=0.1$) because one of its three control sign patterns by chance carried a gain of its own. The setting $N=6$, $K=30$ lies below its control ($z=-3.1$), so the device output there is shifted in the wrong direction rather than only attenuated.
+
+A weighted least-squares fit of the logarithm of the retained fraction on the gate count, over the three settings with a noiseless gain of at least 0.1 and $z\ge3$ (19, 32 and 56 gates), gives a loss of 1.8% per CZ gate (standard error 0.3 percentage points). Together with the two-point figures of 2.7% and 2.8% from Section S4.2, we state the loss as about 2% to 3% per CZ gate for these unpruned circuits. The fit is indicative only: it rests on three points and on controls with different noiseless gains.
+
+### S4.4 Noisy-seed calculation at N = 10 to 20 (P87c)
+
+At $N=10$ to 20 the measured loss per gate leaves no usable signal: the noisy seed is uniform sampling to machine precision. A third registration, committed before either analysis ran (`docs/phases/p87c-noise-and-weak-mts.md`), asks what the loss implies at lengths the device cannot reach. The sampled distribution is modelled as $\lambda p_{\text{ideal}}+(1-\lambda)\,\text{uniform}$ with $\lambda=\exp(-c\,\mathrm{CZ})$, where CZ is the gate count of the one-step circuit compiled to Garnet's coupling graph, $c$ is the loss per CZ gate (1.8%, 2% or 3%) and $p_{\text{ideal}}$ is the exact exponential of the operator at $\theta=-0.002$.
+
+The compiled circuit needs 1498 CZ gates at $N=10$ and 17,454 at $N=20$ (Table S5); this calculation used the lowest compiler optimization level, which gives more gates than the 986 quoted earlier for $N=10$. For all three values of $c$, $\lambda$ is below $10^{-13}$ at $N=10$ and smaller beyond, so the optimum enrichment is 1.0 at every $N$ from 10 to 20, against 2.2 to 25.7 for the ideal circuit. Half the signal would survive only at a loss per CZ gate of $\ln 2/\mathrm{CZ}$, which is 0.046% at $N=10$ and 0.004% at $N=20$, 40 to 500 times smaller than the 2% measured.
+
+**Table S5.** Seed enrichment at $N=10$ to 20. CZ is the compiled gate count; $r_{\text{ideal}}$ the optimum enrichment of the ideal circuit; $r_{\text{SA}}$ the optimum enrichment of one annealing sample ($40N$ proposals); $P_{\text{SA}}$ the share of annealing samples that are optimal (1000 samples to $N=13$, 400 above); $\rho^{*}$ the shot cost, in proposals, below which ideal-circuit samples would yield more optima per unit cost than annealing.
+
+| $N$ | CZ | $r_{\text{ideal}}$ | $r_{\text{SA}}$ | $P_{\text{SA}}$ | $\rho^{*}$ |
+|---|---|---|---|---|---|
+| 10 | 1498 | 2.2 | 25 | 0.986 | 34 |
+| 11 | 2132 | 3.1 | 16 | 0.031 | 86 |
+| 12 | 2900 | 3.9 | 15 | 0.057 | 130 |
+| 13 | 3875 | 5.5 | 27 | 0.013 | 108 |
+| 14 | 5039 | 5.0 | 47 | 0.205 | 59 |
+| 15 | 6438 | 6.7 | 51 | 0.013 | 78 |
+| 16 | 8090 | 7.7 | 77 | 0.038 | 64 |
+| 17 | 9852 | 8.1 | 231 | 0.078 | 24 |
+| 18 | 12192 | 12.8 | 737 | 0.045 | 13 |
+| 19 | 14610 | 15.4 | none in 400 | 0 | not defined |
+| 20 | 17454 | 25.7 | none in 400 | 0 | not defined |
+
+One annealing sample enriches the optimum 15 to 737 times at $N=10$ to 18, against 2.2 to 12.8 for the ideal circuit. The break-even $\rho^{*}$ is 13 to 130 proposals; the shot cost of a device is not measured here, so this is a threshold and not a comparison. At $N=19$ and 20 no annealing sample in 400 was optimal, so the comparison cannot be made there; the ideal circuit's enrichment of 15 and 26 is a noiseless number.
+
+### S4.5 Time-to-solution with device seeds and a weakened search (P87c)
+
+The device seeds do not differ from uniform seeds at any length. The second registered analysis feeds seeds into a deliberately weakened MTS at $N=5$ to 8: population $K=10$, mutation at rate $1/N$, three tabu steps per offspring, no recombination, a cap of 2000 evaluations, and 2000 replicates per arm and length. The seeds are $K$ shots drawn without replacement from the encoded device pool (12,000 shots), the control pool (24,000), the exact ideal distribution, uniform sampling, or ten annealing samples. The evaluation count includes the ten seed evaluations. The device pools are finite and reused, so the intervals below are narrower than a fresh-shot design would give.
+
+**Table S6.** Weakened-MTS result. Share is the fraction of replicates whose ten seeds already contain an optimal sequence; median is the median number of evaluations to the first optimum. The ratio to uniform is in the last column with its bootstrap 95% interval (B = 2000) where it is informative.
+
+| $N$ | arm | share optimal in seeds | median evaluations | ratio to uniform |
+|---|---|---|---|---|
+| 5 | device, encoded | 0.77 | 5 | 0.83 [0.83, 1.00] |
+| 5 | device, control | 0.74 | 6 | 1.00 [1.00, 1.20] |
+| 5 | ideal circuit | 0.90 | 4 | 0.67 [0.67, 0.80] |
+| 5 | uniform | 0.73 | 6 | 1 |
+| 7 | device, encoded | 0.28 | 21 | 1.00 [0.91, 1.10] |
+| 7 | device, control | 0.26 | 22 | 1.05 [0.91, 1.10] |
+| 7 | ideal circuit | 0.53 | 10 | 0.48 [0.43, 0.48] |
+| 7 | uniform | 0.29 | 21 | 1 |
+| 8 | device, encoded | 0.50 | 10 | 0.83 [0.83, 1.00] |
+| 8 | device, control | 0.48 | 11 | 0.92 [0.83, 1.09] |
+| 8 | ideal circuit | 0.76 | 5 | 0.42 [0.42, 0.45] |
+| 8 | uniform | 0.47 | 12 | 1 |
+
+At $N=6$ every arm has an optimal sequence among ten seeds in every replicate (28 of the 64 sequences are optimal), so the medians are 1 to 2 evaluations and carry no information; $N=6$ is omitted from the table. The annealing seeds (ten samples at $40N$ proposals each, 2000 to 3200 proposals per replicate, not added to the evaluation count) contain an optimum in every replicate at all four lengths, with a median of one evaluation.
+
+By the registered rule the interval of the encoded-to-uniform ratio reaches 1.0 at $N=5$ and $N=8$ and contains it at $N=7$. The shares point the same way and are small: 0.77 against 0.73 at $N=5$ and 0.50 against 0.47 at $N=8$ (binomial standard error about 0.011), and the control pool sits within 0.01 to 0.02 of uniform. The ideal circuit without noise halves the median evaluations at $N=7$ and $N=8$ (ratios 0.48 and 0.42), which is what an enrichment of 2.2 at ten seeds would produce. In this weak search the device delivered none of the ideal circuit's effect that could be told apart from uniform sampling, and that effect is itself small next to annealing.
+
+### S4.6 Matched controls at N = 16 to 20 (P87f)
+
+In noiseless simulation the circuit beats its random-sign control, and annealing beats the circuit by a large margin (Table S7). A registration (`docs/phases/p87f-matched-controls-landscape.md`) gives distributions over sequences at $N=16$, 18 and 20, in the design of [4]: uniform sampling, the ideal circuit at $\theta=-0.002$ (exact exponential), a random-sign circuit with the same Pauli strings and independent signs (three draws, $N\le18$), annealing at $40N$ proposals ($2\times10^{4}$ samples) and a pool of 100 sequences chosen from $2\times10^{4}$ uniform candidates by greedy max-min Hamming distance (200 pools). The Pauli-term exponential matched the exact exponential to $6\times10^{-17}$ at $N=8$ before use.
+
+**Table S7.** $P_1$ is the probability that one sample is an exact optimum, $g$ the mean-energy gain in standard deviations over all sequences, $P_{100}$ the probability that 100 samples (the pool, for the diversity arm) contain an optimum.
+
+| $N$ | arm | $P_1$ | $g$ | $P_{100}$ |
+|---|---|---|---|---|
+| 16 | uniform | 0.00049 | 0 | 0.048 |
+| 16 | ideal circuit | 0.00374 | 0.65 | 0.31 |
+| 16 | random-sign circuit | 0.00090 (sd 0.00006) | -0.004 | |
+| 16 | annealing | 0.043 | 1.28 | 0.988 |
+| 16 | max-min pool | | -0.009 | 0.045 |
+| 18 | uniform | 0.00006 | 0 | 0.006 |
+| 18 | ideal circuit | 0.00078 | 0.66 | 0.075 |
+| 18 | random-sign circuit | 0.00012 (sd 0.00006) | 0.056 | |
+| 18 | annealing | 0.0327 | 1.35 | 0.964 |
+| 18 | max-min pool | | 0.001 | 0.005 |
+| 20 | uniform | 0.00001 | 0 | 0.0008 |
+| 20 | ideal circuit | 0.00020 | 0.64 | 0.019 |
+| 20 | annealing | 0.0015 | 1.39 | 0.139 |
+| 20 | max-min pool | | 0.001 | 0.000 |
+
+The ideal circuit exceeds its control at $N=16$ (0.00374 against 0.00090) and $N=18$ (0.00078 against 0.00012, about 11 control standard deviations from three draws, so indicative only). One annealing sample is optimal 11.5, 42 and 7.5 times as often as one circuit sample at $N=16$, 18 and 20. The max-min pool of uniform candidates does no better than uniform sampling, so spreading out random sequences is not what makes an annealing pool work.
+
+### S4.7 When a quantum seed would pay off
+
+A quantum seed beats an annealing seed at matched cost if its cost per sample is below a threshold that follows from Table S7. Let $c_q$ and $c_c$ be the cost per quantum and per annealing sample and $P_1$ the optimum probability. The quantum seed gives more optima per unit cost when $c_q/c_c<P_1^{q}/P_1^{c}$, with $P_1^{q}=P_1^{u}\,(1+\lambda(r-1))$ for a device that returns the ideal distribution with weight $\lambda=e^{-c\,\mathrm{CZ}}$ (the model of Section S4.4), uniform probability $P_1^{u}$ and ideal enrichment $r$. From Table S7 the noiseless threshold is 0.087, 0.024 and 0.131 at $N=16$, 18 and 20, which is 56, 17 and 105 annealing proposals per circuit sample, in the range of 13 to 130 in Table S5 (which used fewer annealing samples). On the device, $\lambda$ is below $10^{-13}$ at $N\ge10$ (Section S4.4), so the threshold is zero there. In short, the circuit would have to cost fewer than about 20 to 100 annealing proposals per sample and be nearly noiseless at 8000 to 17 000 CZ gates. The check uses the existing tables only; no new data enter the rule.
+
+## S5 Landscape at N = 20 to 36 (P87f)
+
+Annealing local minima are no closer to an optimum than random sequences are. For $N=20$ to 36 we collected the optimal sequences that annealing found, added their eight symmetry images (reversal, complement, alternate complement), and measured the Hamming distance of every other annealing sample to the nearest image. The share of samples that are optimal falls from 0.16% at $N=20$ to 0.08% (24), 0.035% (28), 0.0095% (32) and 0.002% (36). The mean distances are 6.8, 8.5, 10.2, 11.9 and 13.6, against 7.0, 8.5, 10.3, 11.9 and 13.8 for random sequences (simulated with eight independent random images, an approximation). The correlation of the energy gap with the distance lies between $-0.01$ and 0.04. Low-energy sequences are therefore not in the neighborhood of the optimum, which is consistent with a rugged landscape and with annealing succeeding by sampling many independent minima. The $N=36$ values rest on four optimal samples (three distinct optima). We did not build local-optimum networks or measure basin volumes beyond this share.
+
+## S6 A learned seed (P87h)
+
+A seed generator learned from annealing data is the machine-learning counterpart of the annealing seed, so we registered one such arm before running it (`docs/phases/p87h-learned-seed-arm.md`, 17 December 2026). The generator is a context model: the probability of each next sign given the previous $k$ signs, estimated by counting. It was trained on the lowest 2% of $10^5$ annealing samples at each length $N=22$ to 32, with complement and reversal added because both leave the energy unchanged. The context length $k=6$ was chosen by held-out likelihood on $N=32$ from $\{6,8,10,12,14\}$. The test lengths $N=16$ to 20 and 40 to 44 were not used for training or for choosing $k$. The one-time cost of the training samples is $1.2\times10^{9}$ evaluations. At a test length, a pool is the 100 lowest-energy distinct sequences out of $10^5$ samples from the model (L-DIV) or out of $10^6$ (L-1M). The comparators are those of the main text and Section S4.6. The run used free local CPU (3.4 core-hours).
+
+At $N=16$ to 20 the model's samples are no better than uniform ones (Table S8). The probability of an optimum per sample is 1.4, 0.8 and 1.3 times the uniform value, and the mean energy is 0.16 to 0.18 standard deviations above the uniform mean, that is, worse. The model is far below both the noiseless circuit and annealing.
+
+**Table S8.** Learned seed, seed quality: probability that one sample is an optimum. The learned column shows the 95% Wilson interval ($2\times10^{5}$ samples); the other columns are from Table S7.
+
+| $N$ | Learned | Uniform | Circuit | Annealing |
+|---|---|---|---|---|
+| 16 | 0.00068 [0.00057, 0.00080] | 0.00049 | 0.0037 | 0.043 |
+| 18 | 0.00005 [0.00003, 0.00009] | 0.00006 | 0.00078 | 0.033 |
+| 20 | 0.00001 [0.000003, 0.00004] | 0.00001 | 0.00020 | 0.0015 |
+
+At $N=40$, 42 and 44 the learned pools give no resolved speed-up over the random start (Table S9): every interval for L-DIV against R, and for L-1M against R (0.82, 2.16, 0.64), contains 1. They are slower than the annealing pool at $N=40$ and 42 and unresolved at $N=44$. The best sample of a learned pool was never optimal (0 of 100 at each length), where the best sample of the annealing pool was optimal in 40%, 36% and 30% of runs. A model of this kind, trained on annealing samples from shorter lengths, therefore does not replace the annealing seed. The result concerns one small model and one instance per length.
+
+**Table S9.** Learned seed, Kaplan-Meier median time to solution in evaluations (100 runs per cell, cap $2\times10^{9}$). The last two columns give the ratio of the L-DIV median to that of R and of C-SA-DIV, with a 95% bootstrap interval.
+
+| $N$ | R | C-SA-DIV | L-DIV | L-1M | L-DIV / R | L-DIV / C-SA-DIV |
+|---|---|---|---|---|---|---|
+| 40 | $2.2\times10^{7}$ | $3.7\times10^{6}$ | $1.4\times10^{7}$ | $1.8\times10^{7}$ | 0.65 [0.29, 1.49] | 3.8 [1.3, 748] |
+| 42 | $2.5\times10^{8}$ | $1.4\times10^{7}$ | $2.3\times10^{8}$ | $5.3\times10^{8}$ | 0.94 [0.15, 2.70] | 16.5 [1.3, 124] |
+| 44 | $6.3\times10^{8}$ | $3.3\times10^{7}$ | $2.8\times10^{8}$ | $4.0\times10^{8}$ | 0.44 [0.07, 1.66] | 8.4 [0.93, 36] |
+
+The model is limited to one class (a context of six signs), one training set and one selection rule, run once on a local machine. A stronger generator may do better, and the test lengths have one instance each, so the result is a negative for this model and not for learned seeds in general. The comparison with the quantum circuit exists only at $N=16$ to 20 in noiseless simulation.
+
+## S7 What did not run, and departures from the registrations
+
+The registered Tier B did not run, so H2 is untested and no time-to-solution comparison between a quantum and a classical seed exists at any length. The hardware arm (Sections S4.2 and S4.3) measures seed quality at $N\le8$ only, and the weakened search of Section S4.5 is a descriptive stand-in for the registered design. The classical seeded search at $N=40$ to 50 has no quantum arm. The published quantum arm at $N=27$ to $37$ needs up to $2^{37}$ amplitudes on a GPU cluster and was not reproduced. The crossover length and a wall-clock TTS table were promised in the registration and are missing (Section S1.2, item 6).
+
+Departures and scope limits of the individual studies:
+
+1. **Prior-art check.** The first registration's novelty claim rested on six web-search queries. On 2026-12-17 we repeated the search, read arXiv:2511.04553 and arXiv:2612.22202 [4] in full, and read the text of section 10.31.8 of arXiv:2612.01141 [9]. The last of these already seeds the search with the lowest of $10^5$ uniform sequences at $N=27$ to $37$; our uniform-seed arm repeats that test and agrees in direction. We found no annealing or tabu seed arm, no search above $N=37$ and no matched controls with an annealing arm in any of the three. Related work from the same group as [2] (arXiv:2510.05851, an annealing, DCQO and MTS pipeline) was seen only as a search snippet and also appears in the reference list of the journal version. The search is not exhaustive and we make no priority claim.
+2. **Journal version.** For the published article [2] we read the abstract, the appendices and the reference list; the main text is behind a subscription. Whether its main text changes any number or adds a classical arm is unknown. The appendices report that the absolute TTS of QE-MTS lies above that of MTS for $N=27$ to 37, and describe an alternative initialization from several quantum runs that lowers it.
+3. **Second registration for the quantum arm.** P87b was written after the first registration's lock and after the first gate failure. It replaces the registered Tier B design (exact statevector, $N=18$ to 24, angle chosen on development streams, kappa and TTS endpoints) with a one-step circuit on a device at $N=5$ to 8, a fixed angle and seed-quality endpoints. The angle $-0.005$ was fixed after looking at noiseless exact distributions for seven angles, so the choice is informed by noiseless data, not by hardware data. The first registration's G-Q(d) failure and the untested H2 stand.
+4. **The mock backend is not an emulator.** The `garnet:mock` backend returned the same four bitstrings (00000, 11111, 11100, 00011) at about 25% each for every circuit, including a one-gate test circuit, so it only exercised the submit and decode path. No noisy-simulation arm was run.
+5. **Hardware scope.** One device, one angle, one Trotter step, three identical encoded circuits and six control sign patterns per $N$, and no record of the device calibration at run time. The Welch statistic pools shots and ignores drift between circuits. The optimum enrichment on the device has no interval. Four lengths and one outcome ($z\ge3$ at $N=5$ only) do not support a statement about how the signal scales with circuit size beyond the loss figure in Section S4.2, which is a two-point estimate.
+6. **Classical comparator and noiseless curve.** The annealing probabilities in Table S3 come from 2000 samples per $N$ with one seed and untuned temperatures. Figure S1b uses the exact exponential at $\theta=-0.002$, not the hardware angle or the Trotter circuit, and it stops at $N=20$.
+7. **Later classical runs.** The runs of Sections S3.4 and S3.5 were made on cloud CPU containers, one instance per length, with a cap of $2\times10^{9}$ evaluations; the cost is an estimate from measured core-seconds and not from a billing record, and a first launch of each was interrupted and resumed with finished units kept. The matched table (Section S4.6) uses the exact exponential at $\theta=-0.002$ with three random-sign draws and no device data. The landscape (Section S5) rests on a few optimal samples at $N=32$ and 36.
+8. **Compiler level and noise model.** The gate counts in Table S5 come from the lowest compiler optimization level, not the level used for the device circuits (1498 against 986 at $N=10$). The noise model is a global attenuation and cannot produce the wrong-direction output seen at 89 gates (Section S4.3). The ideal distribution is the exact exponential at $\theta=-0.002$, not the Trotter circuit, whose probabilities differ by up to about 6% of the largest probability at $N=6$ (not checked at larger $N$). Annealing used 400 samples above $N=13$ in Section S4.4 and found no optimum at $N=19$ and 20. The ratio intervals in Table S6 are degenerate in places because the medians are small integers.
+9. **Studies that followed their registration.** The ceiling test (main text, Table 3) followed its registration without departures. The pilot of Section S3.4 used a cap ten times higher than the first study, 10 replicates instead of 30, 20 runs instead of 100, three arms and steps of two in $N$. The 100-run study, the analyses of Sections S4.6, S4.7 and S5, and the learned-seed arm of Section S6 followed their registrations; the random-sign control stops at $N=18$ as registered, and the random-distance baseline uses independent images. No device job was run after the hardware batches of Sections S4.2 and S4.3.
+
+## S8 Software, code and files
+
+The runs for $N\le37$ used CPU kernels on Kaggle (five kernels, four processes each) and no GPU. Random streams derive from a fixed master seed through NumPy `SeedSequence`, keyed on length, arm, replicate, run and role. Every number of the first study is read from two small JSON summaries in the project repository (`results/p87/full/summary.json` and `results/p87/dry/summary.json`), and the script `trace_check.py` recomputes each printed number from them and writes `number-trace.md`. The quantum-arm analyses used Python with iqm-client 37.1.1, Qiskit 2.1.2, NumPy, SciPy and Numba on a laptop CPU, and the device jobs went through the IQM Resonance service to the Garnet backend.
+
+**Table S10.** Where each result is produced. Paths are relative to the project repository; the code commit of the first full run is 3d94bdd.
+
+| Result | Registration | Code | Summary |
+|---|---|---|---|
+| First study, $N=27$ to 37 | `docs/phases/p87-labs-seed-control.md` | `scripts/p87/` | `results/p87/` |
+| Device and noiseless circuit | `docs/phases/p87b-quantum-arm.md` | `experiments/p87b/` | `results/p87b/` |
+| Noisy-seed model, weakened search | `docs/phases/p87c-noise-and-weak-mts.md` | `experiments/p87b/` | `results/p87b/` |
+| Ceiling beyond $N=37$ | `docs/phases/p87d-ceiling-beyond-37.md` | `experiments/p87d/` | `results/p87d/` |
+| Pilot at $N=40$ to 50 | `docs/phases/p87e-seeded-mts-n40-50.md` | `experiments/p87e/` | `results/p87e/` |
+| Matched controls, landscape | `docs/phases/p87f-matched-controls-landscape.md` | `experiments/p87f/` | `results/p87f/` |
+| 100-run study | `docs/phases/p87g-bootstrap-tts-n40-50.md` | `experiments/p87g/` | `results/p87g/` |
+| Learned seed | `docs/phases/p87h-learned-seed-arm.md` | `experiments/p87h/` | `results/p87h/` |
+
+Raw outputs that exceed the repository limit (the per-run tables of the 100-run study and the landscape files) are kept outside it with a manifest (`results/p87/MANIFEST.tsv`). The table of every run of the 100-run study is Online Resource 2.
