@@ -25,3 +25,11 @@ Independent review of the paper v107: one instance per length, charged totals wi
 
 ## Reporting
 Every outcome goes in the paper or Online Resource 1, including ones that contradict the earlier text. Raw per-run files go to ~/research-store/p87/p87i/ (hash in the manifest); summaries to results/p87i/.
+
+
+## Results (appended 2026-12-18 after the runs)
+- (i) Charged ratio (pool with seed cost over random start), 100-run study, 95% bootstrap interval: N=40 7.55 [3.59, 10.39]; N=42 0.74 [0.17, 1.93]; N=44 0.33 [0.20, 0.89]; N=46 10.92 [2.64, 16.46]. The pool is favored at N=44 only; N=42 has no verdict. File results/p87i/charged_intervals.json.
+- (ii) Ceiling test, 30 replicates, replicates 0 to 9 identical to P87d: share optimal 28/30, 21/30, 8/30, 14/30, 9/30, 9/30, 3/30, 2/30 at N=36, 38, 40, 42, 44, 46, 48, 50. The 10-replicate value of 0 of 10 at N=48 and 50 was too low. Core time 1.2 core-hours. File results/p87i/ceiling30.json.
+- (iii) Reruns of P87g cells (R, C-SA-DIV; N=40, 42, 44): primary counter equal to the stored TTS in 600 of 600 runs. Uncharged pool/random ratios under the secondary counter equal the primary ones (0.17, 0.06, 0.05). Secondary-convention charged ratio with the cost left in proposals: 288, 28, 12 (mixed conventions; no verdict).
+- (iv) Second master seed 20261219, N=42 and 44, 100 runs per arm: uncharged ratio 0.03 [0.00, 0.34] at N=42 and 0.55 [0.07, 4.48] at N=44; charged 0.43 [0.18, 1.87] and 1.06 [0.41, 5.65]. Pooled over both master seeds (post hoc, 200 per arm): uncharged 0.03 [0.01, 0.26] and 0.21 [0.05, 0.67]; charged 0.49 [0.25, 1.17] and 0.56 [0.31, 1.26]. The N=44 speed-up of the first run (0.05) is not reproduced at that size; the charged verdict does not survive the second run. Reruns cost 10.3 core-hours of laptop CPU (wall 0.6 h plus a restart after the session was interrupted at 26 of 100 units; completed units were kept).
+- Raw per-run file: ~/research-store/p87/p87i/rerun_raw.json (86 KB), also as data/p87i_rerun_runs.csv in the Zenodo folder.

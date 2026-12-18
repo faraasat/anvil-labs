@@ -37,3 +37,24 @@ for (m, N) in sorted({(m, N) for (m, N, a) in runs}, key=lambda x: (x[0], x[1]))
             out[key] = {"R_median": r0[0], "R_censored": r0[1], "pool_median": p0[0], "pool_censored": p0[1], "ratio": p0[0] / r0[0], "ratio_interval": q(bP / bR), "R_interval": q(bR), "pool_interval": q(bP)}
             print(key, "R %.3g pool %.3g ratio %.2f %s" % (r0[0], p0[0], p0[0] / r0[0], np.round(q(bP / bR), 2)))
 json.dump(out, open(os.path.join(ROOT, "results", "p87i", "rerun_summary.json"), "w"), indent=1)
+
+# Pooled over the two master seeds (post hoc, N = 42 and 44, primary counter): 200 runs per arm
+pooled = {}
+for N in (42, 44):
+    R = runs[(20261218, N, "R")] + runs[(20261219, N, "R")]; P = runs[(20261218, N, "C-SA-DIV")] + runs[(20261219, N, "C-SA-DIV")]
+    def pm(rs, idx, charged):
+        r = [rs[i] for i in idx]; cs = np.mean([x["c_seed"] for x in r]) if charged else 0
+        return km([x["tts1"] + (x["c_seed"] if charged else 0) for x in r], [x["status"] == 2 for x in r], cs)
+    n = len(R)
+    for charged in (False, True):
+        r0 = pm(R, range(n), False); p0 = pm(P, range(n), charged)
+        bR = np.array([pm(R, rng.integers(0, n, n), False)[0] for _ in range(2000)]); bP = np.array([pm(P, rng.integers(0, n, n), charged)[0] for _ in range(2000)])
+        key = f"pooled|{N}|{'charged' if charged else 'uncharged'}"
+        pooled[key] = {"n_per_arm": n, "R_median": r0[0], "pool_median": p0[0], "ratio": p0[0] / r0[0], "ratio_interval": q(bP / bR)}
+        print(key, "R %.3g pool %.3g ratio %.2f %s" % (r0[0], p0[0], p0[0] / r0[0], np.round(q(bP / bR), 2)))
+    for nm, rs in (("R", R), ("pool", P)):
+        for m in (20261218, 20261219):
+            x = [r for r in rs if (r in runs[(m, N, "R" if nm == "R" else "C-SA-DIV")])]
+            pooled[f"share_under_5e8|{N}|{nm}|{m}"] = float(np.mean([r["tts1"] < 5e8 for r in x]))
+out.update(pooled); json.dump(out, open(os.path.join(ROOT, "results", "p87i", "rerun_summary.json"), "w"), indent=1)
+print({k: round(v, 2) for k, v in pooled.items() if k.startswith("share")})

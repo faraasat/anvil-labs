@@ -309,7 +309,7 @@ Departures and scope limits of the individual studies:
 6. **Classical comparator and noiseless curve.** The annealing probabilities in Table S3 come from 2000 samples per $N$ with one seed and untuned temperatures. Figure S1b uses the exact exponential at $\theta=-0.002$, not the hardware angle or the Trotter circuit, and it stops at $N=20$.
 7. **Later classical runs.** The runs of Sections S3.4 and S3.5 were made on cloud CPU containers, one instance per length, with a cap of $2\times10^{9}$ evaluations; the cost is an estimate from measured core-seconds and not from a billing record, and a first launch of each was interrupted and resumed with finished units kept. The matched table (Section S4.6) uses the exact exponential at $\theta=-0.002$ with three random-sign draws and no device data. The landscape (Section S5) rests on a few optimal samples at $N=32$ and 36.
 8. **Compiler level and noise model.** The gate counts in Table S5 come from the lowest compiler optimization level, not the level used for the device circuits (1498 against 986 at $N=10$). The noise model is a global attenuation and cannot produce the wrong-direction output seen at 89 gates (Section S4.3). The ideal distribution is the exact exponential at $\theta=-0.002$, not the Trotter circuit, whose probabilities differ by up to about 6% of the largest probability at $N=6$ (not checked at larger $N$). Annealing used 400 samples above $N=13$ in Section S4.4 and found no optimum at $N=19$ and 20. The ratio intervals in Table S6 are degenerate in places because the medians are small integers.
-9. **Studies that followed their registration.** The ceiling test (main text, Table 3) followed its registration without departures. The pilot of Section S3.4 used a cap ten times higher than the first study, 10 replicates instead of 30, 20 runs instead of 100, three arms and steps of two in $N$. The 100-run study, the analyses of Sections S4.6, S4.7 and S5, and the learned-seed arm of Section S6 followed their registrations; the random-sign control stops at $N=18$ as registered, and the random-distance baseline uses independent images. No device job was run after the hardware batches of Sections S4.2 and S4.3.
+9. **Studies that followed their registration.** The ceiling test (main text, Table 3) followed its registration without departures. It was repeated with 30 replicates after the first draft (Section S9.3). The pilot of Section S3.4 used a cap ten times higher than the first study, 10 replicates instead of 30, 20 runs instead of 100, three arms and steps of two in $N$. The 100-run study, the analyses of Sections S4.6, S4.7 and S5, and the learned-seed arm of Section S6 followed their registrations; the random-sign control stops at $N=18$ as registered, and the random-distance baseline uses independent images. No device job was run after the hardware batches of Sections S4.2 and S4.3.
 
 ## S8 Software, code and files
 
@@ -329,3 +329,66 @@ The runs for $N\le37$ used CPU kernels on Kaggle (five kernels, four processes e
 | Learned seed | `docs/phases/p87h-learned-seed-arm.md` | `experiments/p87h/` | `results/p87h/` |
 
 Raw outputs that exceed the repository limit (the per-run tables of the 100-run study and the landscape files) are kept outside it with a manifest (`results/p87/MANIFEST.tsv`). The table of every run of the 100-run study is Online Resource 2.
+
+## S9 Checks added after the first draft (P87i)
+
+Four checks were added after review of the first draft. They were registered in `docs/phases/p87i-intervals-ceiling-robustness.md` (commit ebcaa0c, 2026-12-18) before the runs of parts (ii) to (iv); part (i) uses the stored runs of the 100-run study. Code is in `experiments/p87i/`, summaries in `results/p87i/`, and the per-run file of the reruns (`rerun_raw.json`, both counters) is in the project store and, as a table, in the Zenodo record. All runs used one laptop CPU, about 12 core-hours in total (10.3 for the reruns and 1.2 for the ceiling test).
+
+### S9.1 Other fits of the random-start growth base
+
+**Table S11.** Growth base of the random start at $N=27$ to 37 under other fits (main text, Section 3.1). The primary fit is 1.401 with bootstrap interval $[1.388, 1.415]$.
+
+| Fit | Base |
+|---|---|
+| Primary (all lengths, full-sequence energies counted) | 1.401 |
+| Second counting convention (one count per accepted move) | 1.355 |
+| 0.10 quantile of the replicate medians | 1.395 |
+| 0.90 quantile of the replicate medians | 1.415 |
+| $N=27$ to 35 only | 1.397 |
+| Weighted least squares | 1.407 |
+
+### S9.2 Intervals for the charged totals
+
+The charged time to solution of a run is its time to solution plus the seed cost of that run; runs censored at the cap stay censored. Kaplan-Meier medians and 2000-resample bootstrap intervals over runs (arms resampled independently) give Table S12 for the 100-run study.
+
+**Table S12.** Random-start median, charged annealing-pool median and their ratio, with 95% bootstrap intervals in brackets (data: `results/p87i/charged_intervals.json`).
+
+| $N$ | Random start | Annealing pool with seed cost | Ratio |
+|---|---|---|---|
+| 40 | 2.2e7 [1.6e7, 4.5e7] | 1.64e8 [1.60e8, 1.71e8] | 7.55 [3.59, 10.39] |
+| 42 | 2.5e8 [1.3e8, 1.05e9] | 1.82e8 [1.71e8, 3.30e8] | 0.74 [0.17, 1.93] |
+| 44 | 6.3e8 [2.4e8, 1.08e9] | 2.09e8 [1.89e8, 2.88e8] | 0.33 [0.20, 0.89] |
+| 46 | 1.8e7 [1.2e7, 7.4e7] | 1.99e8 [1.90e8, 2.09e8] | 10.92 [2.64, 16.46] |
+
+### S9.3 Ceiling test at 30 replicates
+
+The test of Section 3.2 was repeated with 30 replicates per length ($N=36$ to 50), with the same streams. Replicates 0 to 9 reproduce the earlier values exactly, and replicates 10 to 29 are new. The result is Table 3 of the main text; the best energies of all 240 samples are in `results/p87i/ceiling30.json`. In the earlier 10-replicate test the share at $N=48$ and 50 was 0 of 10; at 30 replicates it is 3 of 30 and 2 of 30.
+
+### S9.4 Counting convention
+
+The runs of the 100-run study at $N=40$, 42 and 44 for the random start and the annealing pool were repeated with the same random streams. The search kernel returns two counters, the primary one (every candidate energy) and the secondary one (initial population, offspring and accepted tabu moves). The primary counter matched the stored time to solution in all 600 runs. The secondary counter is about 40 times smaller for the same run, so the medians differ, but their ratios do not (Table S13). The annealing cost in accepted moves was not measured; the last column leaves it at $10^5(40N+1)$ proposals, which mixes two conventions and is shown only to state that no charged verdict follows from it.
+
+**Table S13.** Ratio of the annealing-pool median to the random-start median under both counters, secondary-counter medians in evaluations, and the secondary-counter charged ratio with the cost left in proposals.
+
+| $N$ | Ratio, primary | Ratio, secondary | Random start, secondary | Pool, secondary | Charged ratio, secondary |
+|---|---|---|---|---|---|
+| 40 | 0.17 | 0.17 | $5.6\times10^{5}$ | $9.6\times10^{4}$ | 288 |
+| 42 | 0.06 | 0.06 | $6.0\times10^{6}$ | $3.4\times10^{5}$ | 28 |
+| 44 | 0.05 | 0.05 | $1.45\times10^{7}$ | $7.6\times10^{5}$ | 12 |
+
+### S9.5 Second independent run at $N=42$ and 44
+
+The random start and the annealing pool were run again at $N=42$ and 44 with another master seed (20261219; the first run used 20261218), 100 runs per arm, the same search, pool construction and cap. Table S14 gives the medians and the share of runs that finished under $5\times10^{8}$ evaluations (random start / annealing pool). The ratios with intervals are in Table 5 of the main text.
+
+**Table S14.** Kaplan-Meier medians in evaluations (data: `results/p87i/rerun_summary.json`). "Both" pools the 100 runs of each master seed (200 per arm).
+
+| $N$ | Run | Random start | Annealing pool | Finished under $5\times10^{8}$ |
+|---|---|---|---|---|
+| 42 | first | $2.5\times10^{8}$ | $1.4\times10^{7}$ | 54% / 69% |
+| 42 | second | $4.1\times10^{8}$ | $1.1\times10^{7}$ | 51% / 73% |
+| 42 | both | $3.7\times10^{8}$ | $1.2\times10^{7}$ |  |
+| 44 | first | $6.3\times10^{8}$ | $3.3\times10^{7}$ | 46% / 67% |
+| 44 | second | $3.5\times10^{8}$ | $1.9\times10^{8}$ | 54% / 55% |
+| 44 | both | $5.0\times10^{8}$ | $1.0\times10^{8}$ |  |
+
+The pooled analysis and the secondary-counter charged ratio were not part of the registration; they are reported because they bear on the result and are labelled as such here.
