@@ -26,3 +26,29 @@ Honest status: the 100-run charged ratios (7.55, 0.74, 0.33, 10.92) were already
 
 ## Reported outcomes (all, including nulls)
 Table of p_SA(N) with Wilson intervals, c_SA(N), c/p, ln2*c/p against T0 for N=40-46; the N where C changes sign; core-hours first. Seeder requirement for a quantum arm: p_Q > ln2*c_Q/T0 at N=40-46, compared with the measured noiseless p at N=16-20 and the device signal, without claiming that a quantum seed is worse.
+
+## Blind validation at N=41, 43, 45 (registered 2026-12-18 before any run at these lengths)
+Optimal energies (Packebusch and Mertens 2016, Table 1, arXiv 1512.02475): N=41 E=108, N=43 E=109, N=45 E=118. Runs: annealing pool (SADIV, b=40N, 1e5 samples, K=100) vs random start, 100 runs per arm per length, cap 2e9, master seed 20270003, plus the bar-curve cases for p at N=41, 43, 45 (30 replicates of 1e5 samples). N=45 is cut first if the Colab budget runs short; N=41 and 43 are kept.
+
+Prediction rule (experiments/p87j/predict.py, output results/p87j_predictions.json, committed before any run): log10 p fitted on N=36-46 even (ceiling30) and log10 T0 fitted on N=40-46 even (P87g random-start KM medians), t intervals; R = ln2*c/(p*T0). Predicted charged ratio (pool/random) = R.
+
+| N | p predicted (95%) | T0 predicted | R (charged ratio) | P(R>1) | predicted sign |
+|---|---|---|---|---|---|
+| 41 | 6.6e-6 (1.2e-6 to 3.5e-5) | 8.5e7 | 2.0 | 0.61 | random start better |
+| 43 | 4.5e-6 (8.2e-7 to 2.5e-5) | 8.8e7 | 3.0 | 0.67 | random start better |
+| 45 | 3.1e-6 (5.0e-7 to 1.9e-5) | 9.2e7 | 4.4 | 0.71 | random start better |
+
+The 95% interval of R spans more than four decades at every length (T0 is not monotone in N and the fits have 2 and 4 degrees of freedom), so the prediction is weak: the sign has probability 0.61 to 0.71, not more. This is stated now so a hit is not over-read.
+
+Scoring (fixed now, reported with every hit and miss):
+1. Sign hit: observed charged ratio (pool median with seed cost charged / random-start median) on the predicted side of 1 by the point estimate. Count as inconclusive when the bootstrap interval contains 1.
+2. p hit: measured p_SA inside the predicted p interval.
+3. T0 hit: measured random-start KM median inside the predicted T0 interval.
+4. Link test (stronger, uses measured inputs): with measured p and measured T0, does sign(log R_meas) equal the sign of the observed charged ratio? Reported for N=40-46 (consistency) and N=41, 43, 45 (out of sample for the link).
+Misses go in the text and the discussion changes with them.
+
+## Colab budget re-plan (core-hours first)
+- Bar curve: 23 lengths + N=41, 43, 45 (30 reps each): about 0.8 core-h.
+- Blind validation MTS: 2 arms x 100 runs x 3 lengths; random start about 60 s/run, pool about 85 s/run (seed 25 s): 3 x 100 x (60+85) s = about 12 core-h (N=45 alone about 4 of them).
+- F held-out (N=40, 42, 44, 4 arms x 100 runs, reuse of stored arms excluded because the master seed differs): about 15 core-h; development fitness runs about 3 core-h.
+- Total about 31 core-h; Colab free CPU gives 2 cores and about 12 h per session, so about 16 wall-hours of runtime, which must be queued before 24 Dec. Order: bar curve, blind N=41 and 43, F development, F held-out, N=45.
