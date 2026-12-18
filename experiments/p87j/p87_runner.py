@@ -267,7 +267,7 @@ def sa_batch(n, b, T0, T1, nsamp, rng, states, energies):
 
 
 OPT = {16: 24, 17: 32, 18: 25, 19: 29, 20: 26, 21: 26, 22: 39, 23: 47, 24: 36, 25: 36, 26: 45, 27: 37, 28: 50, 29: 62, 30: 59, 31: 67, 32: 64, 33: 64, 34: 65, 35: 73,
-       36: 82, 37: 86, 38: 87, 40: 108, 42: 101, 44: 122, 46: 131, 48: 140, 50: 153}  # 16-37 Packebusch and Mertens 2016; 38-50 as in results/p87d/ceiling.json
+       36: 82, 37: 86, 38: 87, 40: 108, 41: 108, 43: 109, 45: 118, 42: 101, 44: 122, 46: 131, 48: 140, 50: 153}  # 16-37 Packebusch and Mertens 2016; 38-50 as in results/p87d/ceiling.json; 41, 43, 45 as registered in docs/phases/p87j-seed-criterion-bar-curve.md
 
 
 def sa_samples(N, nsamp, rng, b, T0=2.0, T1=0.2, chunk=20000):
