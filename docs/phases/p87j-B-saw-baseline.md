@@ -16,3 +16,9 @@ Reading: the evolved seeder c58 (charged 1.6e8, 8.6e8, 5.9e8 with MTS) and every
 
 ### Correction (same day): registered estimator
 The 20-35x figure used exponential-fit medians. With KM medians (results/p87j/km_summary.json): SAW 8.7e6, 1.9e7, 2.4e7 evaluations (100 of 100 reach the optimum) against random-start MTS 2.2e7, 1.2e8, 4.7e8. Ratio SAW / random start: 0.40 (0.19 to 1.10) at N=40 (not resolved), 0.16 (0.065 to 0.74) at N=42 and 0.050 (0.024 to 0.10) at N=44. SAW is the stronger bar at N=42 and 44 and the gap widens with N; at N=40 it is not resolved.
+
+## Extension 1: walk scaling N=27-50 (registered 2026-12-20, before any run)
+Self-avoiding walk, m=4 as chosen, unrestricted, 100 runs per length at N=27 to 38, 40 to 46, 48, 50 (N=39, 47, 49 skipped: optimal energies not in the runner), cap 2e9, master 20270007. Output: Kaplan-Meier median per length and a fitted growth base (least squares of log median on N over the lengths with at least half the runs reaching the optimum), 95% bootstrap interval over runs then lengths. Compared with random-start MTS growth base 1.401 (N=27-37, results/p87/full). Kill: not done by 24 Dec.
+
+## Extension 2: long-cap blind rerun (registered 2026-12-20, before any run)
+The 384 blind runs (N=41, 43, 45; R and SADIV; master 20270003) that did not reach the optimum under 2e9 are rerun with identical seeds and cap 6e9; runs that reached it under 2e9 are unchanged by determinism. Scoring is the registered one on Kaplan-Meier medians of the charged total, now scoreable where more than half the runs reach the optimum under 6e9; otherwise reported as not reached. No change to the predictions. Kill: not done by 24 Dec.
