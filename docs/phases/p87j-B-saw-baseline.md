@@ -1,0 +1,7 @@
+# P87j-B: self-avoiding-walk classical baseline (registered 2026-12-19, before any SAW run)
+Verdict: pending.
+Question: does a stand-alone self-avoiding-walk search (Boskovic et al. style) reach the LABS optimum for fewer charged evaluations than random-start MTS at N=40, 42, 44? It anchors "what a seeder must beat".
+Design: experiments/p87j/saw.py. Restart from a uniform random sequence every L = m*N steps; each step moves to the best neighbour not yet visited in the walk (Zobrist-hash visited set), random tie break. Counter: one count per neighbour energy, same as MTS. No seed cost.
+Dev (choose m only): N=34, 36, 38; m in {1, 4, 16}; 30 runs each; cap 2e8; master 20270005; pick m by log10(median charged / share reaching optimum) averaged over the three lengths.
+Held-out: chosen m; N=40, 42, 44; 100 runs; cap 2e9; master 20270006. Estimate per length: exponential-fit median (ln2 * total evaluations / hits), bootstrap 95% interval of the ratio SAW / random-start MTS (random-start rows from the F held-out run, results/p87j/heldout_summary.json source rows).
+Reading rule: ratio interval entirely below 1 = SAW is a stronger classical bar than random start; entirely above 1 = weaker; else equal. Kill: not finished by 24 Dec, recorded as a second paper.
