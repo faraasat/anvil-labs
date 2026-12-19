@@ -239,6 +239,19 @@ def run_mts(pop0, eopt, cap, rng, pcomb):
 
 
 @njit
+def random_batch(n, nsamp, rng, states, energies):
+    s = np.empty(n, dtype=np.int64)
+    C = np.zeros(n, dtype=np.int64)
+    for r in range(nsamp):
+        for q in range(n):
+            s[q] = 1 if rnd_float(rng) < 0.5 else -1
+        fill_corr(s, C)
+        energies[r] = energy_from_corr(C)
+        for q in range(n):
+            states[r, q] = s[q]
+
+
+@njit
 def sa_batch(n, b, T0, T1, nsamp, rng, states, energies):
     """nsamp independent SA runs: random start, geometric cooling T0 -> T1 over b single-flip proposals, final state kept."""
     s = np.empty(n, dtype=np.int64)

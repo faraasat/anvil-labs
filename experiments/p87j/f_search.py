@@ -1,7 +1,9 @@
-"""P87j-F search loop: a language model proposes seeder programs, each scored on the CPU VM (f_eval.py). Resumes from the log. Needs RC_ALLOW_PROXY=1 (Kaggle model proxy, daily stop 6.9 USD)."""
+"""P87j-F search loop: a language model proposes seeder programs, each scored on the CPU VM (f_eval.py). Resumes from the log. Needs RC_ALLOW_PROXY=1 (Kaggle model proxy, daily stop 9.5 USD)."""
 import os, sys, json, re, hashlib, subprocess, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "quantum_agent_security", "agent_pilot"))
+import robust
 from robust import RobustChat, kaggle_daily_used
+robust.PROXY_CAP = 9.5  # Kaggle daily cap is 10 USD (user, 2026-12-19)
 
 VM, ZONE, MODEL, MAXCALLS = "p87j-f", "us-central1-a", "google/gemini-3.6-flash", 40
 D = os.path.expanduser("~/research-store/p87/p87j/F"); os.makedirs(D + "/cand", exist_ok=True)
@@ -47,7 +49,7 @@ def main():
     scored = lambda: sum(1 for r in rows if r.get("kind") == "llm" and r.get("err") != "no code block")
     while scored() < MAXCALLS and calls < 2 * MAXCALLS:
         used = kaggle_daily_used()
-        if used is None or used >= 6.9:
+        if used is None or used >= 9.5:
             print("stop: proxy spend", used); return
         good = sorted([r for r in rows if r.get("fitness") is not None], key=lambda r: r["fitness"])[:3]
         ctx = "\n\n".join(f"### program {r['name']} (fitness {r['fitness']:.3f}; lower is better; per length: " + json.dumps({k: [round(v['value']), v['share'], round(v['seed'])] for k, v in r['per_length'].items()}) + " as [total cost per optimum, share reaching optimum, mean seed charge])\n```python\n" + open(f"{D}/cand/{r['name']}.py").read() + "\n```" for r in good)
