@@ -29,3 +29,6 @@ The first 40 model calls returned code in only 4 cases (c01, c05, c14, c38): the
 Summary: results/p87j/heldout_summary.json (experiments/p87j/score_heldout.py; medians are exponential-fit with seed cost added, bootstrap 2000).
 Frozen candidate c58 vs annealing pool (SADIV), charged-total ratio (95% interval): N=40 0.50 (0.30-0.78) win; N=42 1.52 (1.00-2.23) no win; N=44 0.63 (0.40-0.93) win. Registered rule met at N=40 and N=44, not at N=42.
 c58 vs random start: 0.90 (0.50-1.55), 1.47 (0.93-2.37), 0.68 (0.42-1.07); no length where the interval is below 1. Reported as a win over the pool at two of three lengths, not over a random start.
+
+### Correction (same day): registered estimator
+The ratios above used exponential-fit medians, not the registered KM medians. With KM medians of charged totals (results/p87j/km_summary.json): c58 / annealing pool = 0.083 (0.067 to 0.23) at N=40 (rule met), 2.16 (0.64 to 5.3) at N=42 and 0.36 (0.10 to 1.58) at N=44 (rule NOT met). c58 / random start = 0.64 (0.31 to 2.6), 3.2 (0.73 to 21) and 0.34 (0.10 to 1.1). So the frozen candidate meets the registered rule at one length of three and shows no gain over the random start. The earlier claim of wins at N=40 and 44 is withdrawn.

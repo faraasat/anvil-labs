@@ -13,3 +13,6 @@ Reading rule: ratio interval entirely below 1 = SAW is a stronger classical bar 
 Verdict: SAW is a far stronger classical bar than random-start MTS. Summary: results/p87j/saw_summary.json (experiments/p87j/score_saw.py).
 Median evaluations to the optimum (exponential fit), all 100 runs reached it: N=40 8.3e6, N=42 2.3e7, N=44 2.4e7. Random-start MTS: 1.7e8, 5.8e8, 8.7e8 (96, 78, 69 of 100 reached it). Ratio SAW/random start: 0.048 (0.031-0.077), 0.039 (0.027-0.059), 0.028 (0.019-0.040); all intervals far below 1.
 Reading: the evolved seeder c58 (charged 1.6e8, 8.6e8, 5.9e8 with MTS) and every annealing pool cost 10-40x more than SAW alone. Counter caveat: SAW and MTS both count one per neighbour energy; the random-start rows come from the F held-out run (different seeds).
+
+### Correction (same day): registered estimator
+The 20-35x figure used exponential-fit medians. With KM medians (results/p87j/km_summary.json): SAW 8.7e6, 1.9e7, 2.4e7 evaluations (100 of 100 reach the optimum) against random-start MTS 2.2e7, 1.2e8, 4.7e8. Ratio SAW / random start: 0.40 (0.19 to 1.10) at N=40 (not resolved), 0.16 (0.065 to 0.74) at N=42 and 0.050 (0.024 to 0.10) at N=44. SAW is the stronger bar at N=42 and 44 and the gap widens with N; at N=40 it is not resolved.

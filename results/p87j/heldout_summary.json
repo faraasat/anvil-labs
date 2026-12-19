@@ -106,5 +106,6 @@
     1.065015927033883
    ]
   }
- }
+ },
+ "estimator_warning": "Secondary: exponential-fit medians (ln2 * total time / hits), NOT the registered Kaplan-Meier estimator. The primary scoring is results/p87j/km_summary.json (experiments/p87j/km_rescore.py); where the two differ, the KM result is the one to report."
 }
