@@ -5,3 +5,6 @@ Design: experiments/p87j/saw.py. Restart from a uniform random sequence every L 
 Dev (choose m only): N=34, 36, 38; m in {1, 4, 16}; 30 runs each; cap 2e8; master 20270005; pick m by log10(median charged / share reaching optimum) averaged over the three lengths.
 Held-out: chosen m; N=40, 42, 44; 100 runs; cap 2e9; master 20270006. Estimate per length: exponential-fit median (ln2 * total evaluations / hits), bootstrap 95% interval of the ratio SAW / random-start MTS (random-start rows from the F held-out run, results/p87j/heldout_summary.json source rows).
 Reading rule: ratio interval entirely below 1 = SAW is a stronger classical bar than random start; entirely above 1 = weaker; else equal. Kill: not finished by 24 Dec, recorded as a second paper.
+
+## Dev result and choice (2026-12-19)
+30 runs per cell, all reached the optimum within 2e8. Fitness (lower better): m=1 6.459, m=4 6.291, m=16 6.337. Chosen m=4 (L=4N). Median evaluations at N=34/36/38 for m=4: 1.0e6, 1.6e6, 4.6e6 (random-start MTS: 3.4e6, 1.2e7, 4.4e6). Held-out run launched next with m=4.
