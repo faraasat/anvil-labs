@@ -52,3 +52,10 @@ Misses go in the text and the discussion changes with them.
 - Blind validation MTS: 2 arms x 100 runs x 3 lengths; random start about 60 s/run, pool about 85 s/run (seed 25 s): 3 x 100 x (60+85) s = about 12 core-h (N=45 alone about 4 of them).
 - F held-out (N=40, 42, 44, 4 arms x 100 runs, reuse of stored arms excluded because the master seed differs): about 15 core-h; development fitness runs about 3 core-h.
 - Total about 31 core-h; Colab free CPU gives 2 cores and about 12 h per session, so about 16 wall-hours of runtime, which must be queued before 24 Dec. Order: bar curve, blind N=41 and 43, F development, F held-out, N=45.
+
+## Blind result (N=41, 43, 45; 600 runs, master 20270003, cap 2e9) - 2026-12-19
+Summary: results/p87j/blind_summary.json. Scored against the registered rule:
+- p hit: 3 of 3.
+- Sign hit: 0 of 3. Predicted charged ratio (pool/random) 2.0, 3.0, 4.4; observed 0.86, 0.63, 0.84 (point estimates favour the pool; 90% bootstrap intervals 0.51-1.43, 0.35-1.13, 0.51-1.43 all contain 1, so inconclusive on direction).
+- T0 hit: the predicted medians (about 9e7) were 25-60x below the measured ones (2.3e9-5.5e9, exponential fit; under half of runs reached the optimum in the cap). The wide registered interval technically contains them, but the point forecast failed.
+- Link test: with measured p and T0 the criterion gives about 0.2 (pool better), same side of 1 as observed. The criterion holds; the T0 extrapolation from even N does not carry to odd N.

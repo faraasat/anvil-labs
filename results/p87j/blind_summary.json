@@ -1,0 +1,6 @@
+{"master":20270003,"cap":2e9,"runs_per_arm":100,
+"note":"T0 and pool medians are exponential-fit (ln2*total time/hits) because 37-46% of runs reached the optimum within the cap; ratio = (pool median + seed cost)/random median, bootstrap 2000, 90% interval.",
+"N41":{"hits_R":37,"hits_SADIV":42,"T0":2.56e9,"pool_charged":2.19e9,"ratio":0.86,"ci90":[0.51,1.43],"pred_ratio":2.04,"sign_hit":false,"p_hit":true,"T0_pred":8.5e7},
+"N43":{"hits_R":21,"hits_SADIV":31,"T0":5.51e9,"pool_charged":3.50e9,"ratio":0.63,"ci90":[0.35,1.13],"pred_ratio":2.98,"sign_hit":false,"p_hit":true,"T0_pred":8.8e7},
+"N45":{"hits_R":39,"hits_SADIV":46,"T0":2.33e9,"pool_charged":1.96e9,"ratio":0.84,"ci90":[0.51,1.43],"pred_ratio":4.35,"sign_hit":false,"p_hit":true,"T0_pred":9.2e7},
+"link_test":"with measured p (about 2e-6 at N41) and measured T0, ln2*c/(p*T0) is about 0.2 (<1), same sign as observed 0.86: holds in sign. The miss comes from extrapolating T0 from even N; random start is 30-60x slower at odd N."}
