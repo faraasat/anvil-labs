@@ -24,3 +24,8 @@ The first 40 model calls returned code in only 4 cases (c01, c05, c14, c38): the
 
 ## Freeze (2026-12-19)
 42 scored candidates (spend within cap). Best by development fitness alone: c58, sha256 5176f9c9...4017 (experiments/p87j/f_frozen_c58.py, .sha). Dev fitness 6.336 vs random start 6.753, pool 1e4 7.233, pool 1e5 8.158. Committed before any run at N>=40. Held-out test next: N=40, 42, 44, 100 runs per arm, master 20270002, cap 2e9.
+
+## Held-out result (N=40, 42, 44; 100 runs per arm, master 20270002, cap 2e9) - 2026-12-19
+Summary: results/p87j/heldout_summary.json (experiments/p87j/score_heldout.py; medians are exponential-fit with seed cost added, bootstrap 2000).
+Frozen candidate c58 vs annealing pool (SADIV), charged-total ratio (95% interval): N=40 0.50 (0.30-0.78) win; N=42 1.52 (1.00-2.23) no win; N=44 0.63 (0.40-0.93) win. Registered rule met at N=40 and N=44, not at N=42.
+c58 vs random start: 0.90 (0.50-1.55), 1.47 (0.93-2.37), 0.68 (0.42-1.07); no length where the interval is below 1. Reported as a win over the pool at two of three lengths, not over a random start.
