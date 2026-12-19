@@ -1,0 +1,12 @@
+# P87m: the ANVIL criterion as a statement with proof (2026-12-20)
+Verdict: sufficient condition proved; necessity holds only under an assumption that the data can check but not prove.
+
+Setting. A seeder draws S independent samples, each costing c evaluations and each an exact optimum with probability p. The seeded search then starts from a pool built from them and stops at the first evaluation of an optimum. The random start needs T0 evaluations at the median. Charged total = S*c + (evaluations after the pool).
+
+Proposition 1 (sufficient). Let S* = ceil(ln2 / p) (equivalently the smallest S with 1-(1-p)^S >= 1/2). If the pool is the S* samples (or contains them) and a pool member that is optimal is detected when evaluated (cost at most K, the pool size, after the samples), then P(charged total <= S* c + K) >= 1/2, so the median charged total is at most S* c + K <= ln2*c/p + c + K. Hence ln2*c/p + c + K < T0 implies pool median < random-start median.
+Proof. The number of optimal samples among S* is at least 1 with probability 1-(1-p)^S* >= 1-e^(-p S*) >= 1/2. On that event the search ends no later than after the S* samples and one pass over the pool. QED.
+
+Proposition 2 (necessity under Assumption A). Assumption A: a search started from a pool with no optimal member has charged-after-seed time stochastically no smaller than the random-start time T. Let t < T0 and S be the seed size. Then P(total <= t) <= P(pool holds an optimum) * 1{S c <= t} + (1-P(pool holds an optimum)) * P(T <= t - S c) <= 1-(1-p)^S if S c <= t, else 0 for the first term; and P(T <= t - S c) <= P(T <= t) < 1/2. So the median charged total exceeds t unless 1-(1-p)^S >= 1/2 with S c <= t, i.e. unless S >= ln2/p and S c <= t. Therefore the pool median is below T0 only if ln2*c/p < T0 up to the ceil and the K terms.
+Reading: Prop 1 and 2 give "pool median < random-start median iff ln2*c/p is below T0 (up to c and K), given Assumption A". Assumption A is what a pool of non-optimal annealed sequences might violate (good non-optimal members do speed the search); it is tested by the data: a pool with fewer optima than predicted but a faster search would break it.
+Consequence for the paper: ANVIL is exactly the threshold form of Prop 1; the criterion is tight only if A holds. LABS blind test and MaxCut/spin-glass studies test A indirectly through the sign of the charged ratio.
+Limit stated honestly: the proposition is elementary. Its value is to make ANVIL precise (what is sufficient, what is assumed), not to be a deep theorem.
