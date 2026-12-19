@@ -21,3 +21,6 @@ Calibration of the baselines on the registered development lengths (N=24 to 32; 
 
 ## Amendment 2 (2026-12-19, after 40 calls, before any further call)
 The first 40 model calls returned code in only 4 cases (c01, c05, c14, c38): the model spent the 3,500-token output limit on reasoning and the reply was cut before the code (checked on a fresh call: 3,496 output tokens, 572 characters returned). The other 36 calls produced no program and no score, so they carry no information about program quality. Development scores so far: random start 6.753, annealing pool 1e4 7.233, annealing pool 1e5 8.158, c01 6.532, c05 6.678, c14 6.615, c38 6.599 (lower is better). Change: output limit 14,000 tokens and the cap of 40 now counts calls that returned a scored program (hard stop at 80 calls in all and at 6.9 USD proxy spend). Everything else, including selection by development fitness alone and the freeze before any run at N>=40, is unchanged. All calls, failed ones included, stay in dev_log.jsonl.
+
+## Freeze (2026-12-19)
+42 scored candidates (spend within cap). Best by development fitness alone: c58, sha256 5176f9c9...4017 (experiments/p87j/f_frozen_c58.py, .sha). Dev fitness 6.336 vs random start 6.753, pool 1e4 7.233, pool 1e5 8.158. Committed before any run at N>=40. Held-out test next: N=40, 42, 44, 100 runs per arm, master 20270002, cap 2e9.
