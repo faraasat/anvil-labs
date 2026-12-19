@@ -22,3 +22,8 @@ Self-avoiding walk, m=4 as chosen, unrestricted, 100 runs per length at N=27 to 
 
 ## Extension 2: long-cap blind rerun (registered 2026-12-20, before any run)
 The 384 blind runs (N=41, 43, 45; R and SADIV; master 20270003) that did not reach the optimum under 2e9 are rerun with identical seeds and cap 6e9; runs that reached it under 2e9 are unchanged by determinism. Scoring is the registered one on Kaplan-Meier medians of the charged total, now scoreable where more than half the runs reach the optimum under 6e9; otherwise reported as not reached. No change to the predictions. Kill: not done by 24 Dec.
+
+### Extension 1 result (2026-12-20): walk scaling N=27-50 (2100 runs, master 20270007)
+Summary: results/p87j/saw_scaling_summary.json (experiments/p87j/score_saw_scaling.py). KM medians (evaluations): N=27 2.9e5, 30 2.0e5, 33 1.7e6, 36 2.0e6, 37 4.4e6, 38 4.9e6, 40 7.5e6, 41 1.1e8, 42 2.1e7, 43 4.2e8 (96 of 100 reach the optimum), 44 2.5e7, 45 6.0e7, 46 1.6e7, 48 1.3e8, 50 7.1e7.
+Growth base (least squares of ln median on N, two-stage bootstrap 95%): N=27-37 1.402 (1.366 to 1.439), the same as the random-start MTS base 1.401 over those lengths; N=27-50 1.380 (1.369 to 1.394); N=38-50 1.195 (1.174 to 1.233), but that range is dominated by instance difficulty: odd lengths 41, 43, 45 cost 5 to 20 times more than their even neighbours.
+Reading: the walk is a constant factor cheaper than MTS at the lengths compared (1.2 to 2 times at N=34-37, 2.5 to 20 times at N=40-44) and does NOT show a better growth base over N=27-37. The earlier statement that the gap widens with N rests on three lengths of one instance each and must not be repeated as a scaling claim.
