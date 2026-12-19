@@ -1,6 +1,6 @@
 # Online Resource 1: Supplementary methods and results
 
-**Article:** A descriptive classical-seed control for quantum-seeded memetic tabu search on LABS
+**Article:** ANVIL: an annealed-pool viability limit and a classical walk bar for quantum-seeded memetic tabu search on LABS
 
 **Journal:** Quantum Machine Intelligence
 
