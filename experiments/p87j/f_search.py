@@ -42,9 +42,10 @@ def main():
     for nm, f in [("b0_random", "b0_random.py"), ("b2_sadiv_1e4", "b2_sadiv_1e4.py"), ("b1_sadiv_1e5", "b1_sadiv_1e5.py")]:
         if nm not in done:
             row = evaluate(nm, open(f"{HERE}/f_baselines/{f}").read()); row["kind"] = "baseline"; open(LOG, "a").write(json.dumps(row) + "\n"); print(nm, row.get("fitness"), flush=True)
-    rows = logrows(); chat = RobustChat([("proxy", MODEL)], max_tokens=3500, temperature=0.8)
+    rows = logrows(); chat = RobustChat([("proxy", MODEL)], max_tokens=14000, temperature=0.8)
     calls = sum(1 for r in rows if r.get("kind") == "llm")
-    while calls < MAXCALLS:
+    scored = lambda: sum(1 for r in rows if r.get("kind") == "llm" and r.get("err") != "no code block")
+    while scored() < MAXCALLS and calls < 2 * MAXCALLS:
         used = kaggle_daily_used()
         if used is None or used >= 6.9:
             print("stop: proxy spend", used); return
@@ -52,7 +53,7 @@ def main():
         ctx = "\n\n".join(f"### program {r['name']} (fitness {r['fitness']:.3f}; lower is better; per length: " + json.dumps({k: [round(v['value']), v['share'], round(v['seed'])] for k, v in r['per_length'].items()}) + " as [total cost per optimum, share reaching optimum, mean seed charge])\n```python\n" + open(f"{D}/cand/{r['name']}.py").read() + "\n```" for r in good)
         fails = [r for r in rows[-4:] if r.get("fitness") is None]
         note = ("\nRecent failures: " + "; ".join(f"{r['name']}: {r.get('err')}" for r in fails)) if fails else ""
-        msg = f"Current best programs:\n\n{ctx}{note}\n\nPropose one new program that should have a lower fitness (a different idea or a refinement). Call {calls + 1} of {MAXCALLS}."
+        msg = f"Current best programs:\n\n{ctx}{note}\n\nPropose one new program that should have a lower fitness (a different idea or a refinement). Be brief: reason for a short while, then give the code."
         try:
             out = chat.chat(SPEC, [{"role": "user", "content": msg}])
         except Exception as e:
