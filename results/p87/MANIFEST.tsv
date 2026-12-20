@@ -9,4 +9,4 @@ p87f	~/research-store/p87/p87f/landscape_N36.npz	291939	926e3657a563651e7fbc64a8
 p87h	raw.json	54720	c4a9a90cff95f11b9a7dd03f15bf014c3f058419b2015ef3fb58f965e8de6bbd	local run 2026-12-17	under 200 KB, kept in store only
 p87-esm1	papers/P87-labs-seed-control/submission/ESM_1.pdf (local, untracked: over the size limit; rebuild with tectonic from ESM_1.tex)	229263	3c676fb8dc383b9e4ca3285200afbbca361370a214bb545ef26adeef3c1fb27c	papers/P87-labs-seed-control/submission/ESM_1.tex
 p87-runs	results/p87/runs/*.tar.gz (9 archives of the per-run CSVs; git LFS)	1452000	-	packed 2026-12-20 from ~/research-store/p87	git lfs; ESM_1.pdf (both copies) also LFS since 2026-12-20
-p87n	results/p87/runs/p87n.tar.gz (P87n per-run CSVs and JSON; git LFS); summary results/p87n/summary.json	9903	-	scored 2026-12-20 by experiments/p87n/score.py	shots_N.npy (1e5 samples, N=27..30) kept in store only
+p87n	results/p87/runs/p87n.tar.gz (P87n per-run CSVs and JSON; git LFS); summary results/p87n/summary.json	13993	-	scored 2026-12-21 by experiments/p87n/score.py	shots_N.npy (1e5 samples, N=27..32) kept in store only
