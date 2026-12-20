@@ -214,7 +214,7 @@ def main():
         rng = np.random.SeedSequence([a.master, n, a.rep, 9]).generate_state(1, dtype=np.uint64).copy(); st, en = sa_samples(n, nbr, a.nsamp, rng, 40 * n)
         k = int((en == a.eopt).sum()); row = dict(kind="bar", n=n, rep=a.rep, nsamp=a.nsamp, n_opt=k, p=k / a.nsamp, best=int(en.min()), c=40 * n + 1, core_s=round(time.time() - t0, 2))
     elif a.case == "mts":
-        ai = {"R": 0, "SADIV": 1}[a.arm]; rng = np.random.SeedSequence([a.master, n, ai, a.run, 0]).generate_state(1, dtype=np.uint64).copy(); pool, cost = make_pool(a.arm, n, nbr, rng)
+        ai = {"R": 0, "SADIV": 1}[a.arm]; rng = np.random.SeedSequence([a.master, n, ai, a.run, 0]).generate_state(1, dtype=np.uint64).copy(); pool, cost = make_pool(a.arm, n, nbr, rng, nsamp=a.nsamp)
         rng2 = np.random.SeedSequence([a.master, n, ai, a.run, 1]).generate_state(1, dtype=np.uint64).copy(); r = run_mts(pool, nbr, a.eopt, a.cap, rng2, 0.9)
         row = dict(kind="mts", n=n, arm=a.arm, run=a.run, tts1=int(r[0]), status=int(r[2]), seed_cost=cost, core_s=round(time.time() - t0, 2))
     else:

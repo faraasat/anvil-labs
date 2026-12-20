@@ -9,3 +9,8 @@ Predictions (committed before any blind run, experiments/p87j/predict_mc.py -> r
 Blind runs (master 20270104, cap 2e9): 100 runs of random start and annealing pool and 100 walks per n; p from 30 x 1e5 fresh samples on the blind graphs.
 Scoring (as LABS): p inside its interval; T0 inside its interval; observed charged ratio (KM median of pool charged total / random start) on the predicted side of 1 with bootstrap 95% interval; link test with measured p and T0. If fewer than half the runs reach the optimum the median is not reached and is reported as such.
 Kill: not finished by 24 Dec.
+
+## Result of the registered blind phase (2026-12-20, scored from the bucket; experiments/p87j/score_mc.py, results/p87j/blind_p87k_mc.json)
+Predictions timestamped 2026-12-19T21:28:39Z on the VM before any blind run (sha256 12141530...). All 8 intervals (p and T0 at n=110,150,190,230) contain the measured value. Registered sign: random start better at every n; observed pool/random charged ratio 1590, 984, 169, 181 (CIs exclude 1), so the sign is right but UNINFORMATIVE: the pool arm as registered uses 1e5 samples per pool (charged 4.4e8 to 9.2e8), far above ln2/p samples, so it loses to any random start under 1e7. Stand-alone walk / random start: 0.28, 0.26, 0.34, 0.27 (resolved).
+## Amendment A1 (written after seeing the above, NOT pre-registered): right-sized pool arm
+Pool of S = ceil(ln2 / p_pred) annealing samples (p_pred from the committed predictions), 100 runs per n, master BASE+5, both problems; this is the pool ANVIL actually describes. Prediction from the same file: sign of ln2 c/(p T0). Reported as a post-hoc test.
