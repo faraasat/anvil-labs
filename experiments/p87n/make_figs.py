@@ -60,3 +60,23 @@ for i in range(4):
 ax.set_xticks(range(5)); ax.set_xticklabels(Ms); ax.set_yticks(range(4)); ax.set_yticklabels(Ns); ax.set_xlabel("restart multiple m (restart every mN steps)"); ax.set_ylabel("N")
 ax.spines[:].set_visible(False); cb = fig.colorbar(im, ax=ax, ticks=[-1, 0, 1]); cb.ax.set_yticklabels(["0.5", "1", "2"]); cb.set_label("median / median at m = 4", fontsize=7)
 fig.tight_layout(); save(fig, "fig8_restart_length.png")
+
+# Figure 9: noiseless quantum seeds (needs p87n_summary.json and bar_summary.json in DATADIR)
+if os.path.exists(os.path.join(D, "p87n_summary.json")):
+    Q = J("p87n_summary.json"); A = J("bar_summary.json"); Ns = [n for n in range(27, 33) if str(n) in Q]
+    fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.9), gridspec_kw={"width_ratios": [1.25, 1]})
+    a = ax[0]
+    a.plot(Ns, [Q[str(n)]["ln2_over_p_q"] for n in Ns], "o-", color=VER, ms=4, lw=1, label="quantum pool, ln 2 / p (c = 1)")
+    a.plot(Ns, [A[str(n)]["ln2_c_over_p"] for n in Ns if str(n) in A], "s-", color=ORG, ms=4, lw=1, label="annealing pool, ln 2 c / p")
+    mt = [(n, Q[str(n)]["T0"]) for n in Ns]
+    a.plot([n for n, _ in mt if not Q[str(n)].get("T0_extrapolated")], [t for n, t in mt if not Q[str(n)].get("T0_extrapolated")], "o-", color=BLK, ms=4, lw=1, label="random-start median T0")
+    ex = [(n, t) for n, t in mt if Q[str(n)].get("T0_extrapolated")]
+    if ex: a.plot(*zip(*ex), "o", mfc="white", color=BLK, ms=4, label="T0 extrapolated (base 1.40)")
+    a.set_yscale("log"); a.set_xlabel("sequence length N"); a.set_ylabel("evaluations"); a.set_title("a  cost to beat, noiseless circuit", loc="left", fontsize=8)
+    a.legend(frameon=False, fontsize=6.5, loc="upper left")
+    b = ax[1]; Nb = [n for n in Ns if "ratio_Q_over_R" in Q[str(n)]]
+    pt = [Q[str(n)]["ratio_Q_over_R"] for n in Nb]
+    b.errorbar(Nb, [p[0] for p in pt], yerr=[[p[0] - p[1] for p in pt], [p[2] - p[0] for p in pt]], fmt="o", color=VER, ms=4, lw=0.9, capsize=2)
+    b.axhline(1, color=BLK, lw=0.7, ls=":"); b.set_xlabel("sequence length N"); b.set_ylabel("charged median, quantum / random start")
+    b.set_title("b  seeded search, 95% interval", loc="left", fontsize=8); b.set_xticks(Nb)
+    fig.tight_layout(); save(fig, "fig9_quantum_seed.png")

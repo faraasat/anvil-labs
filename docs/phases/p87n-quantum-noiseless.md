@@ -17,3 +17,10 @@ Compute: one e2-highmem-16 VM (128 GB), about 4 to 6 hours, about $5; data to gs
 
 ## Log (append only)
 - 2026-12-20 code validated (qsim.py exact vs dense sequential at N=6, 8, 10); VM p87n-q (e2-highmem-16) created; pipeline started after this entry.
+- 2026-12-20 dev grid done; theta* = -0.002 (rule applied by choose_theta.py); test N=27.. started
+
+## Result (2026-12-20)
+- theta* = -0.002 (dev geometric-mean r: -0.002 52.3, -0.005 22.9, -0.001 15.2, -0.0005 4.9). Part A at N=27..32 exact; Part B at N=27..30 (100 runs per arm, all 200 runs per N reached the optimum). Scoring: experiments/p87n/score.py -> results/p87n/summary.json. Raw per-run CSVs: results/p87/runs/p87n.tar.gz.
+- p_q 3.87e-6 (N=27) to 7.27e-7 (N=32), 130-390x uniform. Price ln2/p_q+101 / T0 at c=1: 0.45, 0.80, 0.81, 1.10, 1.19*, 0.98* (*T0 extrapolated, base 1.401). At c=N: 12-37x T0.
+- H_A (pool fails the bar at every N): falsified at N=27, 28, 29 (c=1). H_B (Q/R interval above 1): not supported; Q/R = 0.66 (0.45-1.16), 1.12 (0.68-1.63), 0.68 (0.49-1.06), 1.10 (0.79-1.75). Pool held an optimum in 0-1 of 100 runs.
+- Not run: seeded search at N=31, 32 (T0 extrapolated); N=33-37. VM p87n-q deleted after retrieval (run time about 3.6 h, e2-highmem-16).
