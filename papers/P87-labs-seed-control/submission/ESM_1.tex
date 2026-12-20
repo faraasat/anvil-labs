@@ -382,4 +382,180 @@ $N$ & Run & Random start & Annealing pool & Finished under $5\times10^{8}$ \\ \m
 
 The pooled analysis and the secondary-counter charged ratio were not part of the registration; they are reported because they bear on the result and are labelled as such here.
 
+
+\section*{S10\quad Registered estimator and re-scoring of the later studies (P87j)}
+
+The studies of Sections 3.6 to 3.9 of the article were registered with the Kaplan-Meier median of the charged total as the estimator (seed cost plus evaluations to the optimum; a run that did not reach the optimum counts at the cap plus its seed cost; the median is reached only if at least half the runs reach the optimum). They were first scored with an exponential fit of the censored times (medians of the form $\ln2\cdot\sum t/\text{hits}$), which is not the registered estimator and overstates heavy-tailed medians. The first reports in the project repository, and statements made at that time that the program-search seeder won at $N=40$ and 44 and that the walk was 20 to 35 times cheaper than the random start, rested on that fit and are withdrawn. The registered scoring (\texttt{experiments/p87j/km\_rescore.py}, \texttt{results/p87j/km\_summary.json}) gives the numbers of the article. The exponential-fit values are kept in \texttt{results/p87j/*\_summary.json} with a warning key. For the blind test of Section 3.6 the exponential fit gave pool-to-random ratios of 0.86 (0.51 to 1.43), 0.63 (0.35 to 1.13) and 0.84 (0.51 to 1.43) at $N=41$, 43 and 45; for the frozen program against the annealing pool 0.50, 1.52 and 0.63 at $N=40$, 42 and 44; and for the walk against the random start 0.048, 0.039 and 0.028. The interval of the blind test labelled 90\% in the first summary is a 95\% interval and was corrected.
+
+\textbf{Table S15.} Kaplan-Meier medians of the charged total, held-out lengths (100 runs per arm, cap $2\times10^{9}$, master seed 20270002; walk 100 runs; runs reaching the optimum in brackets; data: \texttt{results/p87j/km\_summary.json}).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{llllll}\toprule
+$N$ & Random start & Annealing pool & Annealing 40N seed & Frozen program c58 & Walk \\\midrule
+40 & 2.2$\times10^{7}$ (96) & 1.6$\times10^{8}$ (96) & 2.0$\times10^{8}$ (96) & 1.4$\times10^{7}$ (98) & 8.7$\times10^{6}$ (100) \\
+42 & 1.2$\times10^{8}$ (78) & 1.7$\times10^{8}$ (85) & 9.0$\times10^{8}$ (65) & 3.8$\times10^{8}$ (68) & 1.9$\times10^{7}$ (100) \\
+44 & 4.7$\times10^{8}$ (69) & 4.3$\times10^{8}$ (70) & 5.7$\times10^{8}$ (68) & 1.6$\times10^{8}$ (79) & 2.4$\times10^{7}$ (100) \\
+\bottomrule\end{tabular}}\end{center}
+
+\section*{S11\quad Long-cap rerun of the LABS blind test (P87j)}
+
+At the registered cap of $2\times10^{9}$ fewer than half of the 100 runs per arm reached the optimum at $N=41$, 43 and 45, so no Kaplan-Meier median existed. The 384 runs that had not reached the optimum (\texttt{experiments/p87j/score\_longcap.py} lists the cases) were rerun with the same seeds, the same code and a cap of $6\times10^{9}$ evaluations (master seed 20270003). The search is deterministic given its seed, so runs that had reached the optimum under the first cap are unchanged and are not rerun. The rerun was registered as an extension of the walk study (\texttt{docs/phases/p87j-B-saw-baseline.md}, Extension 2) before it ran. The first launch lost under an hour of in-flight work when the machine was stopped to change its storage permission and was restarted from the unfinished cases.
+
+\textbf{Table S16.} Blind test after the long cap (100 runs per arm; Kaplan-Meier medians of the charged total; data: \texttt{results/p87j/blind\_longcap\_summary.json}).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{llllll}\toprule
+$N$ & Random start, median & Reaching optimum & Pool, median & Reaching optimum & Pool / random start (95\% interval) \\\midrule
+41 & 4.4$\times10^{9}$ & 56 & 5.3$\times10^{9}$ & 50 & 1.18 (0.31 to 1.68) \\
+43 & not reached & 29 & not reached & 43 & not scored \\
+45 & 4.7$\times10^{9}$ & 53 & 2.8$\times10^{9}$ & 58 & 0.60 (0.24 to 1.63) \\
+\bottomrule\end{tabular}}\end{center}
+
+\section*{S12\quad The self-avoiding walk (P87j-B)}
+
+The walk moves to the best unvisited single-flip neighbour, breaking ties at random, and restarts from a new random sequence after $L=mN$ steps or when no unvisited neighbour is left. Visited sequences are held in a hash table keyed by a 64-bit Zobrist hash of the sign pattern. One neighbour energy counts as one evaluation. The walk length $m$ was chosen on $N=34$, 36 and 38 (30 runs per cell, cap $2\times10^{8}$) by the mean of $\log_{10}$(median charged total / share reaching the optimum): 6.439 for $m=1$, 6.285 for $m=4$ and 6.428 for $m=16$. Code: \texttt{experiments/p87j/saw.py}. The walk is our implementation of the idea of the stochastic solvers of Boskovic et al. (2017), which are restricted to skew-symmetric sequences; ours searches all sequences.
+
+\textbf{Table S17.} Walk scaling: Kaplan-Meier median evaluations and runs reaching the optimum (100 runs per length, cap $2\times10^{9}$, master seed 20270007; data: \texttt{results/p87j/saw\_scaling\_summary.json}).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{lll}\toprule
+$N$ & Median & Runs reaching optimum \\\midrule
+27 & 2.9$\times10^{5}$ & 100 \\
+28 & 1.8$\times10^{5}$ & 100 \\
+29 & 1.7$\times10^{5}$ & 100 \\
+30 & 2.0$\times10^{5}$ & 100 \\
+31 & 2.4$\times10^{5}$ & 100 \\
+32 & 7.3$\times10^{5}$ & 100 \\
+33 & 1.7$\times10^{6}$ & 100 \\
+34 & 1.2$\times10^{6}$ & 100 \\
+35 & 3.1$\times10^{6}$ & 100 \\
+36 & 1.9$\times10^{6}$ & 100 \\
+37 & 4.4$\times10^{6}$ & 100 \\
+38 & 4.9$\times10^{6}$ & 100 \\
+40 & 7.5$\times10^{6}$ & 100 \\
+41 & 1.1$\times10^{8}$ & 100 \\
+42 & 2.1$\times10^{7}$ & 100 \\
+43 & 4.2$\times10^{8}$ & 96 \\
+44 & 2.5$\times10^{7}$ & 100 \\
+45 & 6.0$\times10^{7}$ & 100 \\
+46 & 1.6$\times10^{7}$ & 100 \\
+48 & 1.3$\times10^{8}$ & 100 \\
+50 & 7.1$\times10^{7}$ & 100 \\
+\bottomrule\end{tabular}}\end{center}
+
+Growth base of the median (least squares of the logarithm on $N$, two-stage bootstrap, 95\% interval): $N=$27-37: 1.402 (1.366 to 1.439); $N=$27-50: 1.380 (1.369 to 1.394); $N=$38-50: 1.195 (1.174 to 1.233). The random-start MTS base over $N=27$ to 37 is 1.401. Odd lengths cost 5 to 20 times more than their even neighbours for the walk as well, so the base over $N=38$ to 50 reflects instance difficulty, not scaling.
+
+\section*{S13\quad The program-search seeder (P87j-F)}
+
+A seeder is a program \texttt{seed(N, api)} returning 100 sequences of length $N$ under a budget of $2\times10^{8}$ charged evaluations. Fitness on the development lengths $N=34$, 36 and 38 (20 runs each, master seed 20270004) is the mean of $\log_{10}$(median charged total / share reaching the optimum), lower being better. The registration was amended twice before the relevant runs. Amendment 1 (before any model call) moved the development lengths from $N=24$ to 32 to $N=34$, 36 and 38, because at the registered lengths the random start costs less than any annealing seed and no seeder could pay. Amendment 2 (after 40 calls) raised the output limit from 3,500 to 14,000 tokens and made the cap of 40 count calls that returned a scored program, because 36 of the first 40 calls were cut before the code and carry no information about program quality; all calls, failed ones included, stay in the log. The model was \texttt{google/gemini-3.6-flash} through the Kaggle model proxy. The search scored 42 programs. Development fitness: random start 6.753, annealing pool of $10^4$ samples 7.233, annealing pool of $10^5$ samples 8.158, frozen program c58 6.336. c58 was chosen by development fitness alone; its source and hash (sha256 \texttt{5176f9c924bcfe729daa69b1c02cda8b2a350e89ea9d8048f24c193162024417}) were committed before any run at $N\ge40$. It draws 880 annealing samples of $11N$ proposals, picks the 100 lowest-energy distinct sequences with a minimum Hamming distance of 4 (up to reversal, negation and alternating-sign symmetry) and fills the pool at random if needed. Registered success rule: the program counts at a length only if the 95\% bootstrap interval of the ratio of its charged median to the pool's lies entirely below 1. The held-out medians are in Table S15 and the ratios in Table S18.
+
+\textbf{Table S18.} Frozen program c58 against the annealing pool and the random start (ratios of Kaplan-Meier medians with 95\% bootstrap intervals; data: \texttt{results/p87j/km\_summary.json}).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{llll}\toprule
+$N$ & c58 / pool & Registered rule met & c58 / random start \\\midrule
+40 & 0.0834 (0.067 to 0.23) & yes & 0.636 (0.31 to 2.6) \\
+42 & 2.16 (0.64 to 5.3) & no & 3.18 (0.73 to 21) \\
+44 & 0.364 (0.1 to 1.6) & no & 0.338 (0.1 to 1.1) \\
+\bottomrule\end{tabular}}\end{center}
+
+\section*{S14\quad Second device check on a 54-qubit processor (P87b)}
+
+IQM Emerald (54 qubits), job \texttt{01a28dff-04c3-7452-80b4-3c7a4e6b4568}, 4,000 shots per circuit, the one-step encoded circuit of Section S4.1 against a scrambled-sign control, at $N=9$, 10 and 12 (\texttt{experiments/p87b/emerald\_check.py}, \texttt{results/p87b/hw\_emerald\_check.json}, \texttt{results/p87b/emerald\_check\_summary.md}). Two-qubit (CZ) gate counts after the first compiler level: 992, 1,498 and 2,906. The extended design registered for a positive result was not run because there was none. The gate count grows to 5,054 at $N=14$ and 8,117 at $N=16$; the figure of about $7\times10^{4}$ at $N=27$ is an extrapolation.
+
+\textbf{Table S19.} Mean-energy z score against uniform sampling (negative: lower energy than uniform) and mean energy, encoded circuit against scrambled control.
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{lllllll}\toprule
+$N$ & CZ gates & $z$ encoded & $z$ scrambled & Mean $E$ encoded & Mean $E$ scrambled & Mean $E$ uniform \\\midrule
+9 & 992 & -0.65 & 0.32 & 36.26 & 35.87 & 36.0 \\
+10 & 1498 & -1.31 & -2.01 & 45.61 & 45.94 & 45.0 \\
+12 & 2906 & -19.8 & -18.9 & 78.67 & 78.08 & 66.0 \\
+\bottomrule\end{tabular}}\end{center}
+
+At $N=12$ both circuits sit far above the uniform mean, so hardware noise raises the energy and the sign of $z$ only measures distance from uniform in the wrong direction. Encoded and scrambled circuits are indistinguishable at all three lengths.
+
+\section*{S15\quad Maximum cut and the $\pm J$ spin glass (P87k, P87l)}
+
+Both studies follow \texttt{docs/phases/p87k-anvil-second-problem.md} and \texttt{docs/phases/p87l-anvil-spin-glass.md}, registered before the runs. Instances are one random 3-regular graph per size (graph seed 20270100 + $n$ for maximum cut, 20270200 + $n$ for the spin glass). The exact optimum of every graph was proven by constraint programming (all 24 instances of the fit and blind sets proven), and the solver was compared with brute force on an 18-spin graph of each kind (both gave $-21$); this comparison was run after the blind phase, not before. Code: \texttt{experiments/p87j/maxcut.py}, \texttt{sg.py}, \texttt{pipeline.sh}, \texttt{run\_case.sh}, \texttt{predict\_mc.py}, \texttt{score\_mc.py}, \texttt{ps\_pipeline.sh}, \texttt{score\_ps.py}. The fit set is $n=60$, 80, ..., 200: 30 replicates of $10^5$ annealing samples for $p$ (master seeds 20270101 and 20270201), 100 random-start runs for $T_0$ (cap $2\times10^{9}$; 20270102 and 20270202) and 100 walks with $m=4$ (20270103 and 20270203). Predictions of $p$ and $T_0$ at $n=110$, 150, 190 and 230 were written by \texttt{predict\_mc.py} on the compute node with a time stamp and a sha256 before any blind run (maximum cut 2026-12-19T21:28:39Z, hash \texttt{12141530c9a2bd86b7a603b815ec3d1a184df5242f60641dd036000494ea8565}; spin glass 2026-12-19T22:27:59Z, hash \texttt{15e74c6b271e28ae776e5212d664757571e53c4bb257a5cb56386f5f1f1cfa1b}). The blind phase used master seeds 20270104 and 20270204 for 30 replicates of $10^5$ samples and 100 runs of the random start, the registered pool and the walk, per size.
+
+\textbf{Table S20.} Blind predictions with 95\% intervals against measured values (data: \texttt{results/p87j/blind\_p87k\_mc.json}, \texttt{blind\_p87l\_sg.json}; predictions in the research store and in the artifact bucket).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{llll}\toprule
+Problem & $n$ & $p$ measured (95\% interval) & $T_0$ measured (95\% interval) \\\midrule
+MC & 110 & 0.0138 (1.2$\times10^{-3}$ to 0.127; pred. 0.0124) & 2.8$\times10^{5}$ (4.2$\times10^{4}$ to 7.0$\times10^{5}$; pred. 1.7$\times10^{5}$) \\
+MC & 150 & 5.0$\times10^{-3}$ (1.8$\times10^{-4}$ to 0.0189; pred. 1.8$\times10^{-3}$) & 6.1$\times10^{5}$ (1.9$\times10^{5}$ to 3.2$\times10^{6}$; pred. 7.8$\times10^{5}$) \\
+MC & 190 & 6.6$\times10^{-5}$ (2.2$\times10^{-5}$ to 3.4$\times10^{-3}$; pred. 2.7$\times10^{-4}$) & 4.5$\times10^{6}$ (7.8$\times10^{5}$ to 1.6$\times10^{7}$; pred. 3.6$\times10^{6}$) \\
+MC & 230 & 1.3$\times10^{-4}$ (2.4$\times10^{-6}$ to 7.0$\times10^{-4}$; pred. 4.1$\times10^{-5}$) & 5.1$\times10^{6}$ (2.9$\times10^{6}$ to 9.0$\times10^{7}$; pred. 1.6$\times10^{7}$) \\
+SG & 110 & 4.8$\times10^{-3}$ (9.5$\times10^{-4}$ to 0.113; pred. 0.0104) & 5.8$\times10^{5}$ (4.4$\times10^{4}$ to 7.9$\times10^{5}$; pred. 1.9$\times10^{5}$) \\
+SG & 150 & 1.8$\times10^{-3}$ (1.0$\times10^{-4}$ to 0.0119; pred. 1.1$\times10^{-3}$) & 8.9$\times10^{5}$ (2.7$\times10^{5}$ to 4.9$\times10^{6}$; pred. 1.1$\times10^{6}$) \\
+SG & 190 & 2.1$\times10^{-5}$ (8.8$\times10^{-6}$ to 1.5$\times10^{-3}$; pred. 1.2$\times10^{-4}$) & 1.1$\times10^{7}$ (1.5$\times10^{6}$ to 3.3$\times10^{7}$; pred. 7.0$\times10^{6}$) \\
+SG & 230 & 1.5$\times10^{-5}$ (6.5$\times10^{-7}$ to 2.3$\times10^{-4}$; pred. 1.2$\times10^{-5}$) & 1.2$\times10^{7}$ (7.3$\times10^{6}$ to 2.5$\times10^{8}$; pred. 4.3$\times10^{7}$) \\
+\bottomrule\end{tabular}}\end{center}
+
+\textbf{Table S21.} Registered pool (the 100 lowest distinct of $10^5$ annealing samples) and the walk against the random start (Kaplan-Meier medians of the charged total, 100 runs per arm, cap $2\times10^{9}$; ratios with 95\% intervals; runs reaching the optimum in brackets for random start, pool, walk).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{lllllll}\toprule
+Problem & $n$ & Random start & Registered pool & Pool / random start & Walk & Walk / random start \\\midrule
+MC & 110 & 2.8$\times10^{5}$ (100) & 4.4$\times10^{8}$ (100) & 1587 (1461 to 2312) & 7.8$\times10^{4}$ (100) & 0.28 (0.24 to 0.47) \\
+MC & 150 & 6.1$\times10^{5}$ (100) & 6.0$\times10^{8}$ (100) & 984 (821 to 1254) & 1.6$\times10^{5}$ (100) & 0.26 (0.20 to 0.43) \\
+MC & 190 & 4.5$\times10^{6}$ (97) & 7.6$\times10^{8}$ (100) & 169 (136 to 197) & 1.5$\times10^{6}$ (100) & 0.34 (0.24 to 0.63) \\
+MC & 230 & 5.1$\times10^{6}$ (100) & 9.2$\times10^{8}$ (100) & 181 (164 to 245) & 1.4$\times10^{6}$ (100) & 0.27 (0.19 to 0.42) \\
+SG & 110 & 5.8$\times10^{5}$ (100) & 4.4$\times10^{8}$ (100) & 755 (632 to 936) & 2.1$\times10^{5}$ (100) & 0.36 (0.26 to 0.47) \\
+SG & 150 & 8.9$\times10^{5}$ (100) & 6.0$\times10^{8}$ (100) & 677 (531 to 744) & 5.4$\times10^{5}$ (100) & 0.60 (0.45 to 0.81) \\
+SG & 190 & 1.1$\times10^{7}$ (90) & 7.6$\times10^{8}$ (100) & 69 (60 to 74) & 8.9$\times10^{6}$ (100) & 0.81 (0.62 to 1.10) \\
+SG & 230 & 1.2$\times10^{7}$ (98) & 9.2$\times10^{8}$ (100) & 76 (69 to 98) & 9.1$\times10^{6}$ (100) & 0.75 (0.55 to 1.08) \\
+\bottomrule\end{tabular}}\end{center}
+
+The registered pool costs $4.4\times10^{8}$ to $9.2\times10^{8}$ evaluations (up to $10^5$ samples at $40n+1$ each), above every random-start median here, so it loses at every size and the registered sign (random start better) is correct at all eight sizes without telling us much. Amendment A1 was written after seeing this and before the sized-pool runs: a pool of $S=\lceil\ln2/p_{\rm pred}\rceil$ annealing samples (master seeds 20270105 and 20270205, 100 runs per size), with $p_{\rm pred}$ from the committed predictions. It is reported as post hoc. A first attempt at it, which ran with the default $10^5$ samples because of a missing argument, was stopped and discarded after 272 cases and not scored.
+
+\textbf{Table S22.} Sized pool against the random start (data: \texttt{results/p87j/ps\_p87k\_mc.json}, \texttt{ps\_p87l\_sg.json}).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{llllllll}\toprule
+Problem & $n$ & $S$ & Seed cost & Predicted $R$ & Pool median (reaching optimum) & Pool / random start & Sign as predicted \\\midrule
+MC & 110 & 56 & 2.5$\times10^{5}$ & 1.43 & 2.5$\times10^{5}$ (100) & 0.89 (0.79 to 1.29) & no \\
+MC & 150 & 375 & 2.3$\times10^{6}$ & 2.88 & 2.3$\times10^{6}$ (100) & 3.69 (3.08 to 4.70) & yes \\
+MC & 190 & 2526 & 1.9$\times10^{7}$ & 5.40 & 2.0$\times10^{7}$ (100) & 4.46 (3.81 to 5.23) & yes \\
+MC & 230 & 17005 & 1.6$\times10^{8}$ & 9.68 & 1.6$\times10^{8}$ (100) & 30.82 (27.85 to 41.96) & yes \\
+SG & 110 & 67 & 2.9$\times10^{5}$ & 1.58 & 3.3$\times10^{5}$ (100) & 0.57 (0.47 to 0.72) & no \\
+SG & 150 & 633 & 3.8$\times10^{6}$ & 3.32 & 3.8$\times10^{6}$ (100) & 4.28 (3.36 to 4.71) & yes \\
+SG & 190 & 6009 & 4.6$\times10^{7}$ & 6.52 & 4.8$\times10^{7}$ (99) & 4.39 (3.81 to 4.70) & yes \\
+SG & 230 & 57036 & 5.2$\times10^{8}$ & 12.21 & 5.2$\times10^{8}$ (100) & 43.37 (39.01 to 56.01) & yes \\
+\bottomrule\end{tabular}}\end{center}
+
+\section*{S16\quad Statement and proof of the cost criterion}
+
+Setting. A seeder draws $S$ independent samples, each costing $c$ evaluations and each an exact optimum with probability $p$. The pool built from them has size $K$. The search stops at the first evaluation of an optimum. The charged total is the seed cost $Sc$ plus the evaluations after the pool. The random start has median $T_0$.
+
+\textbf{Proposition 1 (sufficient condition).} Let $S^{*}=\lceil\ln2/p\rceil$ and let the pool contain the $S^{*}$ samples. Then the median charged total is at most $S^{*}c+K$, so $\ln2\cdot c/p+c+K<T_0$ implies that the pool's median is below the random start's.
+
+\emph{Proof.} The number of optimal samples is at least 1 with probability $1-(1-p)^{S^{*}}\ge1-e^{-pS^{*}}\ge1/2$. On that event the search ends no later than after the $S^{*}$ samples and one pass over the pool, a cost of at most $S^{*}c+K$. Hence $P(\text{charged total}\le S^{*}c+K)\ge1/2$ and the median is at most $S^{*}c+K\le\ln2\cdot c/p+c+K$. $\square$
+
+\textbf{Remark (converse, not proved).} Assumption A: a search started from a pool with no optimal member needs, after the pool, no fewer evaluations than the random start, in the stochastic sense. A pool of $S\ge\ln2/p$ samples costs $Sc\ge\ln2\cdot c/p$ before the search begins, so if that price is at least $T_0$ the charged total exceeds $T_0$ on every run. A pool of fewer than $\ln2/p$ samples holds an optimum with probability below one half, and under Assumption A the runs without an optimum are no faster than the random start. These two facts point to the converse (a pool priced above $T_0$ does not pay) but do not prove it for the middle case, where the chance of an optimum is just below one half and the other runs are about as fast as the random start. We therefore state the converse as a reading, not as a theorem, and the data test Assumption A only indirectly: a pool with fewer optima than predicted but a faster search would break it.
+
+Consequence. The criterion is a bound with a precise meaning and one assumption for its converse. The proposition is elementary and is stated for exactness and not for depth. At the larger $n$ the observed ratios exceed the predicted $R$ (Tables S20 and S22), so in practice the criterion is optimistic about the pool.
+
+\section*{S17\quad Departures and disclosures for the later studies}
+
+\begin{enumerate}[leftmargin=*]\item \textbf{Estimator.} Section S10.
+\item \textbf{Blind LABS test.} The registered cap left the sign unscoreable. The rerun at $6\times10^{9}$ (Section S11) is an extension registered before it ran. At $N=43$ the median is still not reached.
+\item \textbf{Program search.} Amendments 1 and 2 (Section S13). The development and held-out lengths were disjoint. The loop's cap of 40 counts scored programs, 42 were scored and the model's replies are in \texttt{dev\_log.jsonl}.
+\item \textbf{Other problems.} The registered pool was oversized relative to the criterion; amendment A1 (sized pool) was written after seeing this and is post hoc. The solver check against brute force was run after the blind phase. One graph per size.
+\item \textbf{Compute.} Runs were made on Google Cloud Compute Engine virtual machines (project of the author, region us-central1) and on a local machine; no billing record is used for any statement in the article. The two machines were stopped and restarted once to give them write access to a storage bucket; unfinished cases were rerun from the case files.
+\item \textbf{Language model.} The program-search method uses a hosted language model as a component; that is a description of the method and is separate from any statement about how this document was prepared.
+\end{enumerate}
+
+\section*{S18\quad Where the later results are produced}
+
+\textbf{Table S23.} Registrations, code and summaries of the later studies (paths relative to the project repository).
+
+\begin{center}\small\resizebox{\textwidth}{!}{\begin{tabular}{llll}\toprule
+Result & Registration & Code & Summary \\\midrule
+Cost criterion, bar curve, LABS blind test, long cap & \texttt{docs/phases/p87j-seed-criterion-bar-curve.md} & \texttt{experiments/p87j/} & \texttt{results/p87j/blind\_*.json}, \texttt{bar\_summary.json} \\
+Walk, walk scaling & \texttt{docs/phases/p87j-B-saw-baseline.md} & \texttt{experiments/p87j/saw.py} & \texttt{results/p87j/saw\_*summary.json} \\
+Program-search seeder & \texttt{docs/phases/p87j-F-evolved-seeder.md} & \texttt{experiments/p87j/f\_*.py} & \texttt{results/p87j/km\_summary.json} \\
+Maximum cut & \texttt{docs/phases/p87k-anvil-second-problem.md} & \texttt{experiments/p87j/maxcut.py} & \texttt{results/p87j/blind\_p87k\_mc.json}, \texttt{ps\_p87k\_mc.json} \\
+Spin glass & \texttt{docs/phases/p87l-anvil-spin-glass.md} & \texttt{experiments/p87j/sg.py} & \texttt{results/p87j/blind\_p87l\_sg.json}, \texttt{ps\_p87l\_sg.json} \\
+Statement and proof & \texttt{docs/phases/p87m-anvil-theorem.md} &  &  \\
+Second device check & \texttt{docs/phases/p87b-quantum-arm.md} & \texttt{experiments/p87b/emerald\_check.py} & \texttt{results/p87b/emerald\_check\_summary.md} \\
+\bottomrule\end{tabular}}\end{center}
+
+Per-run tables of these studies are kept outside the repository (the research store and a project storage bucket) with the retrieval note \texttt{docs/phases/p87-run-retrieval.md}.
+
+
 \end{document}

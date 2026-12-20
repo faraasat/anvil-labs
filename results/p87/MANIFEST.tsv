@@ -7,3 +7,4 @@ p87f	~/research-store/p87/p87f/landscape_N28.npz	27286	5de485d74fd8938d4b9a3b5b0
 p87f	~/research-store/p87/p87f/landscape_N32.npz	279774	7d07becba3493e0530c7e1dac932034a9982674dc06e762e9e69863fd4aab1a3	experiments/p87f/run.py @ 1dcc62d
 p87f	~/research-store/p87/p87f/landscape_N36.npz	291939	926e3657a563651e7fbc64a8f3e03178e68100310a65edff47ec6b64802be588	experiments/p87f/run.py @ 1dcc62d
 p87h	raw.json	54720	c4a9a90cff95f11b9a7dd03f15bf014c3f058419b2015ef3fb58f965e8de6bbd	local run 2026-12-17	under 200 KB, kept in store only
+p87-esm1	papers/P87-labs-seed-control/submission/ESM_1.pdf (local, untracked: over the size limit; rebuild with tectonic from ESM_1.tex)	229263	b24c7f8fd11d8aa26ad56727978b850c37c91a576e1d8f689b16a35a0baa5026	papers/P87-labs-seed-control/submission/ESM_1.tex
