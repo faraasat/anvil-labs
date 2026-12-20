@@ -14,3 +14,8 @@ Kill: not finished by 24 Dec.
 Predictions timestamped 2026-12-19T21:28:39Z on the VM before any blind run (sha256 12141530...). All 8 intervals (p and T0 at n=110,150,190,230) contain the measured value. Registered sign: random start better at every n; observed pool/random charged ratio 1590, 984, 169, 181 (CIs exclude 1), so the sign is right but UNINFORMATIVE: the pool arm as registered uses 1e5 samples per pool (charged 4.4e8 to 9.2e8), far above ln2/p samples, so it loses to any random start under 1e7. Stand-alone walk / random start: 0.28, 0.26, 0.34, 0.27 (resolved).
 ## Amendment A1 (written after seeing the above, NOT pre-registered): right-sized pool arm
 Pool of S = ceil(ln2 / p_pred) annealing samples (p_pred from the committed predictions), 100 runs per n, master BASE+5, both problems; this is the pool ANVIL actually describes. Prediction from the same file: sign of ln2 c/(p T0). Reported as a post-hoc test.
+
+## Result of Amendment A1 (post-hoc), both problems (results/p87j/ps_p87k_mc.json, ps_p87l_sg.json)
+Right-sized pool S = ceil(ln2/p_pred) vs random start, charged ratio (KM, 95%): MaxCut n=110 0.89 (0.79-1.29), 150 3.69 (3.08-4.70), 190 4.46 (3.81-5.23), 230 30.8 (27.8-42.0); predicted R 1.43, 2.88, 5.40, 9.68. Spin glass n=110 0.57 (0.47-0.72), 150 4.28, 190 4.39, 230 43.4; predicted 1.58, 3.32, 6.52, 12.2. Sign correct in 6 of 8 (misses at n=110, where predicted R was 1.4-1.6, near 1). Predicted magnitude too small at n=230 by 3 to 4 times.
+Walk / random start: MaxCut 0.28, 0.26, 0.34, 0.27; spin glass 0.36, 0.61, 0.81 (0.62-1.10), 0.75 (0.55-1.08).
+Prediction intervals for p and T0: 16 of 16 contain the measured value, both problems.
