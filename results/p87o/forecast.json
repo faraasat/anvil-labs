@@ -1,0 +1,54 @@
+{
+ "walk_median": {
+  "40": 7532533.0,
+  "41": 109026343.0,
+  "42": 20736070.0,
+  "43": 423589862.0,
+  "44": 24899924.0,
+  "45": 59503802.0,
+  "46": 15602079.0
+ },
+ "R_median_even": {
+  "40": 21693934.0,
+  "42": 368365574.0,
+  "44": 498613620.0,
+  "46": 18263750.0
+ },
+ "walk_odd_over_even_neighbours": {
+  "41": 8.723639262269298,
+  "43": 18.641605861017375,
+  "45": 3.018939910461697
+ },
+ "R_odd_over_even_neighbours_41_45": {
+  "41": 49.220271077792475,
+  "45": 49.25165315209756
+ },
+ "forecasts": {
+  "41": {
+   "measured": 4400000000.0,
+   "registered_even_fit": 94355855.91214259,
+   "naive_neighbour_geomean": 89394062.72358425,
+   "naive_times_walk_parity_factor": 779841555.3892238,
+   "walk_median_times_even_R_over_walk": 641596976.4440626,
+   "log10_errors": {
+    "registered_even_fit": -1.6686838179692258,
+    "naive_neighbour_geomean": -1.6921440012250781,
+    "naive_times_walk_parity_factor": -0.7514463027829992,
+    "walk_median_times_even_R_over_walk": -0.8361903678384366
+   }
+  },
+  "45": {
+   "measured": 4700000000.0,
+   "registered_even_fit": 90410081.83105408,
+   "naive_neighbour_geomean": 95428268.88440867,
+   "naive_times_walk_parity_factor": 288092209.5214115,
+   "walk_median_times_even_R_over_walk": 350167293.5147991,
+   "log10_errors": {
+    "registered_even_fit": -1.7158809956079435,
+    "naive_neighbour_geomean": -1.6924208123520947,
+    "naive_times_walk_parity_factor": -1.212566343520656,
+    "walk_median_times_even_R_over_walk": -1.1278222784652183
+   }
+  }
+ }
+}
