@@ -578,3 +578,18 @@ Per-run tables of these studies are kept outside the repository (the research st
 **Results.** Table 13 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length.
 
 **Departures and limits.** $N=31$ and 32 were run after the first four lengths and were not separately registered. The medians at 100 runs vary by a factor of 4 across $N=27$ to 32, so only a large effect could be resolved. $N=33$ to 37 were not run. Code: `experiments/p87n/`; per-run tables: `results/p87/runs/p87n.tar.gz`.
+
+## S20 Ten instances per size on maximum cut and the spin glass (P87o)
+
+**Registration.** `docs/phases/p87o-multi-instance.md`, committed before any run. Ten new random 3-regular instances per problem and size ($n=110$, 150; instance seed = base + 1000$k$ + $n$, base 20270100 for MC and 20270200 for SG), 40 instances. Per instance: the exact optimum proven by CP-SAT; 30 replicates of $10^{5}$ annealing samples (master 20270301); 100 random-start runs (20270302); 100 walks with $m=4$ (20270303); a sized pool of $\lceil\ln2/\hat p\rceil$ samples with the instance's own $\hat p$, 100 runs (20270305); cap $2\times10^{9}$. Endpoints: E1 the earlier instance lies inside the middle 80% of the new values of both inputs; E2 the sign of the predicted $R$ matches the sign of the observed ratio where its interval excludes 1; E3 the walk is below the random start in at least 8 of 10 instances.
+
+**Table S25.** Ranges over the ten instances of each cell, ranks of the earlier single instance among the ten new values (0 lowest, 1 highest), and the registered endpoints. E1 holds in three of four cells (it fails for MC at $n=150$); E2 holds in 32 of 32 decided instances; E3 holds in 10 of 10 in every cell.
+
+| Problem | $n$ | $p$ (range over 10 instances) | $T_0$ (range) | Predicted $R$ | Pool / random start | Walk / random start | Earlier instance: rank of $p$ / $T_0$ | Sign right (E2) | Pool below 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| MC | 110 | $2.9\times10^{-3}$ to $2.2\times10^{-2}$ | $1.5\times10^{5}$ to $6.0\times10^{5}$ | 0.86 to 1.80 | 0.88 to 1.80 | 0.35 to 0.52 | 0.8 / 0.4 | 5/5 | 2 |
+| MC | 150 | $2.5\times10^{-4}$ to $4.0\times10^{-3}$ | $6.3\times10^{5}$ to $3.0\times10^{6}$ | 1.65 to 6.39 | 1.70 to 6.39 | 0.32 to 0.45 | 1.0 / 0.0 | 10/10 | 0 |
+| SG | 110 | $1.8\times10^{-3}$ to $2.9\times10^{-2}$ | $1.3\times10^{5}$ to $7.3\times10^{5}$ | 0.69 to 2.37 | 0.69 to 2.41 | 0.34 to 0.57 | 0.6 / 0.9 | 7/7 | 3 |
+| SG | 150 | $6.0\times10^{-4}$ to $4.0\times10^{-3}$ | $7.4\times10^{5}$ to $1.7\times10^{6}$ | 1.33 to 4.01 | 1.40 to 4.03 | 0.21 to 0.45 | 0.5 / 0.1 | 10/10 | 0 |
+
+**Departures and limits.** None in design. All 4,000 random-start and 4,000 pool runs reached the optimum. The agreement of predicted $R$ with the observed ratio is partly mechanical, since a sized pool ends in its first pass. Two sizes only. Code: `experiments/p87o/multi.py`, `multi_driver.py`, `analysis_multi.py`; summary: `results/p87o/multi.json`; per-run files in the research store (13,240 files).

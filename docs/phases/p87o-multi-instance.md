@@ -7,3 +7,6 @@ Endpoints (registered): E1 the earlier single-instance p and T0 lie inside the m
 Not claimed: any ratio at n other than 110 and 150; any statement about LABS. Instance counts are small; intervals use the instance as the unit (no pooling of runs across instances for E1 to E3).
 Kill rule: an instance whose random-start median is not reached under the cap is reported with its share reaching the optimum and excluded from ratios.
 Departures will be appended below.
+
+## Results (2026-12-21)
+All 40 instances proven; all 4,000 random-start and 4,000 pool runs reached the optimum. E1 holds in 3 of 4 cells (fails for MC n=150: the earlier instance had higher p and lower T0 than all ten). E2: 32 of 32 decided instances agree. E3: walk below random start in 10 of 10 in every cell (0.21 to 0.57). Pool below random start in 5 of 40 (n=110). No departures. Summary: results/p87o/multi.json.
