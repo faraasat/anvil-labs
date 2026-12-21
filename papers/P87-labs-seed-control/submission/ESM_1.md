@@ -593,3 +593,20 @@ Per-run tables of these studies are kept outside the repository (the research st
 | SG | 150 | $6.0\times10^{-4}$ to $4.0\times10^{-3}$ | $7.4\times10^{5}$ to $1.7\times10^{6}$ | 1.33 to 4.01 | 1.40 to 4.03 | 0.21 to 0.45 | 0.5 / 0.1 | 10/10 | 0 |
 
 **Departures and limits.** None in design. All 4,000 random-start and 4,000 pool runs reached the optimum. The agreement of predicted $R$ with the observed ratio is partly mechanical, since a sized pool ends in its first pass. Two sizes only. Code: `experiments/p87o/multi.py`, `multi_driver.py`, `analysis_multi.py`; summary: `results/p87o/multi.json`; per-run files in the research store (13,240 files).
+
+## S21 Energy-matched classical control for the circuit seeds (P87o)
+
+**Registration.** `docs/phases/p87o-energy-matched-control.md`, committed before any run. Arms: Q (circuit pool, existing runs), R (random start, existing), E (new), U (new). E: for run $r$, the 1000 classical sequences are drawn so that their energies equal, as a multiset, the energies of the 1000 circuit shots of run $r$ (reservoir: $2\times10^{6}$ uniform and $2\times10^{6}$ annealed sequences per length, 40$N$ proposals, $T$ 2.0 to 0.2); pool = 100 lowest distinct, charged 1000. U: 100 lowest of 1000 uniform sequences, charged 1000. $N=27$ to 32, 100 runs per arm, cap $2\times10^{8}$, master 20270410. Endpoints: P1 pooled Q/E interval contains 1; P2 its upper bound below 1 would support a circuit-specific effect; P3 E and Q hold an optimum in the same share of pools.
+
+**Table S26.** Kaplan-Meier medians of the charged total (evaluations) and ratios with 95% intervals.
+
+| $N$ | Q | R | E | U | Q/E | Q/U |
+|---|---|---|---|---|---|---|
+| 27 | $2.62\times10^{5}$ | $3.99\times10^{5}$ | $3.12\times10^{5}$ | $3.48\times10^{5}$ | 0.84 (0.56 to 1.34) | 0.75 (0.45 to 1.16) |
+| 28 | $2.10\times10^{5}$ | $1.87\times10^{5}$ | $1.66\times10^{5}$ | $2.65\times10^{5}$ | 1.27 (0.69 to 2.07) | 0.79 (0.49 to 1.51) |
+| 29 | $2.63\times10^{5}$ | $3.87\times10^{5}$ | $3.96\times10^{5}$ | $4.26\times10^{5}$ | 0.66 (0.50 to 1.01) | 0.62 (0.47 to 1.14) |
+| 30 | $3.08\times10^{5}$ | $2.81\times10^{5}$ | $2.57\times10^{5}$ | $2.13\times10^{5}$ | 1.20 (0.82 to 1.75) | 1.44 (0.77 to 2.14) |
+| 31 | $2.36\times10^{5}$ | $3.02\times10^{5}$ | $3.30\times10^{5}$ | $2.32\times10^{5}$ | 0.72 (0.53 to 1.12) | 1.02 (0.73 to 1.69) |
+| 32 | $6.81\times10^{5}$ | $7.46\times10^{5}$ | $7.03\times10^{5}$ | $5.36\times10^{5}$ | 0.97 (0.55 to 1.41) | 1.27 (0.66 to 1.95) |
+
+**Results.** P1 holds (pooled Q/E 0.87, 95% interval 0.74 to 1.03; Cochran $Q=8.3$ on 5 degrees of freedom), P2 does not, and P3 holds (1 of 100 pools held an optimum at $N=27$, 30, 31 and 32 in both Q and E, 0 at 28 and 29, 0 in U). All 100 runs per arm reached the optimum. On average 0.8 to 1.6 of the 1000 target energies per run were replaced by the nearest reservoir energy. **Departures and limits.** None. The pooled test detects a ratio of about 1.3 or more at 80% power, so a smaller circuit effect is not excluded. Code: `experiments/p87o/em_control.py`, `analysis_em.py`; summary: `results/p87o/em_control.json`; per-run files in the research store.

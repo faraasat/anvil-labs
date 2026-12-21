@@ -9,3 +9,6 @@ Estimates (registered): KM median of the charged total per arm and N; ratios Q/E
 Endpoints: P1 pooled Q/E interval contains 1 (no evidence that circuit structure beats an energy-matched classical seed); P2 pooled Q/E upper bound < 1 would count as support for a circuit-specific effect; P3 E and Q have the same share of pools holding an optimum within binomial error (check that matching worked).
 Not claimed: anything at N > 32, noisy hardware, or a different circuit depth.
 Departures will be appended below.
+
+## Results (2026-12-21)
+P1 holds: pooled Q/E 0.87 (0.74 to 1.03), Cochran Q 8.3 on 5 df. P2 does not. P3 holds (1 of 100 pools held an optimum at N=27, 30, 31, 32 in both Q and E; 0 at 28, 29; 0 in U). All 100 runs per arm reached the optimum. Fallback to nearest energy: 0.8 to 1.6 per 1000. No departures. Summary: results/p87o/em_control.json.
