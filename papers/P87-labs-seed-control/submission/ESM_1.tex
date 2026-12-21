@@ -618,4 +618,20 @@ $N$ & Q & R & E & U & Q/E & Q/U \\ \midrule
 
 \textbf{Results.} P1 holds (pooled Q/E 0.87, 95\% interval 0.74 to 1.03; Cochran $Q=8.3$ on 5 degrees of freedom), P2 does not, and P3 holds (1 of 100 pools held an optimum at $N=27$, 30, 31 and 32 in both Q and E, 0 at 28 and 29, 0 in U). All 100 runs per arm reached the optimum. On average 0.8 to 1.6 of the 1000 target energies per run were replaced by the nearest reservoir energy. \textbf{Departures and limits.} None. The pooled test detects a ratio of about 1.3 or more at 80\% power, so a smaller circuit effect is not excluded. Code: \texttt{experiments/p87o/em\_control.py}, \texttt{analysis\_em.py}; summary: \texttt{results/p87o/em\_control.json}; per-run files in the research store.
 
+
+\section*{S22\quad Wall-clock cost per evaluation (P87o)}
+
+Post hoc timing, not registered. Code: \texttt{experiments/p87o/microbench.py}; summary: \texttt{results/p87o/microbench.json}. One laptop core, five repeats after a warm-up call, median reported (range in brackets). The MTS run uses an unreachable target so it runs to a cap of $3\times10^{6}$ evaluations.
+
+\textbf{Table S27.} Nanoseconds per counted unit.
+
+\begin{center}\small\begin{tabular}{llll}\toprule
+$N$ & Full-sequence energy & Annealing proposal & MTS evaluation \\ \midrule
+30 & 214 (206 to 228) & 36 (36 to 36) & 22 (22 to 23) \\
+40 & 284 (279 to 286) & 42 (42 to 43) & 27 (26 to 31) \\
+50 & 371 (358 to 374) & 49 (49 to 50) & 33 (33 to 34) \\
+\bottomrule\end{tabular}\end{center}
+
+An annealing proposal costs 1.5 to 1.7 MTS evaluations in time; a full-sequence energy costs 9.9 to 11.2 MTS evaluations. These ratios are properties of our kernels on one machine.
+
 \end{document}
