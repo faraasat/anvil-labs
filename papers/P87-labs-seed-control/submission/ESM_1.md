@@ -624,3 +624,20 @@ Post hoc timing, not registered. Code: `experiments/p87o/microbench.py`; summary
 | 50 | 371 (358 to 374) | 49 (49 to 50) | 33 (33 to 34) |
 
 An annealing proposal costs 1.5 to 1.7 MTS evaluations in time; a full-sequence energy costs 9.9 to 11.2 MTS evaluations. These ratios are properties of our kernels on one machine.
+
+## S23 Between-instance variation, viability diagram and calculator (P87o)
+
+Post hoc, not registered; no new runs. Code: `experiments/p87o/analysis_variance.py`, `experiments/p87o/fig_viability.py` and `experiments/p87o/anvil_calc.py`; input: `results/p87o/multi.json`; summary: `results/p87o/variance.json`. For each cell of S20 the log ratios of the ten instances were combined with a DerSimonian-Laird random-effects model. Standard errors come from the 95% intervals of the instance ratios.
+
+**Table S28.** Pooled charged ratios to the random start, ten instances per cell. tau is the between-instance standard deviation of the log ratio.
+
+| Cell | Pool ratio (95% interval) | tau | I² | Walk ratio (95% interval) | tau | I² |
+|---|---|---|---|---|---|---|
+| Max cut, n=110 | 1.27 (1.08 to 1.49) | 0.23 | 0.82 | 0.42 (0.38 to 0.47) | 0.00 | 0.00 |
+| Max cut, n=150 | 2.99 (2.23 to 4.00) | 0.46 | 0.98 | 0.38 (0.34 to 0.42) | 0.00 | 0.00 |
+| Spin glass, n=110 | 1.43 (1.09 to 1.87) | 0.42 | 0.95 | 0.43 (0.39 to 0.47) | 0.04 | 0.07 |
+| Spin glass, n=150 | 2.13 (1.74 to 2.59) | 0.31 | 0.93 | 0.35 (0.29 to 0.41) | 0.20 | 0.59 |
+
+The correlation of log predicted R with log observed pool ratio over the 40 instances is 0.9997. A sized pool usually ends within its first pass, so this agreement is largely mechanical.
+
+**Calculator.** `python3 anvil_calc.py P C T0 [K] [q]` returns the sample count for a target probability, the predicted ratio R, the break-even cost per sample and one of three verdicts: pays (the sufficient condition holds), cannot pay (the necessary condition fails, under assumptions A and B of the main text) or unresolved.
