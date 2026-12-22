@@ -578,7 +578,7 @@ $N$ & $-0.0005$ & $-0.001$ & $-0.002$ & $-0.005$ \\ \midrule
 26 & 6.4 & 22.7 & 81.8 & 17.7 \\
 \bottomrule\end{tabular}\end{center}
 
-\textbf{Results.} Table 11 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length.
+\textbf{Results.} Table 10 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length.
 
 \textbf{Departures and limits.} $N=31$ and 32 were run after the first four lengths and were not separately registered. The medians at 100 runs vary by a factor of 4 across $N=27$ to 32, so only a large effect could be resolved. $N=33$ to 37 were not run. Code: \texttt{experiments/p87n/}; per-run tables: \texttt{results/p87/runs/p87n.tar.gz}.
 
@@ -725,9 +725,9 @@ This section reports analyses of data already collected, run after a first draft
 
 \textbf{Tails and fixed budgets.} At $N=42$ and 44 fewer than 90\% of random-start and pool runs reach the optimum under the cap, so the 90\% quantile is beyond the cap and the mean is undefined. The share of runs reaching the optimum within $10^{9}$ evaluations is 0.62 and 0.60 for the random start (300 runs each), 0.72 and 0.64 for the pool, and 1.00 and 1.00 for the walk (100 runs each).
 
-\textbf{Pooled quantum ratio.} The six per-length ratios of Section 3.10 combine, with inverse-variance weights on the log scale, to 0.86 (95\% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). A gain larger than 28\% is excluded, a loss larger than 3\% is excluded, and no gain is established. A single length of 100 runs per arm can detect a ratio of 1.9 or more with 80\% power, and the pooled test a ratio of 1.3 or more, so the per-length intervals of Table 11 are uninformative about gains below 1.9. Neither the pooled ratio nor the equivalence margin was registered.
+\textbf{Pooled quantum ratio.} The six per-length ratios of Section 3.10 combine, with inverse-variance weights on the log scale, to 0.86 (95\% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). A gain larger than 28\% is excluded, a loss larger than 3\% is excluded, and no gain is established. A single length of 100 runs per arm can detect a ratio of 1.9 or more with 80\% power, and the pooled test a ratio of 1.3 or more, so the per-length intervals of Table 10 are uninformative about gains below 1.9. Neither the pooled ratio nor the equivalence margin was registered.
 
-\textbf{Break-even cost per sample.} For the circuit pools the break-even cost of Section 2.3 is $c^{*}=2.2$, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations per sample at $N=27$ to 32. This is 8\% of $N$ at 27 and 1\% to 3\% of $N$ at 28 to 32. At the convention of one evaluation per sample the pool pays at $N=27$ to 29 and fails at 30 to 32 (Table 11). Under the convention of $N$ evaluations per sample, one full-sequence evaluation, it fails at every length by a factor of 12 to 86.
+\textbf{Break-even cost per sample.} For the circuit pools the break-even cost of Section 2.3 is $c^{*}=2.2$, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations per sample at $N=27$ to 32. This is 8\% of $N$ at 27 and 1\% to 3\% of $N$ at 28 to 32. At the convention of one evaluation per sample the pool pays at $N=27$ to 29 and fails at 30 to 32 (Table 10). Under the convention of $N$ evaluations per sample, one full-sequence evaluation, it fails at every length by a factor of 12 to 86.
 
 \textbf{Wall-clock cost per evaluation.} The counts above treat every evaluation alike. A timing run (single laptop core, one Numba build, five repeats after warm-up, no tuning; Online Resource 1, Section S22) was also run. It gives about 22, 27 and 33 ns per counted MTS evaluation at $N=30$, 40 and 50, 36, 43 and 49 ns per annealing proposal, and 214, 284 and 371 ns for one full-sequence energy evaluation. An annealing proposal therefore costs about 1.6 MTS evaluations in time, so charging a sample as $40N+1$ evaluations understates its time cost by that factor. A full-sequence energy costs about 10 MTS evaluations, against the $N$ that the per-qubit convention charges. Pricing the annealing seed by time would raise the charged ratio of the pool at $N=42$ from 0.74 to about 1.1, above 1, and would leave it below 1 at $N=44$ (about 0.5); these are point estimates. These figures belong to our code on one machine and say nothing about other implementations or about hardware shots.
 
@@ -801,5 +801,46 @@ Hardware encodes the circuit above a scrambled control & Garnet and Emerald, $N\
 
 The inequality is elementary, and we do not claim it as a result. It is a geometric-sampling bound put in the language of restart theory [34]. Our contribution is the accounting that it forces on a published comparison, its reading as a solver-against-solver test, a bar curve for one generator, and a prediction test that partly failed. Charging the seed cost is standard practice in benchmarking, but the quantum-seeding comparison we answer did not do it, and charging it turns a factor of 6 to 20 into no resolved gain at $N=42$ and 44 and a loss at 40. The paper is not a result about quantum advantage in general: the circuit was simulated without noise at $N=27$ to 32 and run on hardware only at $N\le12$, so a device with matched controls remains the open experiment. Each LABS length is a single instance; the other two problems add ten instances at two sizes, where the walk's ratio varies little between instances and the pool's varies widely. The charged sign at the odd LABS lengths is unresolved, and the power statement of Section 3.12 says which effects the data could not have shown. Without assumptions the criterion gives only a sufficient condition, with a slack of one sample and the pool. Under A and B it is also necessary, and it is sufficient without the slack only if A holds with equality.
 
+
+\section*{S25\quad Further material moved from the article}
+\sloppy
+
+\subsection*{S25.1\quad Blind predictions table (from Section 3.9)}
+
+\textbf{Table S33.} Blind predictions of the two inputs on maximum cut (MC) and the $\pm J$ spin glass (SG), measured against predicted: optimum probability $p$ and random-start median $T_0$. All values fall inside the 95\% predicted interval.
+
+\medskip\noindent{\footnotesize\begin{tabular}{>{\raggedright\arraybackslash}p{0.171\textwidth}>{\raggedright\arraybackslash}p{0.171\textwidth}>{\raggedright\arraybackslash}p{0.171\textwidth}>{\raggedright\arraybackslash}p{0.171\textwidth}>{\raggedright\arraybackslash}p{0.171\textwidth}}
+\toprule
+$n$ & MC $p$ measured / predicted & MC $T_0$ measured / predicted & SG $p$ measured / predicted & SG $T_0$ measured / predicted \\
+\midrule
+110 & $1.4\times10^{-2}$ / $1.2\times10^{-2}$ & $2.8\times10^{5}$ / $1.7\times10^{5}$ & $4.8\times10^{-3}$ / $1.0\times10^{-2}$ & $5.8\times10^{5}$ / $1.9\times10^{5}$ \\
+150 & $5.0\times10^{-3}$ / $1.9\times10^{-3}$ & $6.1\times10^{5}$ / $7.8\times10^{5}$ & $1.8\times10^{-3}$ / $1.1\times10^{-3}$ & $8.9\times10^{5}$ / $1.1\times10^{6}$ \\
+190 & $6.6\times10^{-5}$ / $2.7\times10^{-4}$ & $4.5\times10^{6}$ / $3.6\times10^{6}$ & $2.1\times10^{-5}$ / $1.2\times10^{-4}$ & $1.1\times10^{7}$ / $7.0\times10^{6}$ \\
+230 & $1.3\times10^{-4}$ / $4.1\times10^{-5}$ & $5.1\times10^{6}$ / $1.6\times10^{7}$ & $1.5\times10^{-5}$ / $1.2\times10^{-5}$ & $1.2\times10^{7}$ / $4.3\times10^{7}$ \\
+\bottomrule\end{tabular}}\medskip
+
+\subsection*{S25.2\quad Walk medians by length (from Section 3.7)}
+
+The median is $2.9\times10^{5}$ at $N=27$, $2.0\times10^{5}$ at 30, $1.7\times10^{6}$ at 33, $2.0\times10^{6}$ at 36, $4.4\times10^{6}$ at 37, $4.9\times10^{6}$ at 38, $7.5\times10^{6}$ at 40, $2.1\times10^{7}$ at 42, $2.5\times10^{7}$ at 44, $1.6\times10^{7}$ at 46 and $7.1\times10^{7}$ at 50. The 100 runs reach the optimum at every length except $N=43$ (96).
+
+\subsection*{S25.3\quad Simulation details (long form of Section 3.10)}
+
+Current hardware cannot run the circuit at the lengths of the published study, so we simulated it. The state is $|+\rangle^{N}$ followed by one first-order Trotter step of the counterdiabatic operator of [2] with $\ell=1$, in our reading of its Eq. 7. All amplitudes stay real, the arithmetic is double precision, and the simulator matches a dense product of the same terms exactly at $N=6$, 8 and 10. The circuit that a compiler produces for the hardware applies the terms in another order and differs from ours by up to 0.013 in amplitude at $N=6$; we simulate the sequential order. The angle $\theta=-0.002$ was chosen on $N=22$, 24 and 26 from four values by the geometric mean of the gain in optimum probability over uniform sampling (52, against 23, 15 and 4.9 for the other three). We then used it unchanged at $N=27$ to 32. The design, the two hypotheses and the rule for falsifying them were registered before any run at these lengths (Online Resource 1).
+
+\subsection*{S25.4\quad Limits of the noiseless simulation (long form of Section 3.11)}
+
+Section 3.10 has three limits. First, it is an upper bound for a device: the simulation has no gate error, and the hardware runs of Section 3.5 lost the signal at $N=6$ on one device and showed none at $N=9$ to 12 on the other. Second, it rests on our reading of the operator of [2], with one angle chosen on shorter lengths and a fixed term order, so a different reading or angle could move $p$ by a factor we did not measure. Third, the seeded search has 100 runs per arm at each of six lengths, and the random-start medians vary by a factor of 4 across them, so only a large effect could have been resolved. Lengths $N=33$ to 37 were not run.
+
+\subsection*{S25.5\quad Checks added at revision (long form of Section 3.12)}
+
+\textbf{Pooled quantum ratio.} The six ratios of Section 3.10 combine, with inverse-variance weights on the log scale, to 0.86 (95\% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). No gain is established. The pooled test can detect a ratio of 1.3 or more with 80\% power, and a single length only 1.9 or more.
+
+\textbf{Cost per sample.} The break-even cost of a circuit sample is 2.2, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations at $N=27$ to 32, so at $N$ evaluations per sample the circuit pool fails at every length by a factor of 12 to 86. In a timing run on one laptop core an annealing proposal cost about 1.6 MTS evaluations in time. Pricing the annealing seed by time would raise the pool's charged ratio at $N=42$ from 0.74 to about 1.1 and leave it below 1 at $N=44$ (about 0.5).
+
+\textbf{The optimum probability and the forecast.} The 95\% Clopper-Pearson intervals [35] for $p$ are $3.8$ to $9.9\times10^{-6}$ at $N=40$, $3.6$ to $9.5\times10^{-6}$ at 42, $2.6$ to $7.8\times10^{-6}$ at 44 and $0.2$ to $2.9\times10^{-6}$ at 45. The blind forecast of $T_0$ at the odd lengths was about 50 times too low, and simpler alternatives built from neighbouring lengths or from the walk were also too low. We therefore treat ANVIL as a criterion to be evaluated from measured $p$ and $T_0$, and not as a forecast of $T_0$. Further checks on pool size and on tails are in Online Resource 1.
+
+\subsection*{S25.6\quad Instance ranges (long form of Section 3.13)}
+
+Between instances of one size the inputs of the criterion vary by a factor of 2 to 16 from lowest to highest. The optimum probability ranges from $2.9\times10^{-3}$ to $2.2\times10^{-2}$ on maximum cut at $n=110$ and from $2.5\times10^{-4}$ to $4.0\times10^{-3}$ at $n=150$, and the random-start median from $1.5\times10^{5}$ to $6.0\times10^{5}$ and from $6.3\times10^{5}$ to $3.0\times10^{6}$. The spin glass spans $1.8\times10^{-3}$ to $2.9\times10^{-2}$ and $6.0\times10^{-4}$ to $4.0\times10^{-3}$ for $p$, and $1.3\times10^{5}$ to $7.3\times10^{5}$ and $7.4\times10^{5}$ to $1.7\times10^{6}$ for $T_0$. Across the ten instances the geometric standard deviation of $p$ is a factor of 1.8 to 2.8. The earlier single instance lies inside the middle 80\% of the ten new values for both inputs in three of the four cells. On maximum cut at $n=150$ it was atypical, with a higher $p$ and a lower $T_0$ than all ten new instances (registered endpoint E1).
 
 \end{document}
