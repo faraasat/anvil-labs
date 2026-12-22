@@ -13,3 +13,12 @@
 - H4: the self-avoiding walk's median (saved scaling runs) is within a factor of 3 of the restarted median at every length, so most of the walk's lead over the plain random start is a lead over a search that stalls.
 
 Medians are Kaplan-Meier; intervals are 10,000 bootstrap resamples over runs. Results are reported whichever way they fall.
+
+## Outcome (2026-12-22, all 900 runs finished, all reached the optimum)
+
+- H1 held: restarted median 8 to 91 times lower at N = 41, 42, 44, 45; all four intervals below 1.
+- H2 held as a point estimate everywhere (pool price 1.9 to 24 times the restarted median); at N = 43 the interval includes 1 (0.89 to 4.7).
+- H3: 0.70 and 0.57 times the blind forecast at N = 41 and 45; 3.5 times at N = 43, the expected miss.
+- H4 held: walk median 0.53 to 1.8 times the restarted median.
+
+Data and scores: `results/p87r/`. Scripts: `experiments/p87r/`. Medians use the lower empirical 0.5 quantile, as in the paper.
