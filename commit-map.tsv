@@ -1,0 +1,83 @@
+project_commit	this_repository	committed	subject
+ea9a9eb7b703aa548b40cabf790465e52b54d90d	fc5a758e05a1484f2072af17a6d11af3df63cf51	2026-11-08T13:50:18+05:00	P87 LABS-SEED-CONTROL: pre-registration (classical-seed control for QE-MTS, 2511.04553)
+5d8322a5ffaa861557a4e50c31384d63d08ace31	76cb0b4b49bc10d3cdc9c870807c5cf097c8f06f	2026-11-08T13:57:36+05:00	P87 prereg: pre-data revision after audit (7 failures + minor drifts fixed)
+5b8dcdc1353b0fe5489394b108bd329f002b59fb	e5ad14fca30dac400f78e94d5078535d7fd0d34c	2026-11-08T14:02:38+05:00	P87 prereg: pre-data revision 2 after fix-check (H3 demoted, control block in ladder, dry G-REP sanity check, power wording)
+60da982513e8073038b9cdce6101d2bba11703dc	b4d12af68120d7bf624dbff89f2b16ddfa6931e9	2026-11-08T14:05:52+05:00	P87 prereg: pre-gate wording fixes F1-F6 (log entry, no rule changes)
+293082b6cba71135b4626f2754859315a9effa8b	279aaa50f1dae83b7f19b7d8699b0667525803bf	2026-11-08T14:19:01+05:00	P87 dry run: code (LABS, MTS, seeds, DCQO l=1 impulse, B&B, gates, kernel builder), unit tests, implementation-facts log entry, Appendix B alpha_1 numbers
+17802cbd60ee2c69b0f6748fa126e92387131238	ee921658b71439a16306db86cfdc25a7460a3270	2026-11-08T14:48:29+05:00	P87 dry run results: gates, measured vs assumed, ladder entry 1, G-Q(d) fail (Tier B not run)
+3d94bdd3e497257f01a477209235fcdf45641bc7	c075c474aef3469dc7c0bc87edf73294b99b6d11	2026-11-08T16:46:23+05:00	P87 Tier A full run: shard runner and kernel builder (ladder entry 1, control block included)
+e6a224c16db704abf671ca7b0ab3feafe0bf4761	8ca23eb10ff4e9d8f7cedffd439b75cdfd49c625	2026-11-08T22:18:57+05:00	P87 Tier A full run results: gates, K-rules (K3 fires), descriptive tables; H1 descriptive only
+3b77c9162e2c77dc01197f8d2de40edbbe248e4a	9d40e0571f196414d2d2bdede39bfa864e63c15e	2026-11-08T22:27:31+05:00	P87 section 13: corrections after the results audit (F1-F10), no prereg, number or verdict changed
+0e6f8e3107461f5de6300c75106af65a0ce46291	3b2fe9acb8dd3da8fb687f8a3c408b247384f403	2026-12-17T02:33:56+05:00	P87b: quantum arm of the LABS seed control on IQM Garnet (N=5-8), registration, code, results, figures
+955330833827150055823708e736ad889b9d9a93	3d0dad5d14a9f58a8c4a77d9fc23be175d28d297	2026-12-17T02:37:19+05:00	P87b: gate-count sweep on IQM Garnet (hardware-noise curve), analysis, log
+62610812de29763fbd3f1ee333e553c68b618225	6bbf2b36abad5314ea241f9df7155e5c12686299	2026-12-17T02:45:45+05:00	P87c registration: noisy-seed arm and weakened-MTS test (before running)
+bfa54837d36dcfa9c4d024205c76b26a02e0ae16	bb2d3a6ed01a4c47335a03925e214164ec95ecfb	2026-12-17T02:48:03+05:00	P87c: noisy-seed arm N=10-20 and weakened-MTS test with device seeds, results and log
+a491a0a15179344799f34be31e9c1e3f59a72a70	53deec4c5776f26c5ce9f90df832610f8dedfe8a	2026-12-17T04:33:45+05:00	P87d: registration of the ceiling test beyond N=37
+f588d6b88155253601679fb2f19c55d1333f47e2	7ee629c5fe5d8e1716d136da37fbb6dc8166d200	2026-12-17T04:39:13+05:00	P87d: results, annealing-seed ceiling lifts at N=40
+4e8eb136f4a57f2e03755b59d3a59a1a31263210	88ebc1f1f68f47ef6d7a3d306647eadeeef7a261	2026-12-17T10:57:22+05:00	P87e: registration of seeded MTS at N=40-50
+e1d562aaadc5432aba70e7e6f2587e1f395441a5	9e6c55ff41ac8f7349fe6511fea157620205f71d	2026-12-17T10:57:43+05:00	P87e: Modal runner
+1e15bb6fbdadc6b679e767c8cd5927eb2a0fd5bf	0b22b2a3e5294b4c02cea6669407731e83fcdbaf	2026-12-17T17:28:09+05:00	P87e: seeded MTS at N=40-50, null result
+73bf82199d5262b0f49fa582d0ee89bb4eea2bf9	1dcca94fb809260ea0887340300009ffbe8fe991	2026-12-17T17:28:20+05:00	P87e: correct spread statement
+fd4f517f9b378d28b538e1e47c32050f7faf7a3f	110f31b12904767babc0b950950587aa11b725dc	2026-12-17T18:12:43+05:00	P87f: registration of matched controls, decision rule, landscape
+dbfa4455b83279377de812c1091e20bb31141075	0a16594f476327a9fa988b506c6bb9ece01e1df5	2026-12-17T18:15:59+05:00	P87g: registration and Modal runner; P87f script
+579ccdc70553a2a18e97d42c83c7e659b33ffc9e	65e9a4ea895c9473dabedcdea2fc1cd650502563	2026-12-17T18:25:59+05:00	P87f: results, matched controls, break-even rule, landscape
+ed181e6500c6254bf5faa68effe1fc65d4d03774	edccdc13a8cd96f7787274438888c2f2a3b94e24	2026-12-17T18:29:36+05:00	docs/research: group 140 older flat files into gap-search/, vet/, audit/, venues/, matrix/ and rewrite references
+18c5ab8e32cd7f3a51637f93f164b62229d9d858	8cd8b8daf4985f1a48fab09bf7ecb15af9780b15	2026-12-17T18:56:50+05:00	P87g: bootstrap TTS at N=40-50 with diverse pools; manifest
+3c98810242f55693902dabe8ef3942c211ab6096	5a1352e91e7d36ede7ce9df3e79b12e9a4eea21b	2026-12-17T18:57:02+05:00	P87: release package files
+2f2ccc77286410140110f2005af3898b123271c8	bb07d40bfc03d3d9abdd8d104cd8dd2a36f91cac	2026-12-17T20:52:05+05:00	P87h: register learned-seed arm before running
+57d8d5c0c51a96ebb6c5f06dc4729d25ecb32ef8	d049d91b648b111ad7de67a87258a86f0139e7c5	2026-12-17T21:23:14+05:00	P87h: learned-seed arm results (negative), code, summaries
+121af8d0b5b0b649037554bf9109426b341f6c02	09b1f3bd9e20dc01e9bb6dbec503a8a60b71ce57	2026-12-17T21:27:48+05:00	P87: manifest row for p87h, submission note update
+6ab19eaa7e4e4ca9d5cc32c4f19077415f4a9a00	2a28255418d2bbbcb3edd7cb1ec0804ae7b88d53	2026-12-18T04:00:11+05:00	P87: one-story main paper, Online Resource 1 supplement, Zenodo-ready folder
+c146149f28e36fd168f068997445aa2e0a60a8f3	2d87b4ec3e1bf8295a3adf92587c6c592d45007e	2026-12-18T15:43:29+05:00	P87: author-year citations, supplement header, wording fixes (GradWorkbench v79)
+45b268d4993f2c73702df0fbeb2b21188b000bdf	966349fd69c4cbe2999779b2961c289facbd5fe3	2026-12-18T15:47:14+05:00	P87: numbered-citation mirror of the main text, ESM_2 packaged as zip with README
+f8c3023ce4fab6e526d7931d5ef68967e3688678	91c6e2b61fbbb5bf3b72d3a04812b0b769dd115d	2026-12-18T16:06:16+05:00	P87: main-paper figures (pipeline, time to solution, seed cost) with generator scripts; Zenodo DEPOSIT.md
+ebcaa0c65b00617862a212e441516a46040aba2c	3bf6ff015856b2b7839a426952cc8ee7e02ed353	2026-12-18T18:15:42+05:00	P87i: register intervals, ceiling 30, counting robustness, second master seed
+adb91d2c0819ed6c4b83e7eeb5a08cb663fc66c0	f327cf2085c8d70cce41481aa63c3295fba2fa97	2026-12-18T19:03:00+05:00	P87i: charged-total intervals and 30-replicate ceiling test (results), rerun scripts
+7cfd7cfc474eaa406e98c1e103cce5a95eace01c	7cc290d4cb34de375f8cf683157887c24e08fb63	2026-12-18T19:48:52+05:00	P87i: second master seed, 30-replicate ceiling, charged intervals, counting check; paper text and OR1 S9; mirrors, Zenodo files, log
+4dc13a49355b44690a1c154b9e5ab2d6bd4338e9	7d91d8863a4bad4505837388c86009643f51ac2d	2026-12-18T20:04:03+05:00	P87j: register criterion, bar curve and predictions (A) and the evolved-seeder protocol (F) before any run; self-contained Colab runner
+c68862a75a634bdbc4add36534399b8675265ac5	7e3772902d6cf7b64b26efa9e98a52297cdb858d	2026-12-18T20:05:27+05:00	P87j: blind predictions for N=41, 43, 45 committed before any run; Colab budget re-plan
+02ea6deff9593978b33de5b5fe34cec67afbb934	5fc045747d477fa521ed39526b0c68a60c237702	2026-12-19T16:07:23+05:00	P87j-F: amendment 1 (development lengths N=34,36,38), evaluator, search loop and baselines, registered before any model call
+2d3e7389ecb8e8aa44825f42c34674d39a24c785	a7603bd3cfc4c3ef1670b585e039f48b4f616507	2026-12-19T16:37:06+05:00	P87j-F: amendment 2 (truncated replies, cap counts scored programs)
+561d6f6073b8361260ee314fc4e86c64beb2a7bf	fcb94df00dd802b63325aec3d05907a6674e8aab	2026-12-19T16:37:06+05:00	P87j: bar curve N=22-50 (780 cases, 4.0 core-h on GCE CPU), optimal energies for N=41,43,45 added to runner
+84ab9a945cb55c91754b63383bce41d0140aa7a2	84e0e1e4c668635d7082f92f81001afb2bf9a659	2026-12-19T16:37:32+05:00	P87j: random_batch added to runner (random-start arm crashed without it), proxy stop raised to 9.5 USD
+4497d9ac1987197df7c80b1cbe9f08d4180a42fd	e0d87c49ff0c2c1c564d80adb23feabd9b85d3af	2026-12-19T17:58:22+05:00	P87j: blind N=41/43/45 scored (p 3/3, sign 0/3, T0 miss, link holds)
+779d80ae25aece2099c2eb55578d3cb183e82949	d54b6491c348e7d10340a01ddca8f188537ce3ac	2026-12-19T17:58:22+05:00	P87j-F: freeze candidate c58 (hash) before held-out runs
+24a938b2d9c20d7bca2a1fba98c84d6144eed067	8468b3cc3bc38cbdd4c7edef53db024b04b4760d	2026-12-19T17:58:22+05:00	P87b: Emerald check N=9-12, no signal over scrambled control
+a2c4870afd1804fea9c7bc454c248efbd5c32570	f29c33d21cac47c2b0bbc83adb1506ee5b1eae84	2026-12-19T21:03:02+05:00	P87j-F: held-out result (beats pool at N=40, 44; not N=42; not random start)
+8b14608962e3a7d1c51abf21d2496b1c44de1d42	cfedecf090bee2887b70de244d7f71a96fc3f7a1	2026-12-19T22:53:35+05:00	P87j-B: register SAW baseline, add saw.py
+e1bd413de6f00585badde737d75a86d4d1874f64	6e3b85008fb165d85b684db33aeaae4851d16504	2026-12-19T22:58:05+05:00	P87j-B: dev choice m=4
+3a0b48039b63b149200b5bbf09d4045078022b5a	f69b23a4c7019a8acfde91610e26d6e87542960a	2026-12-19T23:00:13+05:00	P87j-B: SAW baseline 20-35x cheaper than random-start MTS at N=40-44
+f72baf5acb19dc6dddb0ec93a3aef125d72ac469	dd8584f5f89597f61cff252677cd5619f85facb4	2026-12-19T23:04:58+05:00	P87j: re-score blind, F held-out and SAW with the registered KM estimator; withdraw exponential-fit claims
+3730024394394f789629c2d0fe6b8f2e47483045	2e4f92eed34bdfad1ca8f113359ec0a494286910	2026-12-19T23:30:24+05:00	P87: retitle to ANVIL in repo mirrors (main.tex, ESM_1, Zenodo README and DEPOSIT)
+4d36aa266557f83022024e5d79c4552221c7756d	34961ca402461b9cd1d9642df41b1c8f0f38f928	2026-12-20T02:17:05+05:00	P87j-B: register walk scaling and long-cap blind rerun
+1fd97285459c4dea71497b56d7fec48e749adf85	cb66ec8d9dec393331969424459b040cbbe4f861	2026-12-20T02:17:05+05:00	P87j-B: walk scaling N=27-50 (base 1.402 on 27-37, same as MTS)
+bdb7f23351edfd95f17abcd155d320fd7e79f76d	53cd0448771ae98206b9f258a0f6f590e9b0a257	2026-12-20T02:17:05+05:00	P87k: register ANVIL on MaxCut 3-regular, add maxcut.py and predict_mc.py
+7e6efe565e96c1055616718381b95c908fc17662	80e0b9bbc7329e40073885b628c67024cf1f123f	2026-12-20T02:17:06+05:00	P87l: register spin glass; resumable pipelines with GCS sync
+97187f6f792e3eb008088bd2dbafae0a5f53966f	f77fd45ccc221a10143e95abf8b5d37648cb18dc	2026-12-20T02:17:06+05:00	P87m: ANVIL proposition and proof; sg.py for the third problem
+1a58fe8ef2fed1c453ce20f86f49b335e29a905e	76168d7b7754ab4142cdd3fe487d1ce342ff6956	2026-12-20T12:28:30+05:00	P87k/l: blind-phase scoring; amendment A1 right-sized pool
+88a03c4a9d14769dff0a1afd81180202b7338023	d8fada1239e982a92c7c859c8ca556c3f0f143ef	2026-12-20T12:28:30+05:00	P87k/l: A1 right-sized pool results; LABS long-cap rescore
+fbe8b09f22fa89f52c4b74e7888e73dde35f2da7	6a26f219b41403e4a4d2beb369d2a35764042f18	2026-12-20T13:04:27+05:00	P87: rebuild Online Resource 1 and 2, Zenodo package and main mirrors for the three-problem version
+602232e7631d5cd7dfe61893165f2fd38ea2445f	ee75f3023fb770499a9cb20412772183f72e5b1c	2026-12-20T14:29:47+05:00	P87: walk restart-length check (m=1..16), H holds
+f545c430bd4eae4c3b738b493a70bfd03cd3bbbd	a9524f21302a745a71f28822c698010a6cca49e2	2026-12-20T16:36:40+05:00	P87: results run archives and ESM_1.pdf via git LFS
+677939ee4d17cf4dda71e27d37760697e1adda3c	d84da456aeb30151b5901e2863b40e124489c834	2026-12-20T16:39:25+05:00	P87: restart-length check in supplement and mirrors, softened discussion sentence, checksums
+9b33fdaf580283afe6fb1fe0ee63423d9ab839aa	ab4893560dfc78de54d7074d0d85cdcd8130e509	2026-12-20T22:20:28+05:00	P87n: registration, noiseless quantum-seed simulator and pipeline; PNG figures 1-3 and 5-8
+0bdce07bc0240771a485ce75207f821ba524f140	f28ad823d5665a0ca36a8b2c5161079cc23745ad	2026-12-20T22:20:28+05:00	P87n: noiseless quantum-seed results N=27-32, scoring script, figure 9, per-run archive
+a9c84f417aa999f1298df55d38cb7404c2f52f3c	4f08a0c925a4cc8e41422c283be2ac5bf4d95292	2026-12-20T22:27:15+05:00	P87: Zenodo archive v1.0.0 (DOI 10.5281/zenodo.25458340), supplement S19 for the noiseless quantum simulation
+50420f4f96abdaea666cf661873a6fee6e4ca25c	fdf863e6ee2dc212e1b820eb3ef853cd284b5d77	2026-12-21T04:09:39+05:00	P87: noiseless quantum seeds measured at N=31 and 32 (T0 measured, ratios 0.78 and 0.91), supplement S19 and tex, Zenodo package v1.1.0
+e3b6b1dbfc1f7418aaba7ff72141bb1877b2867c	c9484f50938d31d00e22c7aaf564c151d5f16866	2026-12-21T05:04:58+05:00	P87: revision analyses on existing data (pool vs walk ratios, non-optimal pools, break-even cost, pooled quantum ratio, forecast baselines)
+04d40d0f5e5acc8cde74da6e8511b40599b7ce3d	bc3a65e255de219915397ff51b07ef7cb0633db7	2026-12-21T05:15:06+05:00	P87o: register multi-instance maximum-cut and spin-glass replication, add wrapper
+6272c1f717eb584c9737292c793450802db88cbe	35b9e3da6c84fe7b8ca10014109105ff11e406e2	2026-12-21T12:48:43+05:00	P87o: ten-instance replication on maximum cut and spin glass (results, S20, data), archive prepared for Zenodo 1.2.0
+c0e299f48614537e8e0e22c1fcd410212eb3580c	d02268654b864f00f0f087deeaeb66740c0b574f	2026-12-21T13:03:07+05:00	P87o: register energy-matched classical control for the noiseless quantum seeds
+92d83edce7064687eac709417b78552d8a770a51	886f160924df486d6403151b95e2eefa3d3ea51e	2026-12-21T13:10:46+05:00	P87: remove superseded figure PNGs (current versions are in figures/png, SVG sources kept)
+50cf469eedd68a0ae90949f2c2c5a40d15c3af95	df44c7db069e12f9d578109ec7977c9403c9ab82	2026-12-21T13:18:08+05:00	Revert "P87: remove superseded figure PNGs (current versions are in figures/png, SVG sources kept)"
+901f1041132c5e3b9c9801a7e56120cd23d5a077	bdb30468bf46d53ac6b73fa1d7678dab473b4a96	2026-12-21T13:18:23+05:00	P87o: energy-matched classical control (pooled Q/E 0.87, 0.74 to 1.03), supplement S21, remove three unused figure PNGs
+9baae6d210c9a3b9c15dfd3a271c0029cdc3e888	c23c829bba8f1d21f01dfed77d182a37604a9e8f	2026-12-21T13:28:46+05:00	P87o: wall-clock microbenchmark (S22), reproduce.sh, archive prepared for Zenodo 1.3.0
+0fc660bfe5872bd226310bd5eff827a2953132b4	a64784a4c6a7dad3b6ff02ca1982ef737c02a976	2026-12-21T20:11:19+05:00	P87o: instance variance components, viability diagram, ANVIL calculator
+5a695b4704b0cdcaf081f82d241ae6a8a7e94389	0d05c07553cc5ad4e5da620902c88440229647aa	2026-12-22T01:56:33+05:00	P87: supplement S23 (instance variance, calculator), correct converse note
+be510e773f3e804ae7c01771f7b82b46226d9d04	1bd46d69ec6f1094ce26a11c681fb019064c7a40	2026-12-22T03:33:42+05:00	Move secondary material from the P87 article into supplement section S24
+a29a5782aa0bfe824ccfc3deaa185ef8ce2ca413	c6f7fefc020315335456c8eab5a479858ac36e07	2026-12-22T06:53:30+05:00	Move further article material to supplement S25
+65aaf862f0595798745582206ad9bd46684d7f00	445587e5becfbcbb27db267aac0120f8bab8ff1c	2026-12-22T13:33:15+05:00	ANVIL v218: shorten article; long passages to supplement S26
+4e620ac66df952bc7eef23e2046ef258f4f2c86f	b47a52aed3fbe538ff45775767f6cd514eed77b2	2026-12-22T15:23:27+05:00	P87r: register the restarted random-start baseline before running it
+4b615e6e271e823320d100d15dbda8ee442e40c8	0ad1747b8e02379dbee0665048796fa982f30fc7	2026-12-22T15:42:25+05:00	P87r: restarted random-start baseline results, supplement S27, Online Resource 3
+1f3a9bfb13be3a9badbb9d9882b2cad8b90c6c24	edf9744baca595b1dc5537b58349cf7e9f5bb31d	2026-12-22T16:17:52+05:00	ANVIL: Zenodo 1.7.0 published, deposit notes and Online Resource 3 updated
+f7c7b030dd71e3750de55a8048eb028e6350279e	31ce34c729e802c954e2723a797ae8cf5bc3523f	2026-12-22T19:43:54+05:00	ANVIL v224: supplement S16 proof and layout, refreshed text mirrors

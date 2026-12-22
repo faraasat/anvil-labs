@@ -1,0 +1,2 @@
+papers/P87-labs-seed-control/submission/ESM_1.pdf filter=lfs diff=lfs merge=lfs -text
+results/p87/runs/*.tar.gz filter=lfs diff=lfs merge=lfs -text

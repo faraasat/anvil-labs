@@ -1,0 +1,4 @@
+numpy
+numba        # the search itself
+matplotlib   # figures
+ortools      # exact optima of maximum cut and the spin glass
