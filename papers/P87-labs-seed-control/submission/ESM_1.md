@@ -1,6 +1,6 @@
 # Online Resource 1: Supplementary methods and results
 
-**Article:** ANVIL: seed cost and restarted baselines for quantum-seeded memetic tabu search on low-autocorrelation binary sequences
+**Article:** ANVIL: when do quantum, machine-learned and annealed seeds pay? Seed cost and restarted baselines for low-autocorrelation binary sequences
 
 **Journal:** Quantum Machine Intelligence
 
@@ -77,7 +77,7 @@ On the full data (330 units), G-REP(a), G-REP(c) and the negative controls passe
 
 ### S3.1 Baseline
 
-The smallest 0.50 quantile in Table 3 of the main text is 213892 at $N=28$; the ceiling gate reads a different field of the summary (`R_median_TTS_by_N`), whose minimum is 212675. Both are far above its threshold of $10^{3}$ evaluations.
+The smallest 0.50 quantile in Table S40 is 213892 at $N=28$; the ceiling gate reads a different field of the summary (`R_median_TTS_by_N`), whose minimum is 212675. Both are far above its threshold of $10^{3}$ evaluations.
 
 ### S3.2 Seeds at the ceiling
 
@@ -301,7 +301,7 @@ The registered Tier B did not run, so H2 is untested and no time-to-solution com
 
 Departures and scope limits of the individual studies:
 
-1. **Prior-art check.** The first registration's novelty claim rested on six web-search queries. On 2026-12-17 we repeated the search, read arXiv:2511.04553 and arXiv:2612.22202 Machiraju and Sreekuttan (2026) in full, and read the text of section 10.31.8 of arXiv:2612.01141 Senge (2026). The last of these already seeds the search with the lowest of $10^5$ uniform sequences at $N=27$ to $37$; our uniform-seed arm repeats that test and agrees in direction. We found no annealing or tabu seed arm, no search above $N=37$ and no matched controls with an annealing arm in any of the three. Related work from the same group as Gomez Cadavid et al. (2026) (arXiv:2510.05851, an annealing, DCQO and MTS pipeline) was seen only as a search snippet and also appears in the reference list of the journal version. The search is not exhaustive and we make no priority claim.
+1. **Prior-art check.** The first registration's novelty claim rested on six web-search queries. On 2026-12-17 we repeated the search, read the open version of Gomez Cadavid et al. (2026) and Machiraju and Sreekuttan (2026) in full, and read the text of section 10.31.8 of Senge (2026). The last of these already seeds the search with the lowest of $10^5$ uniform sequences at $N=27$ to $37$; our uniform-seed arm repeats that test and agrees in direction. We found no annealing or tabu seed arm, no search above $N=37$ and no matched controls with an annealing arm in any of the three. Related work from the same group as Gomez Cadavid et al. (2026) (Chandarana et al. 2025, an annealing, DCQO and MTS pipeline) was seen only as a search snippet and also appears in the reference list of the journal version. The search is not exhaustive and we make no priority claim.
 2. **Journal version.** For the published article Gomez Cadavid et al. (2026) we read the abstract, the appendices and the reference list; the main text is behind a subscription. Whether its main text changes any number or adds a classical arm is unknown. The appendices report that the absolute TTS of QE-MTS lies above that of MTS for $N=27$ to 37, and describe an alternative initialization from several quantum runs that lowers it.
 3. **Second registration for the quantum arm.** P87b was written after the first registration's lock and after the first gate failure. It replaces the registered Tier B design (exact statevector, $N=18$ to 24, angle chosen on development streams, kappa and TTS endpoints) with a one-step circuit on a device at $N=5$ to 8, a fixed angle and seed-quality endpoints. The angle $-0.005$ was fixed after looking at noiseless exact distributions for seven angles, so the choice is informed by noiseless data, not by hardware data. The first registration's G-Q(d) failure and the untested H2 stand.
 4. **The mock backend is not an emulator.** The `garnet:mock` backend returned the same four bitstrings (00000, 11111, 11100, 00011) at about 25% each for every circuit, including a one-gate test circuit, so it only exercised the submit and decode path. No noisy-simulation arm was run.
@@ -378,7 +378,7 @@ The runs of the 100-run study at $N=40$, 42 and 44 for the random start and the 
 
 ### S9.5 Second independent run at $N=42$ and 44
 
-The random start and the annealing pool were run again at $N=42$ and 44 with another master seed (20261219; the first run used 20261218), 100 runs per arm, the same search, pool construction and cap. Table S14 gives the medians and the share of runs that finished under $5\times10^{8}$ evaluations (random start / annealing pool). The ratios with intervals are in Table 5 of the main text.
+The random start and the annealing pool were run again at $N=42$ and 44 with another master seed (20261219; the first run used 20261218), 100 runs per arm, the same search, pool construction and cap. Table S14 gives the medians and the share of runs that finished under $5\times10^{8}$ evaluations (random start / annealing pool). The ratios with intervals are in Table 3 of the main text.
 
 **Table S14.** Kaplan-Meier medians in evaluations (data: `results/p87i/rerun_summary.json`). "Both" pools the 100 runs of each master seed (200 per arm).
 
@@ -583,7 +583,7 @@ Per-run tables of these studies are kept outside the repository (the research st
 | 24 | 5.0 | 15.7 | 58.3 | 30.5 |
 | 26 | 6.4 | 22.7 | 81.8 | 17.7 |
 
-**Results.** Table 10 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length.
+**Results.** Table 6 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length.
 
 **Departures and limits.** $N=31$ and 32 were run after the first four lengths and were not separately registered. The medians at 100 runs vary by a factor of 4 across $N=27$ to 32, so only a large effect could be resolved. $N=33$ to 37 were not run. Code: `experiments/p87n/`; per-run tables: `results/p87/runs/p87n.tar.gz`.
 
@@ -660,7 +660,7 @@ The protocol was written and committed to the project repository before any code
 
 Unless a table says it is uncharged, medians for $N\ge40$ below are Kaplan-Meier medians of the charged total, which is the seed cost plus the evaluations to the optimum. A run that does not reach the optimum under the cap is censored at the cap plus its seed cost. If fewer than half the runs reach the optimum, the median is not reached and no ratio of medians can be formed; we then report the share of runs that reach the optimum.
 
-**Status of the results.** Table 2 of the article gives the status of every study.
+**Status of the results.** Table S39 gives the status of every study.
 
 ### S24.2 Program-search seeder (long form of Sections 2.5 and 3.4)
 
@@ -694,7 +694,7 @@ A second device, the 54-qubit IQM Emerald, ran the same step at $N=9$, 10 and 12
 
 ### S24.4 Restart length of the walk (from Section 3.4)
 
-On the development lengths the walk length $m=4$ had the best score (6.285, against 6.439 for $m=1$ and 6.428 for $m=16$; all 30 runs per cell reached the optimum), and we kept it. A later check with 100 runs per cell at $N=34$, 36, 38 and 40 and $m=1$, 2, 4, 8 and 16 (2,000 runs, all reaching the optimum; Figure S2) found no multiple that beats $m=4$ by more than its interval. The ratio of medians to $m=4$ is 0.66 to 1.14 for $m=2$ and 8, and 0.86 to 1.05 for $m=16$ except $N=40$, where it is 0.63 (0.45 to 0.87). The ratio for $m=1$ is 2.13 (1.37 to 2.67) at $N=34$, so it is worse there. The intervals are about $\pm40\%$, so the check excludes a large effect of the restart length only. At $N=40$, 42 and 44 all 100 walks reached the optimum, and the median is $8.7\times10^{6}$, $1.9\times10^{7}$ and $2.4\times10^{7}$ evaluations (Table S38). Against the random start in the same study, the ratio of medians is 0.40 (95% interval 0.19 to 1.10) at $N=40$, 0.16 (0.065 to 0.74) at $N=42$ and 0.050 (0.024 to 0.10) at $N=44$. The walk is resolved as the cheaper search at 42 and 44, while at 40 the interval contains 1. The random-start medians of this study differ from Table 4 at $N=42$ and 44 ($1.2\times10^{8}$ and $4.7\times10^{8}$ here against $2.5\times10^{8}$ and $6.3\times10^{8}$); these are different master seeds on a single instance per length, so we compare within each study only.
+On the development lengths the walk length $m=4$ had the best score (6.285, against 6.439 for $m=1$ and 6.428 for $m=16$; all 30 runs per cell reached the optimum), and we kept it. A later check with 100 runs per cell at $N=34$, 36, 38 and 40 and $m=1$, 2, 4, 8 and 16 (2,000 runs, all reaching the optimum; Figure S2) found no multiple that beats $m=4$ by more than its interval. The ratio of medians to $m=4$ is 0.66 to 1.14 for $m=2$ and 8, and 0.86 to 1.05 for $m=16$ except $N=40$, where it is 0.63 (0.45 to 0.87). The ratio for $m=1$ is 2.13 (1.37 to 2.67) at $N=34$, so it is worse there. The intervals are about $\pm40\%$, so the check excludes a large effect of the restart length only. At $N=40$, 42 and 44 all 100 walks reached the optimum, and the median is $8.7\times10^{6}$, $1.9\times10^{7}$ and $2.4\times10^{7}$ evaluations (Table S38). Against the random start in the same study, the ratio of medians is 0.40 (95% interval 0.19 to 1.10) at $N=40$, 0.16 (0.065 to 0.74) at $N=42$ and 0.050 (0.024 to 0.10) at $N=44$. The walk is resolved as the cheaper search at 42 and 44, while at 40 the interval contains 1. The random-start medians of this study differ from Table 2 at $N=42$ and 44 ($1.2\times10^{8}$ and $4.7\times10^{8}$ here against $2.5\times10^{8}$ and $6.3\times10^{8}$); these are different master seeds on a single instance per length, so we compare within each study only.
 
 ![Ratio of the median time to solution of the walk at each restart length to that at m = 4, by sequence length.](../figures/png/fig8_restart_length.png)
 
@@ -710,13 +710,13 @@ This section reports analyses of data already collected, run after a first draft
 
 **Tails and fixed budgets.** At $N=42$ and 44 fewer than 90% of random-start and pool runs reach the optimum under the cap, so the 90% quantile is beyond the cap and the mean is undefined. The share of runs reaching the optimum within $10^{9}$ evaluations is 0.62 and 0.60 for the random start (300 runs each), 0.72 and 0.64 for the pool, and 1.00 and 1.00 for the walk (100 runs each).
 
-**Pooled quantum ratio.** The six per-length ratios of Section 3.5 combine, with inverse-variance weights on the log scale, to 0.86 (95% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). A gain larger than 28% is excluded, a loss larger than 3% is excluded, and no gain is established. A single length of 100 runs per arm can detect a ratio of 1.9 or more with 80% power, and the pooled test a ratio of 1.3 or more, so the per-length intervals of Table 10 are uninformative about gains below 1.9. Neither the pooled ratio nor the equivalence margin was registered.
+**Pooled quantum ratio.** The six per-length ratios of Section 3.5 combine, with inverse-variance weights on the log scale, to 0.86 (95% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). A gain larger than 28% is excluded, a loss larger than 3% is excluded, and no gain is established. A single length of 100 runs per arm can detect a ratio of 1.9 or more with 80% power, and the pooled test a ratio of 1.3 or more, so the per-length intervals of Table 6 are uninformative about gains below 1.9. Neither the pooled ratio nor the equivalence margin was registered.
 
-**Break-even cost per sample.** For the circuit pools the break-even cost of Section 2.3 is $c^{*}=2.2$, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations per sample at $N=27$ to 32. This is 8% of $N$ at 27 and 1% to 3% of $N$ at 28 to 32. At the convention of one evaluation per sample the pool pays at $N=27$ to 29 and fails at 30 to 32 (Table 10). Under the convention of $N$ evaluations per sample, one full-sequence evaluation, it fails at every length by a factor of 12 to 86.
+**Break-even cost per sample.** For the circuit pools the break-even cost of Section 2.3 is $c^{*}=2.2$, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations per sample at $N=27$ to 32. This is 8% of $N$ at 27 and 1% to 3% of $N$ at 28 to 32. At the convention of one evaluation per sample the pool pays at $N=27$ to 29 and fails at 30 to 32 (Table 6). Under the convention of $N$ evaluations per sample, one full-sequence evaluation, it fails at every length by a factor of 12 to 86.
 
 **Wall-clock cost per evaluation.** The counts above treat every evaluation alike. A timing run (single laptop core, one Numba build, five repeats after warm-up, no tuning; Online Resource 1, Section S22) was also run. It gives about 22, 27 and 33 ns per counted MTS evaluation at $N=30$, 40 and 50, 36, 43 and 49 ns per annealing proposal, and 214, 284 and 371 ns for one full-sequence energy evaluation. An annealing proposal therefore costs about 1.6 MTS evaluations in time, so charging a sample as $40N+1$ evaluations understates its time cost by that factor. A full-sequence energy costs about 10 MTS evaluations, against the $N$ that the per-qubit convention charges. Pricing the annealing seed by time would raise the charged ratio of the pool at $N=42$ from 0.74 to about 1.1, above 1, and would leave it below 1 at $N=44$ (about 0.5); these are point estimates. These figures belong to our code on one machine and say nothing about other implementations or about hardware shots.
 
-**Finite-sample intervals for $p$.** The 95% Clopper-Pearson intervals (Clopper and Pearson 1934) of the optimum probability are $6.3\times10^{-6}$ ($3.8$ to $9.9\times10^{-6}$) at $N=40$, $6.0\times10^{-6}$ ($3.6$ to $9.5\times10^{-6}$) at 42 and $4.7\times10^{-6}$ ($2.6$ to $7.8\times10^{-6}$) at 44, and $1.0\times10^{-6}$ ($0.2$ to $2.9\times10^{-6}$) at $N=45$ with three optima in all. They treat the $3\times10^{6}$ samples of a length as independent draws and so ignore variation between replicates. They are narrower than the factor 30 of the predicted intervals in Table 8, which came from extrapolating over even lengths.
+**Finite-sample intervals for $p$.** The 95% Clopper-Pearson intervals (Clopper and Pearson 1934) of the optimum probability are $6.3\times10^{-6}$ ($3.8$ to $9.9\times10^{-6}$) at $N=40$, $6.0\times10^{-6}$ ($3.6$ to $9.5\times10^{-6}$) at 42 and $4.7\times10^{-6}$ ($2.6$ to $7.8\times10^{-6}$) at 44, and $1.0\times10^{-6}$ ($0.2$ to $2.9\times10^{-6}$) at $N=45$ with three optima in all. They treat the $3\times10^{6}$ samples of a length as independent draws and so ignore variation between replicates. They are narrower than the factor 30 of the predicted intervals in Table S41, which came from extrapolating over even lengths.
 
 **The blind forecast against simple alternatives.** The registered forecast of $T_0$ for the odd lengths was too low by a factor of about 50 ($10^{1.7}$) at both $N=41$ and 45. A geometric mean of the two even neighbours is no better ($10^{-1.7}$ at both). Scaling the walk's median at the same length by the mean even-length ratio of random start to walk is better but still low, by $10^{-0.8}$ at $N=41$ and $10^{-1.1}$ at $N=45$. So is the neighbour mean times the walk's own odd-to-even factor ($10^{-0.8}$ and $10^{-1.2}$). The even-length medians of the random start are not monotone in $N$ (for example $5.0\times10^{8}$ at $N=44$ and $1.8\times10^{7}$ at $N=46$), and a fit through them cannot carry to odd lengths. We therefore treat ANVIL as a retrospective criterion that is evaluated from measured $p$ and $T_0$, not as a forecast of $T_0$.
 
@@ -743,14 +743,14 @@ Table S32 lists each claim of the paper with its evidence, whether it was regist
 
 | Claim | Evidence | Registered or post hoc | Status |
 |---|---|---|---|
-| An annealing pool cuts the median TTS by a factor of 6 to 20 at $N=40$, 42 and 44 when the seed cost is left out | 100-run study (Tables 4 and 5) | Registered | Resolved; at 44 it is 5 when a second run is pooled |
-| With the seed cost charged, the pool is cheaper only at $N=42$ and 44 | Table 5 | Registered | Unresolved once the second run is pooled |
+| An annealing pool cuts the median TTS by a factor of 6 to 20 at $N=40$, 42 and 44 when the seed cost is left out | 100-run study (Tables 2 and 3) | Registered | Resolved; at 44 it is 5 when a second run is pooled |
+| With the seed cost charged, the pool is cheaper only at $N=42$ and 44 | Table 3 | Registered | Unresolved once the second run is pooled |
 | $\ln2\cdot c/p+c+K<T_0$ is sufficient for the pool to pay in the median | Section 2.3 | Argument, no data needed | Holds |
 | $\ln2\cdot c/p<T_0$ is necessary under assumptions A and B | Section 2.3; direct check of A (Section 3.3) | Argument; check post hoc | Conditional; A is consistent with the data, with wide intervals; B fails on LABS from about $N=40$ (Section S27) |
 | Under A and B, a seed source pays only if it beats the search when run alone | Section 2.3 | Argument, no data needed | Conditional on A and B |
 | The optimum probability can be predicted for unseen sizes | Blind LABS test (3 of 3), maximum cut and spin glass (16 of 16) | Registered | Held, with wide intervals |
 | The random-start time can be extrapolated from even to odd LABS lengths | Blind LABS test | Registered | Failed, about 50 times too low |
-| The charged sign at the odd LABS lengths | Blind test, long cap (Table 8) | Registered, cap amended | Unresolved |
+| The charged sign at the odd LABS lengths | Blind test, long cap (Table S41) | Registered, cap amended | Unresolved |
 | The sign of the predicted ratio holds across instances | Ten instances per size (Section 3.3), 32 of 32 decidable | Registered | Resolved, but partly mechanical |
 | A stand-alone walk costs 0.05 to 0.40 of the random-start median at $N=40$ to 44 | Section 3.4 | Registered | Resolved at 42 and 44, not at 40 |
 | On maximum cut and the spin glass the walk's ratio varies little between instances and the pool's widely | Section 3.3, 40 instances | Runs registered; variance summary post hoc | Resolved at two sizes |
@@ -764,7 +764,7 @@ Table S32 lists each claim of the paper with its evidence, whether it was regist
 
 **Instances and replicates.** Each length has one instance, so a growth base cannot be separated from the difficulty of the individual lengths, and the results here are not a scaling law. Intervals reflect run and replicate variance only. The time to solution at $N=48$ and 50 is beyond the budget of $2\times10^{9}$ evaluations. The ceiling test at $N=36$ to 50 uses 30 replicates per length, so the intervals of neighbouring lengths overlap. The second independent run covers $N=42$ and 44 only, and the pool's speed-up at $N=40$ and 46 has one master seed.
 
-**Our implementation and the comparison with the published study.** The MTS is our own implementation with our readings of unspecified details, so our TTS may differ from the published quantity, and the relation of our evaluation count to theirs is unknown. Our random-start baseline is censored for $N\ge34$, and its growth base of 1.401 is a lower bound that agrees with the published 1.37 only within a tolerance band we chose. We compare with the arXiv version of Gomez Cadavid et al. (2026). The main text of the journal version was behind a subscription, so we do not know whether it contains a classical-seeded arm or other numbers. The two closest preprints (Machiraju and Sreekuttan 2026; Senge 2026) have no published version that we could find.
+**Our implementation and the comparison with the published study.** The MTS is our own implementation with our readings of unspecified details, so our TTS may differ from the published quantity, and the relation of our evaluation count to theirs is unknown. Our random-start baseline is censored for $N\ge34$, and its growth base of 1.401 is a lower bound that agrees with the published 1.37 only within a tolerance band we chose. We compare with the open author version of Gomez Cadavid et al. (2026). The main text of the journal version was behind a subscription, so we do not know whether it contains a classical-seeded arm or other numbers. The two closest studies (Machiraju and Sreekuttan 2026; Senge 2026) have no journal version that we could find.
 
 **Seed generators and cost.** The annealing temperatures for the $40N$ (primary) and $400N$ budgets were taken from a development grid in which most settings already reached the optimum at $N=24$, so they were chosen by list order among ties and are not tuned. The charged comparison has no verdict once the second run is included, and it depends on counting one annealing proposal as one evaluation. The annealing cost in accepted moves is in Section S28. The one-annealing-sample probabilities used at $N=16$ to 20 come from a single random stream.
 
@@ -833,7 +833,7 @@ The protocol was committed to the project repository before any code or run, and
 
 ### S26.3 Cost criterion, bar curve and blind test (Section 2.3)
 
-To measure $p$ we ran the annealing generator of Section 2.1 for 30 replicates of $10^5$ samples at each length from $N=22$ to 50 except 39, 47 and 49 ($3\times10^{6}$ samples per length) and counted exact optima. The blind test used $N=41$, 43 and 45, with optimal energies 108, 109 and 118 from Packebusch and Mertens (2016). Before any run at those lengths we fitted $\log_{10}p$ on $N=36$ to 46 over even lengths, and $\log_{10}T_0$ on the random-start medians at $N=40$ to 46 over even lengths (Table 4), with $t$ intervals, and committed the resulting predictions of $p$, $T_0$ and $R$. The test is 100 runs each of the random start and the annealing pool per length, a cap of $2\times10^{9}$ evaluations and a master seed not used before. Four scores were registered. Two concern the inputs: the optimum probability and the measured $T_0$, each inside its predicted interval. Two concern the sign: the observed charged ratio on the predicted side of 1, and a link test of whether $R$ computed from the measured $p$ and $T_0$ lies on the observed side of 1.
+To measure $p$ we ran the annealing generator of Section 2.1 for 30 replicates of $10^5$ samples at each length from $N=22$ to 50 except 39, 47 and 49 ($3\times10^{6}$ samples per length) and counted exact optima. The blind test used $N=41$, 43 and 45, with optimal energies 108, 109 and 118 from Packebusch and Mertens (2016). Before any run at those lengths we fitted $\log_{10}p$ on $N=36$ to 46 over even lengths, and $\log_{10}T_0$ on the random-start medians at $N=40$ to 46 over even lengths (Table 2), with $t$ intervals, and committed the resulting predictions of $p$, $T_0$ and $R$. The test is 100 runs each of the random start and the annealing pool per length, a cap of $2\times10^{9}$ evaluations and a master seed not used before. Four scores were registered. Two concern the inputs: the optimum probability and the measured $T_0$, each inside its predicted interval. Two concern the sign: the observed charged ratio on the predicted side of 1, and a link test of whether $R$ computed from the measured $p$ and $T_0$ lies on the observed side of 1.
 
 ### S26.4 Walk, program search and other problems (Sections 2.4 to 2.6)
 
@@ -843,13 +843,13 @@ To test whether the criterion is specific to LABS we repeated its design on two 
 
 ### S26.5 Random start, ceiling and diverse pools (Section 3.1)
 
-The random start grows at a base of 1.401, and a uniform seed lowers it to 1.336 while making the runs slower. The fit for the random start has a bootstrap 95% interval of $[1.388, 1.415]$ and $R^2=0.841$, inside the registered band. The published value for this classical search is 1.37 (Gomez Cadavid et al. 2026); we call the two compatible in the sense of the baseline check only. At $N\ge34$ four cells contain runs that did not reach the optimum under the cap, so 1.401 is also a lower bound. Other fits (a second counting convention, the 0.10 and 0.90 quantiles, $N=27$ to $35$, weights) give 1.355 to 1.415 (Online Resource 1). The bootstrap interval reflects run and replicate variance only. The eleven-point fit has a residual standard deviation of 0.51 in log TTS and a slope standard error of 0.049, so a naive $t$ interval for the base is wider, about $[1.25, 1.56]$. Median TTS grows from about $4\times10^{5}$ evaluations at $N=27$ to about $5\times10^{6}$ at $N=37$ (Table 3).
+The random start grows at a base of 1.401, and a uniform seed lowers it to 1.336 while making the runs slower. The fit for the random start has a bootstrap 95% interval of $[1.388, 1.415]$ and $R^2=0.841$, inside the registered band. The published value for this classical search is 1.37 (Gomez Cadavid et al. 2026); we call the two compatible in the sense of the baseline check only. At $N\ge34$ four cells contain runs that did not reach the optimum under the cap, so 1.401 is also a lower bound. Other fits (a second counting convention, the 0.10 and 0.90 quantiles, $N=27$ to $35$, weights) give 1.355 to 1.415 (Online Resource 1). The bootstrap interval reflects run and replicate variance only. The eleven-point fit has a residual standard deviation of 0.51 in log TTS and a slope standard error of 0.049, so a naive $t$ interval for the base is wider, about $[1.25, 1.56]$. Median TTS grows from about $4\times10^{5}$ evaluations at $N=27$ to about $5\times10^{6}$ at $N=37$ (Table S40).
 
-At $N=27$ to 37 annealing seeds are exact optima in most replicates, so the comparison with them is descriptive only. The best of $10^5$ annealing samples was the optimum in all 30 replicates for $N=27$ to $34$, and in 97%, 83% and 93% at $N=35$, 36 and 37 (Table 3). The other annealing budgets and the tabu-walk seeds behave alike (Online Resource 1, Section S3). By the ceiling rule every cell of these arms is a ceiling cell and no arm has seven usable lengths, so we fit no growth base for any annealing arm. At the primary budget the MTS stage has a median TTS of 1 evaluation because the seed is already optimal, which says nothing about scaling. The mean TTS is higher, $3.2\times10^{6}$, $2.4\times10^{7}$ and $1.2\times10^{7}$ at $N=35$, 36 and 37, because one to five replicates start from a non-optimal seed.
+At $N=27$ to 37 annealing seeds are exact optima in most replicates, so the comparison with them is descriptive only. The best of $10^5$ annealing samples was the optimum in all 30 replicates for $N=27$ to $34$, and in 97%, 83% and 93% at $N=35$, 36 and 37 (Table S40). The other annealing budgets and the tabu-walk seeds behave alike (Online Resource 1, Section S3). By the ceiling rule every cell of these arms is a ceiling cell and no arm has seven usable lengths, so we fit no growth base for any annealing arm. At the primary budget the MTS stage has a median TTS of 1 evaluation because the seed is already optimal, which says nothing about scaling. The mean TTS is higher, $3.2\times10^{6}$, $2.4\times10^{7}$ and $1.2\times10^{7}$ at $N=35$, 36 and 37, because one to five replicates start from a non-optimal seed.
 
 The ceiling ends near $N=40$ (Table S37). We ran the same annealing generator at $N=36$ to 50 with 30 replicates per length. The share of replicates whose best sample is optimal falls from 28 of 30 at $N=36$ and 21 of 30 at $N=38$ to 8 of 30 at $N=40$, and to 3 of 30 and 2 of 30 at $N=48$ and 50. The sequence is not monotone (14 of 30 at $N=42$), and the intervals of neighbouring lengths overlap, so we do not give an exact crossing length. An earlier test with 10 replicates per length, which these 30 contain, had given 0 of 10 at $N=48$ and 50.
 
-A diverse annealing pool shortens the search at $N=40$, 42 and 44, and the effect at 44 is smaller in a second independent run; at longer lengths no difference is resolved (Table 4, Figure 2). An earlier pilot put $K$ copies of one sequence into the population, with 10 replicates, and found no effect that could be resolved (Online Resource 1, Section S3). The registered study that followed gives each run its own pool of the $K=100$ lowest-energy distinct sequences, with 100 independent runs per arm and length.
+A diverse annealing pool shortens the search at $N=40$, 42 and 44, and the effect at 44 is smaller in a second independent run; at longer lengths no difference is resolved (Table 2, Figure 2). An earlier pilot put $K$ copies of one sequence into the population, with 10 replicates, and found no effect that could be resolved (Online Resource 1, Section S3). The registered study that followed gives each run its own pool of the $K=100$ lowest-energy distinct sequences, with 100 independent runs per arm and length.
 
 A second independent run (another master seed, 100 runs per arm) at $N=42$ and 44 gives a ratio of 0.03 (0.00 to 0.34) at 42 and 0.55 (0.07 to 4.48) at 44. At 44 the random-start median is $3.5\times10^{8}$ in the second run against $6.3\times10^{8}$ in the first, and the annealing-pool median is $1.9\times10^{8}$ against $3.3\times10^{7}$. Pooled over the two runs (200 per arm) the ratios are 0.03 (0.01 to 0.26) at 42 and 0.21 (0.05 to 0.67) at 44. The speed-up at 42 repeats. At 44 the first run overstated it: the pooled ratio is four times larger than 0.05, and the second run alone does not resolve it.
 
@@ -857,27 +857,27 @@ We do not report a growth base as a result. The registered fit over the uncensor
 
 ### S26.6 Seed cost, circuit seeds and the criterion (Sections 3.1, 3.3 and 3.5)
 
-Counting the seed cost removes most of the resolved advantage of the pool. At $N=27$ to 37 the annealing seed costs $1.08\times10^{8}$ to $1.48\times10^{8}$ evaluations (Table 3), far above the random-start median and more than half the cap of $2\times10^{8}$ evaluations at every length. The registered charged comparison was therefore declared uninformative before any data, since that cap rules out its precondition. At $N=40$ to 46 the annealing pool costs $1.6\times10^{8}$ to $1.8\times10^{8}$ evaluations per run. Added to its median, the total is about $1.6\times10^{8}$, $1.8\times10^{8}$, $2.1\times10^{8}$ and $2.0\times10^{8}$ at $N=40$, 42, 44 and 46, against random-start medians of $2.2\times10^{7}$, $2.5\times10^{8}$, $6.3\times10^{8}$ and $1.8\times10^{7}$ (Figure 3 shows $N=40$, 42 and 44). An annealing sample costs $40N+1$ evaluations on our counting convention, and the time of one proposal against one evaluation is in Section S22.
+Counting the seed cost removes most of the resolved advantage of the pool. At $N=27$ to 37 the annealing seed costs $1.08\times10^{8}$ to $1.48\times10^{8}$ evaluations (Table S40), far above the random-start median and more than half the cap of $2\times10^{8}$ evaluations at every length. The registered charged comparison was therefore declared uninformative before any data, since that cap rules out its precondition. At $N=40$ to 46 the annealing pool costs $1.6\times10^{8}$ to $1.8\times10^{8}$ evaluations per run. Added to its median, the total is about $1.6\times10^{8}$, $1.8\times10^{8}$, $2.1\times10^{8}$ and $2.0\times10^{8}$ at $N=40$, 42, 44 and 46, against random-start medians of $2.2\times10^{7}$, $2.5\times10^{8}$, $6.3\times10^{8}$ and $1.8\times10^{7}$ (Figure S3 shows $N=40$, 42 and 44). An annealing sample costs $40N+1$ evaluations on our counting convention, and the time of one proposal against one evaluation is in Section S22.
 
-Table 5 gives bootstrap intervals for the ratio of the pool's charged median to the random-start median. Charging the cost favors the pool if the upper limit is below 1 and the random start if the lower limit is above 1. In the 100-run study the pool is favored at $N=44$ only (0.33, interval 0.20 to 0.89). At $N=42$ the point value is 0.74 and the interval contains 1, and at $N=40$ and 46 the random start is favored. In the second run both intervals at $N=42$ and 44 contain 1, and so do the pooled intervals (0.49 and 0.56). The pool's charged median is therefore below the random start's at $N=42$ and 44, and no charged verdict survives when the second run is included.
+Table 3 gives bootstrap intervals for the ratio of the pool's charged median to the random-start median. Charging the cost favors the pool if the upper limit is below 1 and the random start if the lower limit is above 1. In the 100-run study the pool is favored at $N=44$ only (0.33, interval 0.20 to 0.89). At $N=42$ the point value is 0.74 and the interval contains 1, and at $N=40$ and 46 the random start is favored. In the second run both intervals at $N=42$ and 44 contain 1, and so do the pooled intervals (0.49 and 0.56). The pool's charged median is therefore below the random start's at $N=42$ and 44, and no charged verdict survives when the second run is included.
 
-Under the second counting convention (one count per accepted move) we find the speed-up unchanged: rerunning the same runs gives ratios of 0.17, 0.06 and 0.05 at $N=40$, 42 and 44 without the seed cost, the same as in Table 5. A charged comparison in that convention needs the annealing cost in accepted moves, which is now measured (Section S28). With the cost left at $10^5(40N+1)$ proposals the charged ratio is above 1 at all three lengths (12 to 288), but that mixes two conventions and is not a result.
+Under the second counting convention (one count per accepted move) we find the speed-up unchanged: rerunning the same runs gives ratios of 0.17, 0.06 and 0.05 at $N=40$, 42 and 44 without the seed cost, the same as in Table 3. A charged comparison in that convention needs the annealing cost in accepted moves, which is now measured (Section S28). With the cost left at $10^5(40N+1)$ proposals the charged ratio is above 1 at all three lengths (12 to 288), but that mixes two conventions and is not a result.
 
 Where a random-start median $T_0$ exists, $R$ lies close to the charged ratio observed in the 100-run study: 8.0 against 7.55 at $N=40$, 0.78 against 0.74 at 42, 0.42 against 0.33 at 44 and 15.2 against 10.92 at 46. This is a consistency check and not a test. The optimum probability comes from separate runs, but $T_0$ and the observed ratio come from the same runs, and the ratios were known when the criterion was written down. The criterion's reading is that the pool pays at $N=42$ and 44, where $T_0$ is above the cost of drawing a pool, and does not pay at $N=40$ and 46, where the random start is quick.
 
 ### S26.7 Walk scaling and other problems (Sections 3.3 and 3.4)
 
-The walk has no seed and needs no population. With the seed cost charged, it lies below every seeded arm of this paper at $N=42$ and 44 (Tables 4 and 5). The annealing pool's charged median is 8 to 17 times the walk's in each independent set of 100 runs at $N=42$ and 44. In the pooled 300 runs it is 8.6 (95% interval 5.8 to 12.1) and 11.6 (7.7 to 18.9) at the two lengths. With the seed cost left out, the pool's median is below the walk's only in point estimate at $N=40$ and 42 (ratios 0.62 and 0.52, intervals 0.08 to 1.05 and 0.17 to 2.6). It is above it at $N=44$ (4.5, 1.1 to 11.7). The data show no pool advantage over the walk even without the seed cost. This post hoc comparison uses medians from different studies, each with its own bootstrap interval. A seeder should therefore be compared with this walk, since a seeded MTS that beats the random start can still lose to it.
+The walk has no seed and needs no population. With the seed cost charged, it lies below every seeded arm of this paper at $N=42$ and 44 (Tables 2 and 3). The annealing pool's charged median is 8 to 17 times the walk's in each independent set of 100 runs at $N=42$ and 44. In the pooled 300 runs it is 8.6 (95% interval 5.8 to 12.1) and 11.6 (7.7 to 18.9) at the two lengths. With the seed cost left out, the pool's median is below the walk's only in point estimate at $N=40$ and 42 (ratios 0.62 and 0.52, intervals 0.08 to 1.05 and 0.17 to 2.6). It is above it at $N=44$ (4.5, 1.1 to 11.7). The data show no pool advantage over the walk even without the seed cost. This post hoc comparison uses medians from different studies, each with its own bootstrap interval. A seeder should therefore be compared with this walk, since a seeded MTS that beats the random start can still lose to it.
 
-To see whether this is a difference of scale or of growth, we ran 100 walks at every length from $N=27$ to 50 except 39, 47 and 49 (2,100 runs, cap $2\times10^{9}$, a master seed not used before; Figure 7). The 100 runs reach the optimum at every length except $N=43$ (96), and the medians are plotted in Figure 7 and listed in Online Resource 1, Section S25. The growth base of the median, from a least-squares line of its logarithm on $N$ with a two-stage bootstrap, is 1.402 (1.366 to 1.439) over $N=27$ to 37, the same as the 1.401 of the random-start MTS over those lengths. It is 1.380 (1.369 to 1.394) over $N=27$ to 50 and 1.195 (1.174 to 1.233) over $N=38$ to 50. The last value is not a better scaling: odd lengths cost 5 to 20 times more than their even neighbours (the median is $1.1\times10^{8}$ at $N=41$ and $4.2\times10^{8}$ at $N=43$, against $2.1\times10^{7}$ at 42 and $2.5\times10^{7}$ at 44). The base is dominated by instance difficulty at each length. We therefore find a constant-factor gain over the random-start MTS (1.2 to 2 times at $N=34$ to 37 and 2.5 to 20 times at $N=40$ to 44) and no sign of a better growth rate.
+To see whether this is a difference of scale or of growth, we ran 100 walks at every length from $N=27$ to 50 except 39, 47 and 49 (2,100 runs, cap $2\times10^{9}$, a master seed not used before; Figure S5). The 100 runs reach the optimum at every length except $N=43$ (96), and the medians are plotted in Figure S5 and listed in Online Resource 1, Section S25. The growth base of the median, from a least-squares line of its logarithm on $N$ with a two-stage bootstrap, is 1.402 (1.366 to 1.439) over $N=27$ to 37, the same as the 1.401 of the random-start MTS over those lengths. It is 1.380 (1.369 to 1.394) over $N=27$ to 50 and 1.195 (1.174 to 1.233) over $N=38$ to 50. The last value is not a better scaling: odd lengths cost 5 to 20 times more than their even neighbours (the median is $1.1\times10^{8}$ at $N=41$ and $4.2\times10^{8}$ at $N=43$, against $2.1\times10^{7}$ at 42 and $2.5\times10^{7}$ at 44). The base is dominated by instance difficulty at each length. We therefore find a constant-factor gain over the random-start MTS (1.2 to 2 times at $N=34$ to 37 and 2.5 to 20 times at $N=40$ to 44) and no sign of a better growth rate.
 
-The registered pool, the 100 lowest of $10^5$ annealing samples, costs $4.4\times10^{8}$ to $9.2\times10^{8}$ evaluations here, far above every random-start median, and loses at all eight sizes with charged ratios of 69 to 1590 (all intervals above 1). The registered sign (random start better) was therefore right in all eight, but this says little, because that pool is oversized by design. The sized pool of $\lceil\ln2/p_{\rm pred}\rceil$ samples, added after seeing this, is the one the criterion prices (Table 9, Figure 6). With it the sign of the predicted $R$ is right at 3 of 4 sizes on each problem. At $n=110$, where the predicted $R$ is 1.4 and 1.6, close to 1, the pool is as costly as the random start on maximum cut (0.89, 0.79 to 1.29) and cheaper on the spin glass (0.57, 0.47 to 0.72). The other sizes show the random start ahead with ratios of 3.7 to 4.5 at $n=150$ and 190 and 31 and 43 at $n=230$. The observed ratios are 1.3 to 3.6 times the predicted $R$ at $n=150$ and 230 and 0.67 to 0.83 times it at $n=190$, so the criterion gets the direction right and predicts the size of the loss only roughly. The self-avoiding walk costs 0.26 to 0.34 of the random start on maximum cut at every size (all intervals below 1) and 0.36 to 0.81 on the spin glass, with intervals that contain 1 at $n=190$ and 230. A single graph is used per size, so the sizes are not replicates of one distribution.
+The registered pool, the 100 lowest of $10^5$ annealing samples, costs $4.4\times10^{8}$ to $9.2\times10^{8}$ evaluations here, far above every random-start median, and loses at all eight sizes with charged ratios of 69 to 1590 (all intervals above 1). The registered sign (random start better) was therefore right in all eight, but this says little, because that pool is oversized by design. The sized pool of $\lceil\ln2/p_{\rm pred}\rceil$ samples, added after seeing this, is the one the criterion prices (Table S42, Figure 4). With it the sign of the predicted $R$ is right at 3 of 4 sizes on each problem. At $n=110$, where the predicted $R$ is 1.4 and 1.6, close to 1, the pool is as costly as the random start on maximum cut (0.89, 0.79 to 1.29) and cheaper on the spin glass (0.57, 0.47 to 0.72). The other sizes show the random start ahead with ratios of 3.7 to 4.5 at $n=150$ and 190 and 31 and 43 at $n=230$. The observed ratios are 1.3 to 3.6 times the predicted $R$ at $n=150$ and 230 and 0.67 to 0.83 times it at $n=190$, so the criterion gets the direction right and predicts the size of the loss only roughly. The self-avoiding walk costs 0.26 to 0.34 of the random start on maximum cut at every size (all intervals below 1) and 0.36 to 0.81 on the spin glass, with intervals that contain 1 at $n=190$ and 230. A single graph is used per size, so the sizes are not replicates of one distribution.
 
 ### S26.8 Quantum seeds and the energy-matched control (Sections 3.3 and 3.5)
 
-The probability that one circuit sample is an exact optimum, computed over all $2^{N}$ states, is 130 to 390 times the uniform value and falls from $3.9\times10^{-6}$ at $N=27$ to $7.3\times10^{-7}$ at $N=32$ (Table 10). The mean energy of a sample is 0.53 to 0.61 standard deviations below the uniform mean. We price a pool from these samples with the most generous charge, one evaluation per shot ($c=1$), and compare $\ln2/p+1+100$ with the random-start median $T_0$. We measured the median at each length in the seeded-search study below. The quantum pool's price is 0.45, 0.80 and 0.81 of $T_0$ at $N=27$ to 29, so the bar is cleared there, and 1.10, 2.76 and 1.28 at $N=30$ to 32, so it is missed. This falsifies, at $N=27$ to 29, the registered hypothesis that the pool fails the bar at every length. The measured median at $N=31$ ($3.0\times10^{5}$) is low for its length, which accounts for the 2.76. Over $N=27$ to 32 the price grows with base 1.47 and the measured medians with base 1.13, against 1.40 for the random start over $N=27$ to 37, and six single-instance lengths cannot separate these. With one evaluation per qubit for each shot ($c=N$) the price is 12 to 86 times $T_0$ at every length. The price is 6.6 to 13 times lower than that of the annealing pool at the same length, which comes from the charge of about 1,000 evaluations per annealing sample against one per shot.
+The probability that one circuit sample is an exact optimum, computed over all $2^{N}$ states, is 130 to 390 times the uniform value and falls from $3.9\times10^{-6}$ at $N=27$ to $7.3\times10^{-7}$ at $N=32$ (Table 6). The mean energy of a sample is 0.53 to 0.61 standard deviations below the uniform mean. We price a pool from these samples with the most generous charge, one evaluation per shot ($c=1$), and compare $\ln2/p+1+100$ with the random-start median $T_0$. We measured the median at each length in the seeded-search study below. The quantum pool's price is 0.45, 0.80 and 0.81 of $T_0$ at $N=27$ to 29, so the bar is cleared there, and 1.10, 2.76 and 1.28 at $N=30$ to 32, so it is missed. This falsifies, at $N=27$ to 29, the registered hypothesis that the pool fails the bar at every length. The measured median at $N=31$ ($3.0\times10^{5}$) is low for its length, which accounts for the 2.76. Over $N=27$ to 32 the price grows with base 1.47 and the measured medians with base 1.13, against 1.40 for the random start over $N=27$ to 37, and six single-instance lengths cannot separate these. With one evaluation per qubit for each shot ($c=N$) the price is 12 to 86 times $T_0$ at every length. The price is 6.6 to 13 times lower than that of the annealing pool at the same length, which comes from the charge of about 1,000 evaluations per annealing sample against one per shot.
 
-We ran the seeded search at $N=27$ to 32 with 100 runs per arm; lengths 31 and 32 were run after the first four, with the same code, cap and master seed. A quantum run draws 1,000 shots, keeps the 100 lowest-energy distinct ones as the initial population and charges 1,000 evaluations for the draw; the random-start arm uses the same code and cap ($2\times10^{8}$). All 200 runs per length reached the optimum. The charged median of the quantum arm is 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91 times the random start's (geometric mean 0.86). Every interval contains 1 (Table 10, Figure 8b), so the registered hypothesis that the interval lies above 1 is not supported and no gain is resolved either. The pool held an optimum in 0 or 1 of 100 runs at each length, which is why the search has little to use. The random-start medians themselves vary by a factor of 4 across these six lengths (1.9 to $7.5\times10^{5}$), so the comparison has limited resolving power at 100 runs.
+We ran the seeded search at $N=27$ to 32 with 100 runs per arm; lengths 31 and 32 were run after the first four, with the same code, cap and master seed. A quantum run draws 1,000 shots, keeps the 100 lowest-energy distinct ones as the initial population and charges 1,000 evaluations for the draw; the random-start arm uses the same code and cap ($2\times10^{8}$). All 200 runs per length reached the optimum. The charged median of the quantum arm is 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91 times the random start's (geometric mean 0.86). Every interval contains 1 (Table 6, Figure 5b), so the registered hypothesis that the interval lies above 1 is not supported and no gain is resolved either. The pool held an optimum in 0 or 1 of 100 runs at each length, which is why the search has little to use. The random-start medians themselves vary by a factor of 4 across these six lengths (1.9 to $7.5\times10^{5}$), so the comparison has limited resolving power at 100 runs.
 
 Section 3.3 used one random instance per problem and size. To see how much the verdict depends on that instance, we registered a replication before running it (Online Resource 1, Section S20). It uses ten new random 3-regular instances for each problem at $n=110$ and 150. The exact optimum was proven by CP-SAT for all 40. Each instance has 30 replicates of $10^{5}$ annealing samples for $p$, 100 random-start runs, 100 walks and a sized pool of $\lceil\ln2/\hat p\rceil$ samples with the instance's own $\hat p$ and 100 runs (cap $2\times10^{9}$; 13,240 runs in all). All 4,000 random-start and 4,000 pool runs reached the optimum.
 
@@ -893,7 +893,7 @@ The matching worked: one pool in 100 held an optimum at $N=27$, 30, 31 and 32 an
 
 The blind tests show where the criterion is weak. It predicted the LABS optimum probabilities at unseen lengths but missed the random-start time by a factor of about 50. On maximum cut and the spin glass, with the fit and the extrapolation inside one family of instances, both inputs fell inside their intervals, and a sized pool had the predicted sign at 6 of 8 sizes. The likelier source of the LABS failure is therefore the extrapolation across even and odd lengths, with one instance each, although the problem families differ in other ways too. The criterion is useful for seeing which of two quantities decides the sign. It is not an accurate forecast.
 
-The preprint (Senge 2026) reports a growth base of 1.274 for uniform seeds against 1.375 for random starts, with seeded runs slower at every length. Our uniform seed gives 1.336 against 1.401, the same direction with a smaller gap; the counting unit, the number of replicates and the censoring differ. The journal version of Gomez Cadavid et al. (2026) states in its appendices that the absolute time to solution of the quantum-seeded search lies above that of MTS at $N=27$ to 37, so its advantage lies in the growth rate. Our uniform seed shows the same pattern through a different seed. This is a case of a weak baseline (Lipton and Steinhardt 2019; Musgrave et al. 2020; Hooker 1995), and the remedy is to add the cheapest classical alternative that works and to report its cost (Rønnow et al. 2014; Heim et al. 2015; Albash and Lidar 2018).
+Senge (2026) reports a growth base of 1.274 for uniform seeds against 1.375 for random starts, with seeded runs slower at every length. Our uniform seed gives 1.336 against 1.401, the same direction with a smaller gap; the counting unit, the number of replicates and the censoring differ. The journal version of Gomez Cadavid et al. (2026) states in its appendices that the absolute time to solution of the quantum-seeded search lies above that of MTS at $N=27$ to 37, so its advantage lies in the growth rate. Our uniform seed shows the same pattern through a different seed. This is a case of a weak baseline (Lipton and Steinhardt 2019; Musgrave et al. 2020; Hooker 1995), and the remedy is to add the cheapest classical alternative that works and to report its cost (Rønnow et al. 2014; Heim et al. 2015; Albash and Lidar 2018).
 
 On the quantum side, one circuit sample is 130 to 390 times as likely to be optimal as a uniform one, so the circuit does carry information about the optimum. At one evaluation per shot a pool of circuit samples costs less than the random start at $N=27$ to 29 and more at 30 to 32. The seeded search shows no resolved gain, and with intervals of about $\pm40\%$ it can neither support nor contradict a growth base of 1.24. These are upper bounds for a device, since the hardware lost the signal at very small $N$. The closest hardware study (Machiraju and Sreekuttan 2026) reaches a similar picture with a pruned circuit on two superconducting processors.
 
@@ -915,7 +915,7 @@ Before a seeded speed-up is claimed, we suggest that a report give $p$ with a fi
 
 **Break-even price with a head start.** Suppose that the random-start time is exponential with median $T_0$, and that a pool of $S$ samples with no optimum shortens it by a factor $\rho$. The charged median falls below $T_0$ when $Sa+\ln2\,(T_0-Sc)/(\rho T_0)>\ln2$, which rearranges to the two-part price of Section 3.5. A simulation with $\rho=0.5$ and 0.8 returned charged medians within 0.3% of $T_0$ at that price.
 
-**Search of the literature.** For this revision we searched OpenAlex, arXiv and the open web on 22 December 2026 for work on LABS solvers, quantum-seeded heuristics, classical controls for hybrid methods, restart theory, run-time distributions and the cost of initialization. We found no earlier study that charges a quantum or annealed seed against a restarted baseline on LABS. The search was not systematic, and articles behind subscriptions were read only as abstracts.
+**Search of the literature.** For this revision we searched OpenAlex, open repositories and the open web on 22 December 2026 for work on LABS solvers, quantum-seeded heuristics, classical controls for hybrid methods, restart theory, run-time distributions and the cost of initialization. We found no earlier study that charges a quantum or annealed seed against a restarted baseline on LABS. The search was not systematic, and articles behind subscriptions were read only as abstracts.
 
 ## S28 Cutoff and counting unit of the restart study (post hoc)
 
@@ -937,7 +937,7 @@ Before a seeded speed-up is claimed, we suggest that a report give $p$ with a fi
 
 **Cost in accepted moves.** We measured the number of accepted moves in 20,000 annealing samples per length ($40N$ proposals each). It is 11.4, 18.3, 12.4 and 19.1 per sample at $N=40$, 42, 44 and 46, or 0.71%, 1.09%, 0.71% and 1.04% of the proposals. MTS scans 39.0, 41.0 and 43.0 neighbours per accepted move at $N=40$, 42 and 44. The charged ratios in this unit use the second counter of the reruns in Section S9 (100 runs per arm, 10,000 bootstrap resamples).
 
-**Table S36.** Annealing pool over plain random start, charged, in both units. The 95% intervals come from a bootstrap with another random stream than that of Table 5, so their limits differ slightly.
+**Table S36.** Annealing pool over plain random start, charged, in both units. The 95% intervals come from a bootstrap with another random stream than that of Table 3, so their limits differ slightly.
 
 | $N$ | Run | Evaluations | Accepted moves |
 |---|---|---|---|
@@ -947,7 +947,7 @@ Before a seeded speed-up is claimed, we suggest that a report give $p$ with a fi
 | 44 | first | 0.33 (0.19 to 0.90) | 0.14 (0.07 to 0.45) |
 | 44 | second | 1.06 (0.40 to 5.52) | 0.71 (0.18 to 4.83) |
 
-The saved restart runs hold only the first counter. We therefore convert the ratio $R^{*}$ of the pool price to the restarted median with the accepted moves per sample $m_a$ and the neighbours $\nu$ scanned per accepted move, $R^{*}_{\rm moves}=R^{*}\,m_a\,\nu/(40N+1)$, taking $\nu=N-1$. This gives 3.4 (2.0 to 5.7), 3.2 (1.7 to 5.8), 2.1 (1.1 to 3.9) and 7.5 (3.9 to 15) at $N=40$, 42, 44 and 46. The intervals carry over from Table 6 of the article and ignore the small error in $m_a$ and $\nu$.
+The saved restart runs hold only the first counter. We therefore convert the ratio $R^{*}$ of the pool price to the restarted median with the accepted moves per sample $m_a$ and the neighbours $\nu$ scanned per accepted move, $R^{*}_{\rm moves}=R^{*}\,m_a\,\nu/(40N+1)$, taking $\nu=N-1$. This gives 3.4 (2.0 to 5.7), 3.2 (1.7 to 5.8), 2.1 (1.1 to 3.9) and 7.5 (3.9 to 15) at $N=40$, 42, 44 and 46. The intervals carry over from Table 4 of the article and ignore the small error in $m_a$ and $\nu$.
 
 ## S29 Two tables moved from the article
 
@@ -971,3 +971,247 @@ The saved restart runs hold only the first counter. We therefore convert the rat
 | 40 | $8.7\times10^{6}$ | 100 | $2.2\times10^{7}$ | 96 | 0.40 (0.19 to 1.10) |
 | 42 | $1.9\times10^{7}$ | 100 | $1.2\times10^{8}$ | 78 | 0.16 (0.065 to 0.74) |
 | 44 | $2.4\times10^{7}$ | 100 | $4.7\times10^{8}$ | 69 | 0.050 (0.024 to 0.10) |
+
+## S30 Material moved from the article (third group)
+
+This section keeps the study log, the detailed tables and the figures that were taken out of the article to shorten it. No number was changed. Numbers in square brackets refer to the reference list of the article.
+
+**Table S39.** Studies in the article. "Registered" means that the design and the scoring rule were committed before the data were drawn. The last column gives the section of this document with the details, or the section of the article where marked.
+
+| Article section | Study | Size | Status | Details |
+|---|---|---|---|---|
+| Section 3.1 | Random start, uniform and annealing seeds, $N=27$ to 37 | 30 pools with 100 runs each per arm and length | Registered | S1 to S3 |
+| Section 3.1 | Diverse pools, $N=40$ to 50 | 1,800 runs | Registered | S3.5 |
+| Section 3.1 | Second independent run, $N=42$ and 44 | 100 runs per arm and length | Registered | S9.5 |
+| Section 3.2 | Restarted random start, nine lengths from 40 to 50 | 900 runs | Registered; cutoff chosen on saved runs | S27 |
+| Section 3.2 | Restarts with three cutoffs, plain start, walk and annealing price, $N=39$, 47 and 49; growth and diversity runs | 100 runs per arm and length | Registered held-out test | S31 |
+| Section 3.2 | Other cutoffs, cost in accepted moves | Saved runs, 20,000 samples per length | Post hoc | S28 |
+| Section 3.3 | Bar curve and blind test, $N=41$, 43 and 45 | 100 runs per arm and length | Registered; long-cap reruns post hoc | S11 |
+| Section 3.3 | No-optimum test | Saved runs | Post hoc | S25, S27 |
+| Section 3.3 | Maximum cut and spin glass, 16 blind inputs | 100 runs per arm and size | Registered; sized pool post hoc | S15 |
+| Section 3.3 | Ten instances per size | 13,240 runs | Registered; random-effects summary post hoc | S20, S23 |
+| Section 3.4 | Self-avoiding walk | 100 runs per length | Registered; comparison across studies post hoc | S12 |
+| Section 3.4 | Program-search seeder | 100 runs per arm and length | Registered held-out test | S13 |
+| Section 3.5 | Circuit on two processors, $N\le12$ | Device jobs | Registered arm not feasible as designed | S4, S14 |
+| Section 3.5 | Exact simulation, $N=27$ to 32 | 100 runs per arm and length | Registered for 27 to 30; 31 and 32 added later | S19 |
+| Section 3.5 | Energy-matched control | 100 runs per arm and length | Registered | S21 |
+| Section 3.5 | Time per shot | Saved values | Post hoc | S22, S27 |
+| Section 3.6 | Trained generative models | 144 models, 3 transferred models, 3,200 runs | Registered; time per sample post hoc | S33 |
+
+**Scaling at $N=27$ to 37.** The random start grows at a base of 1.401 (1.388 to 1.415, $R^2=0.841$) over $N=27$ to 37, inside the registered band and compatible with the published 1.37 [2]. It is a lower bound, since four cells at $N\ge34$ contain unfinished runs. Other fits give 1.355 to 1.415, and a naive $t$ interval over the eleven lengths runs from about 1.25 to 1.56. The uniform seed has a lower base, 1.336 (difference $-0.065$, interval $-0.094$ to $-0.042$), with slower runs: its median is 1.07 to 1.74 times that of the random start at $N=27$ to 36 and equal at 37. Senge [9] reports the same pattern.
+
+**Ceiling.** At these lengths annealing seeds are exact optima in most replicates (Table S40), so a median TTS of 1 evaluation says nothing about scaling and we fit no base. The ceiling ends near $N=40$: the best of $10^5$ samples is optimal in 28 of 30 replicates at $N=36$, 8 of 30 at $N=40$ and 2 of 30 at $N=50$, with ups and downs in between (Table S37).
+
+**Table S40.** Random-start median TTS (evaluations, 0.50 quantile over 30 replicates), share of replicates whose annealing seed is the exact optimum, and annealing seed cost in $10^8$ evaluations. The random start is censored at $N\ge34$.
+
+| $N$ | Random-start median TTS | Annealing seed optimal (%) | Seed cost ($10^8$) |
+|---|---|---|---|
+| 27 | 391908 | 100 | 1.081 |
+| 28 | 213892 | 100 | 1.121 |
+| 29 | 310593 | 100 | 1.161 |
+| 30 | 229154 | 100 | 1.201 |
+| 31 | 254035 | 100 | 1.241 |
+| 32 | 744883 | 100 | 1.281 |
+| 33 | 1789817 | 100 | 1.321 |
+| 34 | 2175371 | 100 | 1.361 |
+| 35 | 3225575 | 97 | 1.401 |
+| 36 | 3166986 | 83 | 1.441 |
+| 37 | 5096486 | 93 | 1.481 |
+
+![Median time to solution with and without seed cost.](figures/fig3_seed_cost.png)
+
+**Figure S3.** Median evaluations to the optimum at $N=40$, 42 and 44 in the 100-run study. Filled symbols exclude the seed cost and open symbols add it. The arms are the random start, the uniform pool and the annealing pool. The random start has no seed cost, and the cost of the uniform pool ($10^{5}$ evaluations) is smaller than the symbol.
+
+**Accepted moves.** The unit matters here. Annealing accepts only 0.7% to 1.1% of its proposals at $N=40$ to 46, while MTS scans about $N$ neighbours for each move it accepts, so counting accepted moves makes the pool much cheaper. In that unit the charged ratios are 2.2 (0.95 to 3.1) at $N=40$, 0.36 (0.08 to 1.1) and 0.21 (0.09 to 0.91) at 42, and 0.14 (0.07 to 0.45) and 0.71 (0.18 to 4.8) at 44 for the first and second runs. The pool then beats the plain random start in one of the two runs at each of 42 and 44. We keep evaluations as the main unit, because rejected proposals take computing time and accepted moves price them at zero. Against a baseline that restarts, the pool is the more expensive route in both units (Section 3.2 of the article).
+
+**Blind test on LABS.** The measured $p$ fell inside its predicted interval at $N=41$, 43 and 45 (Table S41), although the intervals span a factor of about 30 and all three values lie in the lower part. The forecast of $T_0$ failed. It was $8.5\times10^{7}$ to $9.2\times10^{7}$ evaluations, and fewer than half the runs finished under $2\times10^9$. We reran the unfinished runs with a cap of $6\times10^{9}$ (post hoc), which put the medians at $N=41$ and 45 about 50 times above the forecast. The registered interval for $T_0$ was so wide that it contains these values, and we do not count that as a hit. The predicted sign of the charged ratio is not confirmed at either length, since both intervals contain 1. Section 3.2 of the article gives the reason for the miss: the forecast was close to the cost of a search that does not stall.
+
+**Table S41.** Blind test at $N=41$, 43 and 45 (100 runs per arm; cap $2\times10^{9}$ and, for runs that missed the optimum, $6\times10^{9}$). Predicted values were committed before any run at these lengths.
+
+| $N$ | $p$ predicted (95% interval) | $p$ measured | $T_0$ predicted | $T_0$ measured (long cap) | Pool / random start, charged median ratio (95% interval) | Predicted ratio |
+|---|---|---|---|---|---|---|
+| 41 | $6.6\times10^{-6}$ ($1.2\times10^{-6}$ to $3.5\times10^{-5}$) | $2.0\times10^{-6}$ | $8.5\times10^{7}$ | $4.4\times10^{9}$ | 1.18 (0.31 to 1.68) | 2.0 |
+| 43 | $4.5\times10^{-6}$ ($8.2\times10^{-7}$ to $2.5\times10^{-5}$) | $2.0\times10^{-6}$ | $8.8\times10^{7}$ | not reached | not scored | 3.0 |
+| 45 | $3.1\times10^{-6}$ ($5.0\times10^{-7}$ to $1.9\times10^{-5}$) | $1.0\times10^{-6}$ | $9.2\times10^{7}$ | $4.7\times10^{9}$ | 0.60 (0.24 to 1.63) | 4.4 |
+
+**Maximum cut and spin glass.** Both inputs fell inside their predicted intervals in all 16 blind cases, 8 per problem (Figure S4; values in Section S25). The intervals are up to two orders of magnitude wide and the point forecasts are off by factors up to 4, so the claim is only that a trend fitted from $n=60$ to 200 brackets the next sizes. The registered pool costs $4.4\times10^{8}$ to $9.2\times10^{8}$ evaluations and loses at all eight sizes, as its oversized design makes unsurprising. The sized pool, the one the criterion prices, has the predicted sign at 3 of 4 sizes on each problem (Table S42). Near $R\approx1.5$ it matches the random start on maximum cut and beats it on the spin glass; at larger $n$ the random start wins by 3.7 to 43 times.
+
+![Predicted against measured optimum probability and random-start median at the 16 blind sizes.](figures/fig5_calibration.png)
+
+**Figure S4.** Calibration of the blind predictions on maximum cut and the spin glass. (a) Optimum probability per sample and (b) random-start median, predicted (with the 95% interval) against measured. The dotted line marks equal values.
+
+**Table S42.** Post hoc test with the sized pool, and the walk, against the random start (Kaplan-Meier medians of the charged total; 100 runs per arm; ratios with 95% intervals). $S$ is the number of annealing samples in the pool and $R$ the predicted ratio.
+
+| Problem | $n$ | $S$ | Predicted $R$ | Pool / random start | Walk / random start |
+|---|---|---|---|---|---|
+| MC | 110 | 56 | 1.43 | 0.89 (0.79 to 1.29) | 0.28 (0.24 to 0.47) |
+| MC | 150 | 375 | 2.88 | 3.69 (3.08 to 4.70) | 0.26 (0.20 to 0.43) |
+| MC | 190 | 2,526 | 5.40 | 4.46 (3.81 to 5.23) | 0.34 (0.24 to 0.63) |
+| MC | 230 | 17,005 | 9.68 | 30.8 (27.8 to 42.0) | 0.27 (0.19 to 0.42) |
+| SG | 110 | 67 | 1.58 | 0.57 (0.47 to 0.72) | 0.36 (0.26 to 0.47) |
+| SG | 150 | 633 | 3.32 | 4.28 (3.36 to 4.71) | 0.61 (0.45 to 0.81) |
+| SG | 190 | 6,009 | 6.52 | 4.39 (3.81 to 4.70) | 0.81 (0.62 to 1.10) |
+| SG | 230 | 57,036 | 12.2 | 43.4 (39.0 to 56.0) | 0.75 (0.55 to 1.08) |
+
+**Growth of the walk.** To separate scale from growth, we ran 100 walks at every length from $N=27$ to 50 except 39, 47 and 49 (Figure S5). The growth base over $N=27$ to 37 is 1.402 (1.366 to 1.439), the same as that of the random-start MTS. The lower base over $N=38$ to 50 (1.195) is not a better scaling, because odd lengths cost 5 to 20 times more than their even neighbours and instance difficulty dominates the fit. The walk is cheaper by a constant factor and shows no sign of a better rate.
+
+![Median evaluations of the walk against sequence length, even and odd lengths, with the fitted growth.](figures/fig6_walk_scaling.png)
+
+**Figure S5.** Median evaluations to the optimum of the self-avoiding walk at $N=27$ to 50 (100 runs per length). Even lengths are circles and odd lengths triangles; the dashed line is the growth base 1.40 fitted over $N=27$ to 37.
+
+**Device runs.** The registered quantum arm could not run as designed, because the best of $10^5$ uniform samples was already optimal at $N=20$. One Trotter step on a superconducting processor (Garnet, from IQM Quantum Computers (IQM)) lowered the mean energy against a sign-scrambled control at $N=5$ ($z=10.7$) and showed no signal at $N=6$ to 8. On a second device (IQM Emerald) the encoded and scrambled circuits could not be told apart at $N=9$, 10 and 12.
+
+**Error-corrected devices.** For an error-corrected device these budgets are out of reach at these lengths. Published estimates take about 1 µs for one surface-code cycle and about 170 µs for one Toffoli gate [44, 45], so a single cycle is already 20 to 125 times the whole budget. Amplitude amplification would need about $\pi/(4\sqrt p)$, or 370 to 920, rounds, while the whole random-start search takes 4 to 17 ms, room for about 25 to 100 Toffoli gates in series. This agrees with the general finding that quadratic speedups are unlikely to pay on early fault-tolerant hardware [44, 45, 46].
+
+**Break-even time with a head start.** A seed might also pay by a real head start, that is, by a failure of A. If a pool of $S$ shots without an optimum shortens an exponential search by a factor $\rho$, the break-even time per shot is
+
+$$\tau_q<\tau_c\left[\rho\,\frac{a\,T_0}{\ln2}+(1-\rho)\,\frac{T_0}{S}\right].$$
+
+With $S=1000$ and the pooled ratio of 0.86 taken at face value, the second term is 0.6 to 2.3 µs. Even a seed that ended the search at once ($\rho=0$) could cost at most 4 to 17 µs per shot, less than the 20 to 80 µs that a recent device study [40] leaves between shots for qubits to relax. These figures concern $N\le32$ and this circuit. At larger $N$ the outcome depends on how fast $p$ falls compared with how fast $T_0$ grows.
+
+**Published sampling costs.** The solver reading of Section 2.3 also applies to published sampling costs. In noiseless simulation the cost of sampling a LABS optimum grows as $1.46^N$ for depth-12 QAOA [5] and about $1.40^N$ (1.20 to 1.66) for the pruned circuit of Machiraju and Sreekuttan [4], while the base for memetic tabu search is 1.34 to 1.40 in the study of Gomez Cadavid et al. [2] and in our runs. If A and B hold and the cost of one shot grows only polynomially, a sampler whose cost grows faster than the search cannot pay as its seeder at large $N$, however cheap a shot is. The QAOA figure lies above the search, and the interval for the pruned circuit is too wide to decide. These are fits at small $N$ from different studies, so this is a consequence to test. It does not cover QAOA with quantum minimum finding, reported at $1.21^N$ [5].
+
+## S31 Restart test at lengths not used to choose the cutoff (P87t)
+
+**Registration.** The study was registered in `docs/phases/p87t-heldout-restart.md` before any run at the registered cells, with master seed 20270031. No run of any arm had been made at $N=39$, 47 or 49 before. The code is `experiments/p87t/heldout_runs.py`, with the search, counting and annealing generator of the earlier studies.
+
+**Design.** At $N=39$, 47 and 49, 100 runs per arm with a cap of $2\times10^{9}$ evaluations: the plain random start, the restarted random start with cutoffs $3\times10^{6}$, $10^{7}$ and $3\times10^{7}$ on separate random streams, and the walk with $m=4$. The probability $p$ comes from $3\times10^{6}$ annealing samples per length. The optimal energies are 99, 135 and 136 (Packebusch and Mertens 2016). At $N=27$ to 37, 100 restarted runs per length with the cutoff $10^7$. At $N=41$, 42, 45 and 46, 50 plain runs each to $1.01\times10^{8}$ evaluations, with the mean pairwise Hamming distance per site of the population recorded on the way. The accepted moves of annealing are in Section S28. The 2,906 cases took 41 core hours. They ran on two machines, and the 38 cases that ran on both gave identical results.
+
+**Predictions and outcome.** All six held.
+
+- H1: at $N=47$ and 49 the interval of the restarted over the plain median lies below 1. No prediction was made at 39.
+- H2: the price of an annealing pool is above the restarted median at all three lengths.
+- H3: at $N=47$ and 49 the medians for the two other cutoffs are within a factor of 2 of that for $10^7$.
+- H4: the walk's median is within a factor of 3 of the restarted one at all three lengths.
+- H5: the interval of the growth base of the restarted search over $N=27$ to 37 contains 1.401. It is 1.393 (1.361 to 1.429, $R^2=0.836$).
+- H6: among runs at $N=41$ and 45 unfinished by $10^8$ evaluations, the median distance at $10^8$ is below 0.25. It is 0.015 (72 runs).
+
+**Table S43.** Results at $N=39$, 47 and 49. Medians are Kaplan-Meier medians in evaluations; brackets are 95% intervals from 10,000 bootstrap resamples. All restarted runs and all walks reached the optimum. $k$ is the number of optimal annealing samples. At $N=49$ the plain median is beyond the cap, and the ratio is formed with unfinished runs set to the cap.
+
+| $N$ | Restarted median | Plain runs at optimum | Plain median | Restarted / plain | $k$ | $R^{*}$ | Cutoff $3\times10^6$ / $10^7$ | Cutoff $3\times10^7$ / $10^7$ | Walk / restarted |
+|---|---|---|---|---|---|---|---|---|---|
+| 39 | $2.0\times10^{7}$ | 65/100 | $6.3\times10^{8}$ | 0.032 (0.013 to 0.2) | 30 | 5.4 (3.5 to 9.1) | 0.87 (0.58 to 1.4) | 1.6 (0.96 to 2.6) | 0.53 (0.36 to 0.81) |
+| 47 | $5.9\times10^{7}$ | 52/100 | $1.5\times10^{9}$ | 0.039 (0.023 to 0.33) | 10 | 6.7 (3.6 to 14) | 0.94 (0.53 to 1.3) | 1.19 (0.81 to 1.6) | 0.72 (0.54 to 1.04) |
+| 49 | $1.4\times10^{8}$ | 25/100 | beyond $2\times10^{9}$ | at most 0.071 (0.047 to 0.097) | 8 | 3.6 (1.8 to 8.1) | 0.72 (0.5 to 1.2) | 1.3 (0.69 to 2.1) | 0.77 (0.54 to 1.18) |
+
+**Table S45.** Diversity of the population: median over unfinished runs of the mean pairwise Hamming distance per site, after the given number of evaluations. Random sequences have 0.5.
+
+| $N$ | Runs unfinished at $10^8$ | $10^3$ | $10^5$ | $10^6$ | $10^7$ | $3\times10^7$ | $10^8$ |
+|---|---|---|---|---|---|---|---|
+| 41 | 35/50 | 0.500 | 0.498 | 0.489 | 0.462 | 0.009 | 0.018 |
+| 42 | 36/50 | 0.500 | 0.498 | 0.491 | 0.478 | 0.021 | 0.014 |
+| 45 | 37/50 | 0.500 | 0.497 | 0.491 | 0.483 | 0.016 | 0.009 |
+| 46 | 23/50 | 0.500 | 0.499 | 0.490 | 0.417 | 0.013 | 0.004 |
+
+**Table S46.** Restarted random start at $N=27$ to 37 (100 runs per length, all reached the optimum): median evaluations and the number of runs that went past the first block.
+
+| $N$ | Median | Runs past $10^7$ |
+|---|---|---|
+| 27 | $3.3\times10^{5}$ | 0 |
+| 28 | $1.9\times10^{5}$ | 0 |
+| 29 | $2.8\times10^{5}$ | 0 |
+| 30 | $2.5\times10^{5}$ | 0 |
+| 31 | $2.2\times10^{5}$ | 0 |
+| 32 | $7.6\times10^{5}$ | 2 |
+| 33 | $1.6\times10^{6}$ | 6 |
+| 34 | $2.3\times10^{6}$ | 16 |
+| 35 | $3.7\times10^{6}$ | 27 |
+| 36 | $2.5\times10^{6}$ | 18 |
+| 37 | $3.8\times10^{6}$ | 26 |
+
+**Growth over the whole range (post hoc).** With the runs of Section S27, a fit over the 23 lengths from $N=27$ to 50 except 38 gives 1.361 (1.349 to 1.374). The interval covers run variance only.
+
+## S32 The program-search seeder against the restarted baseline (post hoc)
+
+**Comparison.** The held-out runs of Section S13 are compared with the restarted runs of Section S27 at the same lengths (100 runs per arm, separate studies, 2,000 bootstrap resamples). The seed cost is $3.9\times10^5$ to $4.3\times10^5$ evaluations per run.
+
+**Table S44.** Charged median of the frozen program over that of the restarted random start, as run, and predicted when both searches are cut at $10^7$ evaluations and blocks are independent.
+
+| $N$ | Program, median | Restarted, median | Ratio | Predicted ratio, both restarted |
+|---|---|---|---|---|
+| 40 | $1.4\times10^{7}$ | $1.4\times10^{7}$ | 0.97 (0.65 to 2.6) | 1.2 (0.79 to 1.9) |
+| 42 | $3.8\times10^{8}$ | $2.7\times10^{7}$ | 14 (4.7 to 37) | 1.2 (0.67 to 2.5) |
+| 44 | $1.6\times10^{8}$ | $3.7\times10^{7}$ | 4.2 (1.6 to 11) | 0.91 (0.44 to 1.9) |
+
+**Cost of the program search.** The search made 75 model calls, and 39 of them returned a program that was scored with 20 runs at each of $N=34$, 36 and 38. The log keeps, for every program and length, the share of runs that reached the optimum, the median charged total and the mean seed cost, but not the total. A run that missed the optimum used its full cap of $2\times10^8$ evaluations, and at least half the runs used the median or more. This gives a lower bound of $3.0\times10^{10}$ evaluations and an upper bound of $2.4\times10^{11}$ for the 39 programs. The script is `experiments/p87u/llm_vs_restart.py`.
+
+## S33 Trained generative models as priced seeds (P87u)
+
+**Registration.** The study was registered in `docs/phases/p87u-generative-seeds.md` on 26 December 2026, before any model was trained at a test length. The code is `experiments/p87u/gen_seed.py` and the scoring script, written before any result was seen, is `experiments/p87u/score_p87u.py`.
+
+**Models and data.** The transformer has three layers, four heads and width 192, and reads the position from both ends, so one set of weights applies to any length. The Born machine is a real matrix-product state of bond dimension 16. The training data are annealing samples with $40N$ proposals each. All optimal sequences are removed, the lowest-energy 10% (transformer) or 2% (Born machine) is kept, one sequence per symmetry class, and the eight symmetric images are added. A tenth of the symmetry classes is held out for early stopping. Sizes (64 or 192; 16 or 48) and fractions (2% or 10%) were chosen on $N=24$ and 26 by the mean of $\log_{10}p$. The transferred transformer was trained on $10^5$ samples at each length from $N=20$ to 26, with optima kept, at a data cost of $6.4\times10^{8}$ evaluations. Its probabilities at the test lengths are computed with unchanged weights.
+
+**Exactness.** Both models assign an exact probability to each sequence. At $N=10$ the probabilities of all sequences sum to 1 and samples follow them. At $N=27$ to 32 the optimal set agrees with full enumeration. At $N=36$ and 40 it is the set met by $1.6\times10^{6}$ long annealing runs, so $p$ is a lower bound there.
+
+**Predictions and outcome.**
+
+- L1: both models raise $p$ over uniform sampling at every length from 27 to 32 ($S=10^5$). Held for the transformer, failed for the Born machine, whose median $p$ is 0.89 times the uniform value at $N=27$.
+- L2: with the data charged, no model of the same length has a price below the random-start median at $N=27$ to 32, for any $S$. Held.
+- L3: one model sample is less likely to be an optimum than one annealing sample at $N=27$ to 32. Held.
+- L4: the pooled charged ratio of each model to the random start over $N=27$ to 32 has an interval that includes 1. Held: 0.92 (0.78 to 1.14) for the transformer and 1.01 (0.83 to 1.22) for the Born machine.
+
+No prediction was made for the comparison with the circuit or for the transferred model.
+
+**Table S47.** Probability that one sample is an optimum, median of three replicates, by the number $S$ of annealing samples used for training.
+
+| $N$ | Model | Uniform | $S=10^3$ | $S=10^4$ | $S=10^5$ |
+|---|---|---|---|---|---|
+| 27 | Transformer | $3.0\times10^{-8}$ | $3.2\times10^{-8}$ | $2.2\times10^{-5}$ | $4.8\times10^{-5}$ |
+| 28 | Transformer | $3.0\times10^{-8}$ | $2.0\times10^{-8}$ | $3.3\times10^{-6}$ | $5.0\times10^{-5}$ |
+| 29 | Transformer | $1.5\times10^{-8}$ | $1.6\times10^{-8}$ | $3.1\times10^{-6}$ | $5.4\times10^{-5}$ |
+| 30 | Transformer | $1.5\times10^{-8}$ | $2.4\times10^{-8}$ | $8.2\times10^{-6}$ | $1.0\times10^{-4}$ |
+| 31 | Transformer | $3.7\times10^{-9}$ | $3.8\times10^{-9}$ | $1.5\times10^{-6}$ | $2.6\times10^{-5}$ |
+| 32 | Transformer | $1.9\times10^{-9}$ | $2.4\times10^{-9}$ | $2.3\times10^{-6}$ | $3.1\times10^{-5}$ |
+| 36 | Transformer | $1.2\times10^{-10}$ | $2.5\times10^{-10}$ | $3.9\times10^{-8}$ | $5.3\times10^{-7}$ |
+| 40 | Transformer | $7.3\times10^{-12}$ | $6.5\times10^{-12}$ | $3.3\times10^{-9}$ | $1.2\times10^{-7}$ |
+| 27 | Born machine | $3.0\times10^{-8}$ | $1.1\times10^{-8}$ | $1.2\times10^{-8}$ | $2.7\times10^{-8}$ |
+| 28 | Born machine | $3.0\times10^{-8}$ | $3.1\times10^{-8}$ | $6.4\times10^{-8}$ | $2.8\times10^{-7}$ |
+| 29 | Born machine | $1.5\times10^{-8}$ | $1.5\times10^{-8}$ | $5.8\times10^{-8}$ | $2.0\times10^{-8}$ |
+| 30 | Born machine | $1.5\times10^{-8}$ | $1.7\times10^{-8}$ | $2.7\times10^{-8}$ | $1.7\times10^{-7}$ |
+| 31 | Born machine | $3.7\times10^{-9}$ | $3.5\times10^{-9}$ | $3.8\times10^{-9}$ | $2.1\times10^{-8}$ |
+| 32 | Born machine | $1.9\times10^{-9}$ | $1.9\times10^{-9}$ | $1.8\times10^{-9}$ | $4.8\times10^{-9}$ |
+| 36 | Born machine | $1.2\times10^{-10}$ | $1.1\times10^{-10}$ | $1.2\times10^{-10}$ | $7.8\times10^{-10}$ |
+| 40 | Born machine | $7.3\times10^{-12}$ | $7.0\times10^{-12}$ | $7.9\times10^{-12}$ | $1.4\times10^{-11}$ |
+
+**Table S48.** Transformer at $S=10^5$: median and the three replicates, the number of optimal samples removed from each training batch, and the share of its samples that repeat a training sequence. The last columns give the transferred transformer, the circuit and the annealing sample.
+
+| $N$ | Median $p$ | Replicates | Optima removed | Copied | Transferred | Circuit | Annealing |
+|---|---|---|---|---|---|---|---|
+| 27 | $4.8\times10^{-5}$ | $9.2\times10^{-5}$ / $4.8\times10^{-5}$ / $2.1\times10^{-5}$ | 37/44/34 | 5.5% | $6.2\times10^{-5}$ | $3.9\times10^{-6}$ | $3.2\times10^{-4}$ |
+| 28 | $5.0\times10^{-5}$ | $2.3\times10^{-5}$ / $5.0\times10^{-5}$ / $1.3\times10^{-4}$ | 37/55/44 | 6.8% | $4.0\times10^{-5}$ | $4.6\times10^{-6}$ | $4.6\times10^{-4}$ |
+| 29 | $5.4\times10^{-5}$ | $1.0\times10^{-5}$ / $5.4\times10^{-5}$ / $9.5\times10^{-5}$ | 32/39/26 | 6.7% | $7.8\times10^{-6}$ | $2.2\times10^{-6}$ | $3.1\times10^{-4}$ |
+| 30 | $1.0\times10^{-4}$ | $1.0\times10^{-4}$ / $1.0\times10^{-4}$ / $6.8\times10^{-5}$ | 23/19/25 | 6.5% | $8.3\times10^{-6}$ | $2.2\times10^{-6}$ | $2.6\times10^{-4}$ |
+| 31 | $2.6\times10^{-5}$ | $1.7\times10^{-4}$ / $2.5\times10^{-8}$ / $2.6\times10^{-5}$ | 12/19/14 | 1.1% | $2.0\times10^{-6}$ | $8.3\times10^{-7}$ | $1.6\times10^{-4}$ |
+| 32 | $3.1\times10^{-5}$ | $1.7\times10^{-6}$ / $4.1\times10^{-5}$ / $3.1\times10^{-5}$ | 11/9/7 | 2.8% | $9.0\times10^{-7}$ | $7.3\times10^{-7}$ | $7.6\times10^{-5}$ |
+| 36 | $5.3\times10^{-7}$ | $5.3\times10^{-7}$ / $3.8\times10^{-7}$ / $7.0\times10^{-6}$ | 2/2/3 | 0.1% | $1.3\times10^{-9}$ |  | $3.2\times10^{-5}$ |
+| 40 | $1.2\times10^{-7}$ | $1.6\times10^{-7}$ / $9.8\times10^{-8}$ / $1.2\times10^{-7}$ | 0/0/0 | 0.1% | $1.5\times10^{-10}$ |  | $6.3\times10^{-6}$ |
+
+**Table S49.** Prices in evaluations, and time per sample. "Uses" is the number of searches after which the data of the best training size are repaid, $D/(T_0-C)$ with $C$ the sampling-only price. The budget is the time per sample below which sampling pays at 22 ns per evaluation.
+
+| $N$ | $T_0$ | Sampling only | With data (best $S$) | Transferred, sampling | Transferred, with data | Uses | Time per sample (µs) | Budget (µs) |
+|---|---|---|---|---|---|---|---|---|
+| 27 | $4.0\times10^{5}$ | $1.4\times10^{4}$ | $1.1\times10^{7}$ ($10{,}000$) | $1.1\times10^{4}$ | $6.4\times10^{8}$ | 29 | 620 | 0.62 |
+| 28 | $2.3\times10^{5}$ | $1.4\times10^{4}$ | $1.1\times10^{7}$ ($10{,}000$) | $1.7\times10^{4}$ | $6.4\times10^{8}$ | 510 | 670 | 0.37 |
+| 29 | $3.2\times10^{5}$ | $1.3\times10^{4}$ | $1.2\times10^{7}$ ($10{,}000$) | $8.9\times10^{4}$ | $6.4\times10^{8}$ | 110 | 710 | 0.56 |
+| 30 | $2.0\times10^{5}$ | $7.0\times10^{3}$ | $1.2\times10^{7}$ ($10{,}000$) | $8.3\times10^{4}$ | $6.4\times10^{8}$ | 100 | 760 | 0.65 |
+| 31 | $2.5\times10^{5}$ | $2.6\times10^{4}$ | $1.3\times10^{7}$ ($10{,}000$) | $3.4\times10^{5}$ | $6.5\times10^{8}$ | 560 | 820 | 0.21 |
+| 32 | $6.4\times10^{5}$ | $2.2\times10^{4}$ | $1.3\times10^{7}$ ($10{,}000$) | $7.7\times10^{5}$ | $6.5\times10^{8}$ | 37 | 860 | 0.64 |
+| 36 | $2.8\times10^{6}$ | $1.3\times10^{6}$ | $3.2\times10^{7}$ ($10{,}000$) | $5.5\times10^{8}$ | $1.2\times10^{9}$ | 95 | 1,100 | 0.05 |
+| 40 | $1.6\times10^{7}$ | $5.9\times10^{6}$ | $1.7\times10^{8}$ ($100{,}000$) | $4.7\times10^{9}$ | $5.4\times10^{9}$ | 15 | 1,400 | 0.06 |
+
+**Table S50.** Seeded search: charged median over that of the random start (95% interval), followed by the number of pools of 100 that held an optimum. The last column gives the runs that reached the optimum for the random start, transformer, Born machine and transferred model.
+
+| $N$ | Transformer | Born machine | Transferred | Runs at optimum |
+|---|---|---|---|---|
+| 27 | 0.90 (0.54 to 1.46), 2 | 1.09 (0.48 to 1.75), 0 | 0.70 (0.39 to 1.25), 5 | 100/100/100/100 |
+| 28 | 0.76 (0.46 to 1.34), 11 | 0.87 (0.62 to 1.31), 0 | 0.66 (0.47 to 1.17), 3 | 100/100/100/100 |
+| 29 | 0.98 (0.68 to 1.74), 5 | 0.95 (0.59 to 1.39), 0 | 0.71 (0.46 to 1.34), 1 | 100/100/100/100 |
+| 30 | 1.04 (0.69 to 1.46), 9 | 1.02 (0.70 to 1.51), 0 | 1.10 (0.75 to 1.80), 0 | 100/100/100/100 |
+| 31 | 0.84 (0.48 to 1.25), 11 | 1.09 (0.72 to 1.75), 0 | 1.29 (0.60 to 1.90), 0 | 100/100/100/100 |
+| 32 | 1.02 (0.77 to 1.68), 2 | 1.04 (0.73 to 1.73), 0 | 1.25 (0.79 to 2.00), 0 | 100/100/100/100 |
+| 36 | 1.23 (0.77 to 2.10), 1 | 1.00 (0.61 to 1.66), 0 | 0.95 (0.54 to 1.71), 0 | 100/100/100/100 |
+| 40 | 1.67 (0.44 to 4.70), 0 | 1.39 (0.49 to 4.31), 0 | 0.80 (0.31 to 2.81), 0 | 96/96/97/96 |
+
+**Runs whose pool held no optimum.** Ratios to the random start for the transformer, the Born machine and the transferred model: $N=27$: 0.90 (0.55 to 1.50), 1.09 (0.49 to 1.75), 0.77 (0.45 to 1.43); $N=28$: 1.01 (0.65 to 1.66), 0.87 (0.62 to 1.32), 0.73 (0.49 to 1.30); $N=29$: 1.15 (0.75 to 1.92), 0.95 (0.60 to 1.38), 0.82 (0.47 to 1.37); $N=30$: 1.17 (0.84 to 1.61), 1.02 (0.70 to 1.51), 1.10 (0.75 to 1.80); $N=31$: 0.92 (0.61 to 1.62), 1.09 (0.72 to 1.78), 1.29 (0.61 to 1.88); $N=32$: 1.04 (0.78 to 1.72), 1.04 (0.73 to 1.71), 1.25 (0.78 to 2.00).
+
+**Cost.** Training took 4.3 hours of GPU time on a shared NVIDIA L4 and the 3,200 searches 9.2 core hours. Two helper processes ran part of the models and searches with the registered code and seeds; where a case ran twice, one result is kept.
