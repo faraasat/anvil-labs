@@ -1,16 +1,20 @@
 #!/bin/sh
 # Reruns the analysis steps that need only NumPy and writes their JSON to OUT (default: out/).
-# Compare with results/p87o/ and results/p87r/.  usage: sh reproduce.sh
+# Compare with results/p87o/, p87r/, p87t/ and p87u/.  usage: sh reproduce.sh
 set -e
 R=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$R/out}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 PY=${PYTHON:-python3}
 cd "$R/experiments/p87o"
 $PY test_criterion.py                                        # exact criterion, numerically (Section 2.3)
-$PY analysis_runs.py "$R/data/" "$OUT/runs.json"             # pool, walk, random start (Section 3.12)
+$PY analysis_runs.py "$R/data/" "$OUT/runs.json"             # pool, walk, random start 
 $PY analysis_nonopt.py "$R/data/" "$OUT/nonopt.json"         # seeds without an optimum
 $PY analysis_theory.py "$R/data/" "$R/results/" "$OUT/theory.json"
 $PY analysis_forecast.py "$R/data/" "$OUT/forecast.json"
 cd "$R/experiments/p87r"
-$PY score_restart.py "$R/data" "$R/results/p87r/p87r_runs.csv" "$OUT/restart_summary.json"   # Table 11
+$PY score_restart.py "$R/data" "$R/results/p87r/p87r_runs.csv" "$OUT/restart_summary.json"   # first restart test (Table 4)
+cd "$R"
+$PY experiments/p87t/score_p87t.py results/p87t/p87t_a.csv results/p87t/p87t_b.csv results/p87r/p87r_runs.csv "$OUT/p87t_scores.json"   # second restart test (Section S31)
+mkdir -p "$OUT/p87u"; cp results/p87u/*.jsonl results/p87u/chosen.json "$OUT/p87u/"; gunzip -c results/p87u/seeded.jsonl.gz > "$OUT/p87u/seeded.jsonl"
+$PY experiments/p87u/score_p87u.py "$OUT/p87u" results/p87u/ref_quantum.json results/p87u/ref_anneal.json "$OUT/scores_p87u.json" > /dev/null   # learned seeds (Section S33)
 echo "written to $OUT"

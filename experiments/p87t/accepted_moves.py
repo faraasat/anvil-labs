@@ -1,6 +1,7 @@
-import sys; sys.argv=["x",sys.argv[1],"/tmp","smoke"]
+"""Annealing cost in accepted moves and the charged ratios in both units (Section S28). python accepted_moves.py REPO"""
+import sys, os; REPO=sys.argv[1]; sys.argv=["x",REPO,"/tmp","smoke"]
 import csv, numpy as np, heldout_runs as H
-S='/private/tmp/claude-501/s/181415600188/scratchpad/om/'; q=lambda x,a=-1:np.quantile(x,.5,axis=a,method='inverted_cdf'); rng=np.random.default_rng(1)
+S=os.path.join(REPO,'data',''); q=lambda x,a=-1:np.quantile(x,.5,axis=a,method='inverted_cdf'); rng=np.random.default_rng(1)
 acc={N:sum(H.case(("accept",N,r,5000,0))["a"] for r in range(4))/20000 for N in (40,42,44,46)}
 print("accepted per sample",acc,{N:a/(40*N) for N,a in acc.items()})
 d={}

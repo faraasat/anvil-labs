@@ -81,3 +81,20 @@ a29a5782aa0bfe824ccfc3deaa185ef8ce2ca413	c6f7fefc020315335456c8eab5a479858ac36e0
 4b615e6e271e823320d100d15dbda8ee442e40c8	0ad1747b8e02379dbee0665048796fa982f30fc7	2026-12-22T15:42:25+05:00	P87r: restarted random-start baseline results, supplement S27, Online Resource 3
 1f3a9bfb13be3a9badbb9d9882b2cad8b90c6c24	edf9744baca595b1dc5537b58349cf7e9f5bb31d	2026-12-22T16:17:52+05:00	ANVIL: Zenodo 1.7.0 published, deposit notes and Online Resource 3 updated
 f7c7b030dd71e3750de55a8048eb028e6350279e	31ce34c729e802c954e2723a797ae8cf5bc3523f	2026-12-22T19:43:54+05:00	ANVIL v224: supplement S16 proof and layout, refreshed text mirrors
+86d0489fea5a83887fd7a70ce5a31bf444c73596	e75ea63364478954453dc2aa904675e8f78876b3	2026-12-23T18:36:08+05:00	ANVIL v231: final read, corrected Section 3.9 and conclusion, supplement S25
+ed19c2aa2f9424cfd2ab9d924bea943f28705d99	2d8c40ea4c55c82716b00806617bacd437916d91	2026-12-25T21:14:00+05:00	p87t: register held-out lengths, cutoff, growth base and spread tests
+2c1edf6c90f6a2d870c5a1c735a0c673b0a6b814	3b1919f33624eeb34abd383be653301d2f4d04cf	2026-12-25T21:20:29+05:00	p87t: scorer, written before the results
+c78a7dff38af4911e66be0715475719af1e94da5	5067a7097c85cc44d25a3c5a2c8758bf4d37477e	2026-12-25T23:02:43+05:00	ANVIL: figures 1 and 9 for the restarted-baseline version
+3ba4a6674c4a6031333470c127888f081dda6458	4ecf0a3384a251bf8769ca096eac72e4b07006ea	2026-12-25T23:09:21+05:00	ANVIL v232: regrouped article, supplement S28 and S29, cover letter title
+bee96b54a47c728f603d474eb044c01fd0c947a2	7acea48ae75b33c5fa1d43934d3c59fd82df667f	2026-12-25T23:09:52+05:00	ANVIL: accepted-move comparison script (Section S28)
+351774f57ac1b9fea63d73f533430239ec8ffd32	eccf8b76713e8e452db82113e6d6e6e8e1089669	2026-12-26T13:34:54+05:00	P87u: plan, predictions and code for trained generative models as priced seeds, before any run
+860d0a5f4eecd8b455f5469467c421a81bfafe63	e797ed8dd930769a82d83f7207116ac425731c27	2026-12-26T13:44:51+05:00	P87t: lengths 39 and 47 finished (1,060 runs) and first scores; length 49 still running
+0705e9cbfd4060b152df33b5feeac8386cefd118	e4c838452f63fc6c9b6fab3b5224a301294ad68b	2026-12-26T14:25:21+05:00	P87u: scorer written before any test-length result
+e0bb19cc9212c717cab6b523bcf57475f2fc1c6c	91d31b9c96730897a76ea29d7bc3a72456617a03	2026-12-26T15:55:37+05:00	ANVIL: program-search seeder against the restarted random start (post hoc)
+63ebebc8f45582c132836abc81a0559993749327	9ac00c373a282f029053a53d9d8b4a90b2670612	2026-12-26T16:09:30+05:00	ANVIL: first 118 cases of the N=49 restart test (CPU notebook)
+dc1b4ee54451257b47c78ef35e3b9ca71d18d70f	536969923d5cdd63ecfaf5a6a99ba53b72060610	2026-12-26T16:09:52+05:00	ANVIL: finished cases of the N=49 restart test from the CPU notebook
+0f5eead0053a2631e3321d27870e494d97a765d6	6e7641651067603d1ade88389f982f2ea3449b7c	2026-12-26T16:28:00+05:00	p87t: complete scores of the held-out restart test
+3fb0cfda79daeafc9f49007a306b0550c549b7f9	020f0caf66b1f8b1e297c11e42ccd22d6d904ff4	2026-12-26T17:41:13+05:00	p87t: raw rows of the held-out restart test and scores
+7017aa3157caccda35761912e422e5c0fa82b543	1e90092dff07ec25365cb90a63466c2c7a29502d	2026-12-26T18:24:50+05:00	p87u: results of the learned-seed study, scores, timing and figure
+da0a349b9d1227097212f9e84bc13bc51684e8a7	4f4a285f71be97d48fba54f496e1623eb56e2b06	2026-12-26T18:25:18+05:00	p87u: raw rows of the 3,200 seeded searches
+e77703778433ea6e1f8980cc1ae925990220a43e	644770fb0227586f11e663c4e5d7092bb26724da	2026-12-26T18:30:59+05:00	ANVIL v240: supplement with the learned-seed section, build scripts
