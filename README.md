@@ -4,7 +4,7 @@ Code, registrations, run tables and supplement for the article "ANVIL: when do q
 
 A published quantum-seeded memetic tabu search on the low-autocorrelation binary sequence (LABS) problem was compared with a random start, and the cost of the seed was left out. This study charges that cost and uses stronger classical baselines: pools of annealed sequences, a random start that is restarted every 10^7 evaluations, and a self-avoiding walk. It also puts trained generative models (a transformer and a matrix-product-state Born machine) and an exactly simulated quantum circuit on the same cost scale.
 
-Archived copy: https://doi.org/10.5281/zenodo.25534281 (version 1.7.1). That version predates the studies in `experiments/p87t/` and `experiments/p87u/`.
+Archived copy: https://doi.org/10.5281/zenodo.25660931 (version 1.8.0).
 
 ## Where things are
 

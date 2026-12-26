@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite the archived version."
-title: 'Research archive for "ANVIL: an annealed-pool viability limit and a classical walk bar for quantum-seeded memetic tabu search on LABS"'
+title: 'Research archive for "ANVIL: when do quantum, machine-learned and annealed seeds pay? Seed cost and restarted baselines for low-autocorrelation binary sequences"'
 type: dataset
 authors:
   - family-names: Ali
     given-names: Farasat
     orcid: "https://orcid.org/0009-0006-8761-5017"
-version: 1.7.1
-doi: 10.5281/zenodo.25534281
-date-released: 2026-12-22
+version: 1.8.0
+doi: 10.5281/zenodo.25660931
+date-released: 2026-12-26
 license: CC-BY-4.0
