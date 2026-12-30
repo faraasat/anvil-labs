@@ -1,6 +1,6 @@
 #!/bin/sh
 # Reruns the analysis steps that need only NumPy and writes their JSON to OUT (default: out/).
-# Compare with results/p87o/, p87r/, p87t/, p87u/ and p87v/.  usage: sh reproduce.sh
+# Compare with results/p87o/, p87r/, p87t/, p87u/, p87v/ and results/p87j/lc43_score.json.  usage: sh reproduce.sh
 set -e
 R=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$R/out}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
@@ -18,4 +18,5 @@ $PY experiments/p87t/score_p87t.py results/p87t/p87t_a.csv results/p87t/p87t_b.c
 mkdir -p "$OUT/p87u"; cp results/p87u/*.jsonl results/p87u/chosen.json "$OUT/p87u/"; gunzip -c results/p87u/seeded.jsonl.gz > "$OUT/p87u/seeded.jsonl"
 $PY experiments/p87u/score_p87u.py "$OUT/p87u" results/p87u/ref_quantum.json results/p87u/ref_anneal.json "$OUT/scores_p87u.json" > /dev/null   # learned seeds (Section S33)
 $PY experiments/p87v/score_equiv.py results/p87v/runs "$OUT/p87v_equiv.json" > /dev/null   # repeated circuit-seeded runs (Section 3.5, S34)
+$PY experiments/p87j/score_lc43.py data/p87j_labs_blind_runs.csv data/p87j_labs_blind_longcap_runs.csv results/p87j/runs/lc43_R.csv results/p87j/runs/lc43_SADIV.csv "$OUT/p87j_lc43.json" > /dev/null   # N = 43 rerun to 3e10 (Section 3.3, S11)
 echo "written to $OUT"

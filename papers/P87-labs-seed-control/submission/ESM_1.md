@@ -409,13 +409,15 @@ The studies of Sections 3.3 and 3.4 of the article were registered with the Kapl
 
 At the registered cap of $2\times10^{9}$ fewer than half of the 100 runs per arm reached the optimum at $N=41$, 43 and 45, so no Kaplan-Meier median existed. The 384 runs that had not reached the optimum (`experiments/p87j/score_longcap.py` lists the cases) were rerun with the same seeds, the same code and a cap of $6\times10^{9}$ evaluations (master seed 20270003). The search is deterministic given its seed, so runs that had reached the optimum under the first cap are unchanged and are not rerun. The rerun was registered as an extension of the walk study (`docs/phases/p87j-B-saw-baseline.md`, Extension 2) before it ran. The first launch lost under an hour of in-flight work when the machine was stopped to change its storage permission and was restarted from the unfinished cases.
 
-**Table S16.** Blind test after the long cap (100 runs per arm; Kaplan-Meier medians of the charged total; data: `results/p87j/blind_longcap_summary.json`).
+**Table S16.** Blind test after the long cap (100 runs per arm; at $N=43$ the second rerun to $3\times10^{10}$ described below; Kaplan-Meier medians of the charged total; data: `results/p87j/blind_longcap_summary.json`).
 
 | $N$ | Random start, median | Reaching optimum | Pool, median | Reaching optimum | Pool / random start (95% interval) |
 |---|---|---|---|---|---|
 | 41 | 4.4$\times10^{9}$ | 56 | 5.3$\times10^{9}$ | 50 | 1.18 (0.31 to 1.68) |
-| 43 | not reached | 29 | not reached | 43 | not scored |
+| 43 | not reached | 36 | 1.5$\times10^{10}$ | 52 | below 1, no interval |
 | 45 | 4.7$\times10^{9}$ | 53 | 2.8$\times10^{9}$ | 58 | 0.60 (0.24 to 1.63) |
+
+**Second rerun at $N=43$ (registered).** At $6\times10^{9}$ neither median was reached at $N=43$ (29 and 43 runs of 100 at the optimum). Before any further run we registered a rerun of all 200 runs at this length with the same seeds and a cap of $3\times10^{10}$ evaluations (`docs/phases/p87j-seed-criterion-bar-curve.md`, 30 December 2026), scored with the rule above and with the predicted sign of Table S41 (random start better, ratio 3.0). The cap was chosen from the counts at $6\times10^{9}$ only to make the median reachable. Both arms ran on Kaggle and stopped at the 12-hour session limit, after 52 random-start runs and 65 pool runs had finished. Each unfinished run keeps its state at the earlier cap: it counts at its time if it had reached the optimum and is censored at $6\times10^{9}$ if it had not. The 50 runs that had reached the optimum under the earlier caps and finished again gave the same time each, as a continuation must. The pool reached its Kaplan-Meier median at $1.5\times10^{10}$ evaluations, charged, with 52 runs at the optimum. The random start reached the optimum in 36 runs (26 stopped at $3\times10^{10}$ and 38 are censored at $6\times10^{9}$), and its median was not reached. The pool's median is therefore below the random start's, against the predicted sign, but no interval for the ratio can be formed. Counting every unfinished run as not reaching the optimum by $3\times10^{10}$ moves the pool's median to $2.2\times10^{10}$ and leaves the random-start median unreached. Data: `results/p87j/lc43_score.json`; script: `experiments/p87j/score_lc43.py`.
 
 ## S12 The self-avoiding walk (P87j-B)
 
@@ -546,7 +548,7 @@ Consequence. The criterion is a sufficient condition without assumptions and a n
 ## S17 Departures and disclosures for the later studies
 
 1. **Estimator.** Section S10.
-2. **Blind LABS test.** The registered cap left the sign unscoreable. The rerun at $6\times10^{9}$ (Section S11) is an extension registered before it ran. At $N=43$ the median is still not reached.
+2. **Blind LABS test.** The registered cap left the sign unscoreable. The rerun at $6\times10^{9}$ (Section S11) is an extension registered before it ran. At $N=43$ a second registered rerun to $3\times10^{10}$ put the pool's median at $1.5\times10^{10}$, while the random-start median is still not reached.
 3. **Program search.** Amendments 1 and 2 (Section S13). The development and held-out lengths were disjoint. The loop's cap of 40 counts scored programs, 42 were scored and the model's replies are in `dev_log.jsonl`.
 4. **Other problems.** The registered pool was oversized relative to the criterion; amendment A1 (sized pool) was written after seeing this and is post hoc. The solver check against brute force was run after the blind phase. One graph per size.
 5. **Compute.** Runs were made on Google Cloud Compute Engine virtual machines (project of the author, region us-central1) and on a local machine; no billing record is used for any statement in the article. The two machines were stopped and restarted once to give them write access to a storage bucket; unfinished cases were rerun from the case files.
@@ -770,7 +772,7 @@ Table S32 lists each claim of the paper with its evidence, whether it was regist
 
 **Seed generators and cost.** The annealing temperatures for the $40N$ (primary) and $400N$ budgets were taken from a development grid in which most settings already reached the optimum at $N=24$, so they were chosen by list order among ties and are not tuned. The charged comparison has no verdict once the second run is included, and it depends on counting one annealing proposal as one evaluation. The annealing cost in accepted moves is in Section S28. The one-annealing-sample probabilities used at $N=16$ to 20 come from a single random stream.
 
-**Criterion, walk and program search.** The bar curve rests on 30 replicates of $10^5$ samples per length, so the counts of optimal samples at $N\ge40$ are small (3 to 19 of $3\times10^{6}$) and $p$ is uncertain by a large factor. The LABS blind test has three lengths, each a single instance. With the registered cap fewer than half the runs reached the optimum. After rerunning the missed runs at a cap of $6\times10^{9}$ the sign is scoreable at two of three lengths and resolved at neither, and at $N=43$ it is still not reached. The converse of the criterion against the plain random start holds only under assumptions A and B; A is consistent with the data but not shown, and B fails on LABS from about $N=40$ (Section S27); the predicted $R$ was optimistic in size on every problem. Our own walk implementation uses a length tuned on three other lengths and one master seed at each length. The program search used one model, 42 scored programs and a development set of three lengths with 20 runs each, so its fitness is noisy. The best program was 0.03 to 0.4 better than the next candidates and the baselines, which is within what 20 runs can move. One master seed drives the held-out comparison of the frozen program. Statements about what evolved seeders can or cannot do are limited to that one search.
+**Criterion, walk and program search.** The bar curve rests on 30 replicates of $10^5$ samples per length, so the counts of optimal samples at $N\ge40$ are small (3 to 19 of $3\times10^{6}$) and $p$ is uncertain by a large factor. The LABS blind test has three lengths, each a single instance. With the registered cap fewer than half the runs reached the optimum. After rerunning the missed runs at a cap of $6\times10^{9}$ the sign is scoreable at two of three lengths and resolved at neither, and at $N=43$, after a second rerun to $3\times10^{10}$, only the pool reaches its median, against the predicted sign. The converse of the criterion against the plain random start holds only under assumptions A and B; A is consistent with the data but not shown, and B fails on LABS from about $N=40$ (Section S27); the predicted $R$ was optimistic in size on every problem. Our own walk implementation uses a length tuned on three other lengths and one master seed at each length. The program search used one model, 42 scored programs and a development set of three lengths with 20 runs each, so its fitness is noisy. The best program was 0.03 to 0.4 better than the next candidates and the baselines, which is within what 20 runs can move. One master seed drives the held-out comparison of the frozen program. Statements about what evolved seeders can or cannot do are limited to that one search.
 
 **Other problems.** Maximum cut and the spin glass use one random 3-regular graph per size in Section 3.3, so a size is one instance there; Section 3.3 repeats two sizes on ten instances each. The registered pool was oversized relative to the criterion, which made the registered sign test uninformative; the sized pool that replaces it was added after seeing that result and is post hoc. Four blind sizes per problem give 8 sign trials, and the 6 of 8 that matched include no case far from break-even that failed, but the sample is small. We tested sparse graphs of one degree and one coupling type, and the findings need not carry to dense or weighted instances.
 
@@ -1028,14 +1030,14 @@ This section keeps the study log, the detailed tables and the figures that were 
 
 **Accepted moves.** The unit matters here. Annealing accepts only 0.7% to 1.1% of its proposals at $N=40$ to 46, while MTS scans about $N$ neighbours for each move it accepts, so counting accepted moves makes the pool much cheaper. In that unit the charged ratios are 2.2 (0.95 to 3.1) at $N=40$, 0.36 (0.08 to 1.1) and 0.21 (0.09 to 0.91) at 42, and 0.14 (0.07 to 0.45) and 0.71 (0.18 to 4.8) at 44 for the first and second runs. The pool then beats the plain random start in one of the two runs at each of 42 and 44. We keep evaluations as the main unit, because rejected proposals take computing time and accepted moves price them at zero. Against a baseline that restarts, the pool is the more expensive route in both units (Section 3.2 of the article).
 
-**Blind test on LABS.** The measured $p$ fell inside its predicted interval at $N=41$, 43 and 45 (Table S41), although the intervals span a factor of about 30 and all three values lie in the lower part. The forecast of $T_0$ failed. It was $8.5\times10^{7}$ to $9.2\times10^{7}$ evaluations, and fewer than half the runs finished under $2\times10^9$. We reran the unfinished runs with a cap of $6\times10^{9}$ (post hoc), which put the medians at $N=41$ and 45 about 50 times above the forecast. The registered interval for $T_0$ was so wide that it contains these values, and we do not count that as a hit. The predicted sign of the charged ratio is not confirmed at either length, since both intervals contain 1. Section 3.2 of the article gives the reason for the miss: the forecast was close to the cost of a search that does not stall.
+**Blind test on LABS.** The measured $p$ fell inside its predicted interval at $N=41$, 43 and 45 (Table S41), although the intervals span a factor of about 30 and all three values lie in the lower part. The forecast of $T_0$ failed. It was $8.5\times10^{7}$ to $9.2\times10^{7}$ evaluations, and fewer than half the runs finished under $2\times10^9$. We reran the unfinished runs with a cap of $6\times10^{9}$ (post hoc), which put the medians at $N=41$ and 45 about 50 times above the forecast. The registered interval for $T_0$ was so wide that it contains these values, and we do not count that as a hit. The predicted sign of the charged ratio is not confirmed at either length, since both intervals contain 1. At $N=43$ a registered second rerun to $3\times10^{10}$ left the random-start median unreached while the pool reached its own, again against the predicted sign (Section S11). Section 3.2 of the article gives the reason for the miss: the forecast was close to the cost of a search that does not stall.
 
 **Table S41.** Blind test at $N=41$, 43 and 45 (100 runs per arm; cap $2\times10^{9}$ and, for runs that missed the optimum, $6\times10^{9}$). Predicted values were committed before any run at these lengths.
 
 | $N$ | $p$ predicted (95% interval) | $p$ measured | $T_0$ predicted | $T_0$ measured (long cap) | Pool / random start, charged median ratio (95% interval) | Predicted ratio |
 |---|---|---|---|---|---|---|
 | 41 | $6.6\times10^{-6}$ ($1.2\times10^{-6}$ to $3.5\times10^{-5}$) | $2.0\times10^{-6}$ | $8.5\times10^{7}$ | $4.4\times10^{9}$ | 1.18 (0.31 to 1.68) | 2.0 |
-| 43 | $4.5\times10^{-6}$ ($8.2\times10^{-7}$ to $2.5\times10^{-5}$) | $2.0\times10^{-6}$ | $8.8\times10^{7}$ | not reached | not scored | 3.0 |
+| 43 | $4.5\times10^{-6}$ ($8.2\times10^{-7}$ to $2.5\times10^{-5}$) | $2.0\times10^{-6}$ | $8.8\times10^{7}$ | not reached by $3\times10^{10}$ | below 1, no interval (Section S11) | 3.0 |
 | 45 | $3.1\times10^{-6}$ ($5.0\times10^{-7}$ to $1.9\times10^{-5}$) | $1.0\times10^{-6}$ | $9.2\times10^{7}$ | $4.7\times10^{9}$ | 0.60 (0.24 to 1.63) | 4.4 |
 
 **Maximum cut and spin glass.** Both inputs fell inside their predicted intervals in all 16 blind cases, 8 per problem (Figure S4; values in Section S25). The intervals are up to two orders of magnitude wide and the point forecasts are off by factors up to 4, so the claim is only that a trend fitted from $n=60$ to 200 brackets the next sizes. The registered pool costs $4.4\times10^{8}$ to $9.2\times10^{8}$ evaluations and loses at all eight sizes, as its oversized design makes unsurprising. The sized pool, the one the criterion prices, has the predicted sign at 3 of 4 sizes on each problem (Table S42). Near $R\approx1.5$ it matches the random start on maximum cut and beats it on the spin glass; at larger $n$ the random start wins by 3.7 to 43 times.
@@ -1224,7 +1226,7 @@ No prediction was made for the comparison with the circuit or for the transferre
 
 **What was wrong.** The simulator of Section S19 returned its shots sorted by basis state, and each run was given 1,000 consecutive shots of the saved file. Within one run two shots differed in 0.39 to 0.42 of their sites, against 0.5 for unrelated sequences, and about five sites were the same in all 1,000 shots. The pools of the first runs were therefore not pools of independent shots. This affects the seeded ratios of Section S19 and the energy-matched control of Section S21. It does not affect the optimum probabilities, the prices or the time per shot, which come from exact sums over states, nor the trained models of Section S33, which draw new samples for every run. The error was found on 29 December 2026, before any of the new runs, and the first ratios were withdrawn whatever the new ones would show.
 
-**New runs.** Shots come in random order from the second simulator described below. There are 1,000 runs per arm and length for the circuit pool (Q), the random start (R), the energy-matched pool (E) and the 100 lowest of 1,000 uniform sequences (U), with the search code, the charge of 1,000 evaluations and the cap unchanged and new random seeds for Q and R. Every run reached the optimum.
+**New runs.** Shots come in random order from the second simulator described below. There are 1,000 runs per arm and length for the circuit pool (Q), the random start (R), the energy-matched pool (E) and the 100 lowest of 1,000 uniform sequences (U), with the search code, the charge of 1,000 evaluations and the cap unchanged and new random seeds for Q and R. At $N=27$ to 32 every run reached the optimum.
 
 **Table S51.** Medians of the charged total (evaluations), ratios with 95% bootstrap intervals, and the number of pools, of 1,000, that held an optimum in arms Q and E.
 
@@ -1236,8 +1238,11 @@ No prediction was made for the comparison with the circuit or for the transferre
 | 30 | $2.38\times10^{5}$ | $2.42\times10^{5}$ | $2.28\times10^{5}$ | $2.45\times10^{5}$ | 0.98 (0.83 to 1.13) | 1.04 (0.90 to 1.19) | 0.94 (0.81 to 1.06) | 1.01 (0.86 to 1.14) | 0, 0 |
 | 31 | $2.20\times10^{5}$ | $2.46\times10^{5}$ | $2.52\times10^{5}$ | $2.51\times10^{5}$ | 0.90 (0.78 to 1.03) | 0.87 (0.79 to 1.01) | 1.03 (0.88 to 1.14) | 1.02 (0.89 to 1.14) | 1, 1 |
 | 32 | $7.41\times10^{5}$ | $7.33\times10^{5}$ | $7.25\times10^{5}$ | $7.20\times10^{5}$ | 1.01 (0.88 to 1.14) | 1.02 (0.90 to 1.16) | 0.99 (0.86 to 1.11) | 0.98 (0.85 to 1.16) | 1, 1 |
+| 33 | $1.73\times10^{6}$ | $1.70\times10^{6}$ | $1.67\times10^{6}$ | $1.68\times10^{6}$ | 1.02 (0.90 to 1.15) | 1.04 (0.91 to 1.19) | 0.98 (0.85 to 1.13) | 0.99 (0.88 to 1.11) | 0, 0 |
+| 34 | $2.25\times10^{6}$ | $2.28\times10^{6}$ | $2.24\times10^{6}$ | $2.39\times10^{6}$ | 0.99 (0.86 to 1.14) | 1.01 (0.85 to 1.17) | 0.98 (0.84 to 1.17) | 1.05 (0.91 to 1.21) | 0, 0 |
+| 35 | $3.44\times10^{6}$ | $3.23\times10^{6}$ | $3.50\times10^{6}$ | $3.62\times10^{6}$ | 1.07 (0.92 to 1.19) | 0.98 (0.85 to 1.16) | 1.08 (0.91 to 1.21) | 1.12 (0.97 to 1.25) | 0, 0 |
 
-**Table S52.** Ratios pooled over the six lengths (geometric mean, bootstrap over runs). The last column applies the registered rule: equivalent if the 90% interval lies within 0.80 to 1.25.
+**Table S52.** Ratios pooled over the six lengths $N=27$ to 32, and over $N=33$ to 35 (geometric mean, bootstrap over runs). The last column applies the registered rule: equivalent if the 90% interval lies within 0.80 to 1.25.
 
 | Comparison | Pooled ratio | 90% interval | 95% interval | Equivalent |
 |---|---|---|---|---|
@@ -1246,8 +1251,14 @@ No prediction was made for the comparison with the circuit or for the transferre
 | Energy-matched / random start | 0.988 | 0.938 to 1.025 | 0.931 to 1.034 | yes |
 | Uniform best 100 of 1,000 / random start | 0.996 | 0.947 to 1.038 | 0.939 to 1.047 | yes |
 | Circuit without an optimum in the pool / random start | 0.984 | 0.934 to 1.025 | 0.926 to 1.036 | yes |
+| Circuit / random start, $N=33$ to 35 | 1.023 | 0.960 to 1.089 | 0.948 to 1.100 | yes |
+| Circuit / energy-matched, $N=33$ to 35 | 1.009 | 0.940 to 1.085 | 0.928 to 1.100 | yes |
+| Energy-matched / random start, $N=33$ to 35 | 1.014 | 0.941 to 1.089 | 0.928 to 1.105 | yes |
+| Uniform best 100 of 1,000 / random start, $N=33$ to 35 | 1.051 | 0.985 to 1.118 | 0.970 to 1.134 | yes |
 
 **The margin.** The margin of 0.80 to 1.25 was fixed before these runs but after the faulty ratios had been seen. The 90% interval of the main comparison would also pass a margin of 10% either way (0.90 to 1.11), which was not set in advance.
+
+**The same test at $N=33$ to 35.** Before any run at these lengths we registered a prediction of equivalence for the circuit pool over the energy-matched pool (90% interval inside 0.80 to 1.25), with the code, arms, run count and scoring unchanged and the shots of Table S53. The cap was $2\times10^{8}$ evaluations, and runs still unfinished there are censored in the Kaplan-Meier medians: of 1,000 runs, 5, 4, 1 and 4 at $N=33$, 22, 20, 33 and 28 at $N=34$, 119, 103, 128 and 130 at $N=35$ in arms Q, R, E and U. No pool held an optimum. The last three rows of Table S51 and the last four of Table S52 give the results. The prediction holds: the circuit pool is worth what a classical pool of the same energy is worth at these lengths too. Over the nine lengths from 27 to 35 the geometric mean of the single-length ratios is 0.998 for the circuit over the energy-matched pool and 0.994 for the circuit over the random start; we did not compute a joint interval for these.
 
 **Second simulator.** The circuit commutes with two bit-flip symmetries, so the state can be stored on a quarter of the basis states; amplitudes are held in single precision. At $N=27$ to 32 the optimum probability agrees with that of Section S19 to about $4\times10^{-6}$ relatively, with the same number of optimal sequences and the same mean-energy gain. The state takes about 17 GB at $N=34$ and 34 GB at $N=35$, and would take 69 and 137 GB at 36 and 37.
 
@@ -1357,5 +1368,49 @@ On the 4-spin glass the random start reached the target within its frozen cutoff
 | 4-spin, 70 | 300 | 0.83 (0.60 to 1.06) | 0.16 (0.13 to 0.20) | 0.183 (0.146 to 0.226) | 12.53% | 13 of 29 |
 
 The figures are in `results/p87v/price_curve.json` and `price_curve_scores.json`, and the code in `experiments/p87v/price_fit.py`, `fig_price.py` and `score_curve.py`.
+
+### Choosing the sweeps per instance (not registered)
+
+On the logs of the price curve we asked whether the sweep level could be chosen for each instance instead of once per family. Three rules were compared, each charged in full and scored as the expected cost over that of the random start at the frozen cutoffs.
+
+- **Fixed:** one level per family, chosen on the other 39 instances (leave one out).
+- **Probe:** M pools of 1 sweep and M of 3 sweeps are drawn and charged. The feature is the relative drop of the best pool energy from 1 to 3 sweeps. The level is the one cheapest on the seven training instances with the nearest feature.
+- **Hindsight:** the cheapest level of each instance, chosen after the fact; no rule can do better.
+
+Intervals are 95% bootstrap intervals over instances (4,000 draws for M=1, 400 for M=3). On the 4-spin glass only the 28 instances in which the random start reached the target within its cutoff are used.
+
+**Table S58.** Sweeps per instance. Probe share is the probe's charge as a share of the total charged cost. The last column is the Spearman correlation of the feature with each instance's best level.
+
+| Problem | M | Fixed | Probe | Hindsight | Probe minus fixed | Probe share | Feature vs best level |
+|---|---|---|---|---|---|---|---|
+| SK, 300 | 1 | 0.66 (0.62 to 0.73) | 0.67 (0.63 to 0.73) | 0.60 (0.57 to 0.63) | 0.01 (-0.06 to 0.06) | 1.8% | -0.15 |
+| SK, 300 | 3 | 0.66 (0.61 to 0.73) | 0.70 (0.65 to 0.74) | 0.60 (0.57 to 0.63) | 0.04 (-0.03 to 0.07) | 5.4% | -0.29 |
+| Max-3-SAT, 200 | 1 | 0.46 (0.41 to 0.52) | 0.48 (0.42 to 0.55) | 0.43 (0.39 to 0.48) | 0.02 (0.01 to 0.05) | 1.1% | -0.11 |
+| Max-3-SAT, 200 | 3 | 0.46 (0.41 to 0.52) | 0.49 (0.44 to 0.56) | 0.43 (0.39 to 0.48) | 0.03 (0.03 to 0.06) | 3.4% | -0.17 |
+| 4-spin, 70 | 1 | 0.98 (0.75 to 1.69) | 1.03 (0.81 to 1.44) | 0.67 (0.56 to 0.79) | 0.06 (-0.56 to 0.37) | 0.25% | 0.24 |
+| 4-spin, 70 | 3 | 0.98 (0.72 to 1.71) | 0.87 (0.74 to 1.28) | 0.67 (0.56 to 0.78) | -0.10 (-0.70 to 0.27) | 0.74% | 0.39 |
+
+The probe never beat the fixed level on the spin glass or on satisfiability, and on satisfiability it cost slightly more. Even hindsight saved only 6 to 10% there. On the 4-spin glass the intervals are too wide to read. Code: `experiments/p87v/staged_index.py`; numbers: `results/p87v/staged_index.json`.
+
+
+### Memory of the start as a predictor of worth (registered)
+
+**Design.** The test was registered before any run (`docs/phases/p87v-learned-seed-price.md`, entry of 30 December 2026), with the code fixed in `experiments/p87v/memory.py` and `mem_fit.py`. Instances are Ising glasses on $n=70$ spins with $3n$ random quadruples of coupling $\pm B$ and $3n/2$ random pairs of coupling $\pm A$, at five mixtures $(A,B)$, 40 instances each. Arms are the random pool (200 runs) and a pool of 100 annealing samples of 10 sweeps, charged (100 runs), with the memetic tabu search of the pilot and a cap of $3\times10^{7}$ evaluations. Cutoffs, worth $w$ and price $v$ are computed as in the pilot, with cutoffs tuned on the 40 instances of each mixture; a pool pays on an instance when $w>v$. The memory $m$ of an instance is measured from 20 starts that are the best of a 10-sweep pool and 20 uniform starts, each followed by 20 tabu phases of $n$ steps: the mean absolute overlap of start and best state found, pool starts minus uniform starts. The baseline $g_0$ is the energy gap between the two kinds of start, in units of the standard deviation of uniform start energies.
+
+**Registered predictions.** P1: the area under the curve of $m$ for paying is at least 0.70, with the lower 95% bound above 0.5. P2: in a logistic regression of paying on standardised $g_0$ and $m$, the 95% interval of the coefficient of $m$ lies above 0. P3: the median $m$ of a mixture rises with its share of pair couplings (Spearman at least 0.8) and is below 0.05 for the pure 4-spin glass. P4: the threshold on $m$ with the best balanced accuracy, applied to the median $m$ of the three pilot families, predicts that the cheap pool pays on the spin glass ($n=300$) and on satisfiability ($n=200$) and not on the 4-spin glass ($n=70$). The registration stated that if P1 or P2 failed, the paper would say that memory, as measured here, does not add to the energy of the start.
+
+**Results.** All four fail. P1: 0.36 (95% interval 0.28 to 0.44), below 0.5; for $g_0$ the value is 0.45 (0.37 to 0.53). P2: the coefficient of $m$ is -0.66 (-1.02 to -0.38). P3: the median $m$ rises with the pair share (Spearman 1.0 over five mixtures), but it is 0.27 for the pure 4-spin glass. P4: the threshold is 0.174; the pilot medians are 0.41, 0.54 and 0.29, all above it, so the rule predicts that the pool pays on the 4-spin glass, where it does not; two of three are right.
+
+**Table S59.** Memory, worth and price by mixture ($n=70$, 40 instances each). Worth and price are medians over instances, in units of one restarted search. The last two columns are not registered: area under the curve for paying within the mixture, with 95% bootstrap intervals.
+
+| $(A,B)$ | Pair share | Pool pays | Median $m$ | Median worth | Median price | AUC of $m$ | AUC of $g_0$ |
+|---|---|---|---|---|---|---|---|
+| (0, 1) | 0 (pure 4-spin) | 22 of 40 | 0.27 | 0.004 | 0.005 | 0.47 (0.28 to 0.65) | 0.47 (0.28 to 0.67) |
+| (1, 2) | 0.20 | 22 of 40 | 0.28 | 0.013 | 0.011 | 0.48 (0.30 to 0.68) | 0.45 (0.27 to 0.65) |
+| (1, 1) | 0.33 | 32 of 40 | 0.35 | 0.134 | 0.090 | 0.55 (0.29 to 0.79) | 0.44 (0.22 to 0.66) |
+| (2, 1) | 0.50 | 25 of 40 | 0.54 | 0.386 | 0.336 | 0.45 (0.26 to 0.63) | 0.28 (0.12 to 0.47) |
+| (1, 0) | 1 (pure 2-spin) | 7 of 40 | 0.80 | 0.955 | 1.277 | 0.40 (0.20 to 0.60) | 0.32 (0.10 to 0.58) |
+
+**Reading (not registered).** Within a mixture neither $m$ nor $g_0$ separates paying from non-paying instances; with $m$ standardised within each mixture, the pooled area under the curve is 0.47 (0.39 to 0.56). The value below 0.5 in P1 therefore comes from differences between mixtures. Across mixtures the median worth rises with the median memory, but the price rises with it: where the search remembers its start, the pool is worth more, and the restarted search that sets the unit of price is also faster. The pure 2-spin glass, with the most memory, pays least often. Code for the reading: `experiments/p87v/mem_posthoc.py`; results: `results/p87v/mem_fit.json`, `mem_posthoc.json`, `pilot_memory.jsonl`.
 
 **Code and data.** `experiments/p87v/` (pilot_log.py, pilot_fit.py, price_fit.py, fit_check.py) and `results/p87v/` (fit_*.json, price_pilot_*.json, fit_check.txt) in the code repository.
