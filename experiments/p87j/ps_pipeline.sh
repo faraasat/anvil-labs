@@ -13,4 +13,4 @@ for D in mc sg; do
   cd ..
 done
 date -u > ps.done
-gcloud storage rsync -r . gs://p87-out-a7402e/ps -q >/dev/null 2>&1
+gcloud storage rsync -r . ${BUCKET:?set BUCKET to a gs:// bucket}/ps -q >/dev/null 2>&1

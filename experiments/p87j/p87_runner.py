@@ -328,7 +328,7 @@ def make_pool(arm, N, rng, K=100, nsamp=100000, bmult=40):
 
 
 def case_mts(a):
-    """one MTS run from pool arm a.arm at length N; row has tts (primary counter), seed cost, status. cap 2e9 for N>=40 else 2e8."""
+    """one MTS run from pool arm a.arm at length N; row has tts (primary counter), seed cost, status. Cap from --cap (default 2e9)."""
     t0 = time.time(); N = a.N; ai = {"R": 0, "SADIV": 1, "SA40N": 2}[a.arm]
     sp = np.random.SeedSequence([a.master, N, ai, a.run, 0]); rng = sp.generate_state(1, dtype=np.uint64).copy()
     pool, cost = make_pool(a.arm, N, rng)

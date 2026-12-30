@@ -1,8 +1,8 @@
 #!/bin/sh
-# usage: pipeline.sh DIR PROG BASE   (resumable; syncs to gs://p87-out-a7402e/DIR every 5 min)
+# usage: pipeline.sh DIR PROG BASE   (resumable; syncs to ${BUCKET:?set BUCKET to a gs:// bucket}/DIR every 5 min)
 D=$1; P=$2; BASE=$3; mkdir -p ~/$D; cd ~/$D || exit 1
 cp ~/p87_runner.py ~/$P ~/run_case.sh ~/predict_mc.py . 2>/dev/null
-B=gs://p87-out-a7402e/$D
+B=${BUCKET:?set BUCKET to a gs:// bucket}/$D
 ( while true; do gcloud storage rsync -r . $B -q >/dev/null 2>&1; sleep 300; done ) & SY=$!
 NS="60 80 100 120 140 160 180 200 110 150 190 230"
 for n in $NS; do grep -q "^gen,$n," gen.csv 2>/dev/null || timeout 1800 ~/v/bin/python $P gen --n $n --out gen.csv >/dev/null; done

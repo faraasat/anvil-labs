@@ -1,7 +1,7 @@
 """P87v memory test (registered in docs/phases/p87v-learned-seed-price.md, 2026-12-30, before any run).
-python memory.py log OUT FAMSPEC [INST0 INST1]   searches (arms R and A10) and the memory statistic, one npz per instance
+python memory.py log OUT FAMSPEC[,FAMSPEC...] INST0 INST1 searches (arms R and A10) and the memory statistic, one npz per instance
 python memory.py mem OUT fam n INST0 INST1         memory statistic only, for existing pilot instances (sk, sat, p4)
-FAMSPEC  mixA_B : n=70, 3n random quadruples with couplings +-B and 3n/2 random pairs with couplings +-A.
+FAMSPEC  mixA_B: n=70, 3n random quadruples with couplings +-B and 3n/2 random pairs with couplings +-A.
 Memory: 20 starts that are the best of a 10-sweep pool (100 samples) and 20 uniform starts; from each, 20 tabu phases of n steps
 (the inner search of mts). m = mean overlap |s0.s|/n with the start for pool starts minus that for uniform starts. Two baselines are kept:
 g0 = energy gap of the starts and g1 = energy gap after the short search, both over the sd of uniform start energies."""

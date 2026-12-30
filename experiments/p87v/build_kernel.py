@@ -1,4 +1,4 @@
-"""python build_kernel.py SLUG cpu|tpu "shell command" [extra files...]: one private Kaggle script kernel holding this folder's code, then pushes it"""
+"""python build_kernel.py SLUG cpu|tpu "shell command" [extra files...]: builds one private Kaggle script kernel that holds this folder's search code (plus any extra files) and pushes it"""
 import sys, os, json, base64, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); slug, kind, cmd = sys.argv[1:4]
 files = {f: open(os.path.join(H, f), "rb").read() for f in ("pubo.py", "pilot_log.py", "pilot_fit.py", "qsym.py")}

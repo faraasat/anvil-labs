@@ -13,7 +13,7 @@ Part B (seeded search, N=27 to 30 only, where one pass of sampling is cheap). 10
 
 Honest limits fixed now: noiseless upper bound, one circuit family, one Trotter step, my reconstruction of Eq. 7 (not the authors' code), one theta*, N<=32; no statement about N>=33, about hardware, or about other circuits. Kill: not done by 24 Dec.
 
-Compute: one e2-highmem-16 VM (128 GB), about 4 to 6 hours, about $5; data to gs://p87-out-a7402e/p87n/ and ~/research-store/p87/p87n/.
+Compute: one e2-highmem-16 VM (128 GB), about 4 to 6 hours, about $5; data to ${BUCKET:?set BUCKET to a gs:// bucket}/p87n/ and ~/research-store/p87/p87n/.
 
 ## Log (append only)
 - 2026-12-20 code validated (qsim.py exact vs dense sequential at N=6, 8, 10); VM p87n-q (e2-highmem-16) created; pipeline started after this entry.

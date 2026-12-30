@@ -1,5 +1,5 @@
 """pilot_fit.py on synthetic logs with known answers. python fit_check.py make DIR | python fit_check.py score DIR_OF_JSON
-Run times are a delay of 5e4 plus an exponential, difficulty varies between instances. null: the state is noise, so learned/fixed is about 1 and rho = 1. info: half of the runs never finish and
+Run times are a delay of 5e4 plus an exponential; difficulty varies between instances. null: the state is noise, so learned/fixed is about 1 and rho = 1. info: half of the runs never finish and
 one feature says so from mark 6 on, so the learned rule must win. head: seeded pools finish at twice the rate, rho = 2 up to the delay."""
 import json, os, sys
 import numpy as np

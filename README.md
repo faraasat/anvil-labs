@@ -35,7 +35,7 @@ python scripts/p87/test_labs.py
 sh reproduce.sh
 ```
 
-`reproduce.sh` needs only NumPy. It rewrites the revision analyses, the two restart tests and the learned-seed scores into `out/`, to compare with `results/p87o/`, `p87r/`, `p87t/`, `p87u/` and `results/p87v/equiv.json` (the last digits of a float may differ between machines). The searches themselves take hours of CPU time; each protocol gives its command and cost.
+`reproduce.sh` needs only NumPy. It rewrites the revision analyses, the two restart tests and the learned-seed scores into `out/`, to compare with `results/p87o/`, `p87r/`, `p87t/`, `p87u/`, `results/p87v/equiv.json` and `results/p87j/lc43_score.json` and `results/p87v/equiv_33_35.json` (the last digits of a float may differ between machines). The searches themselves take hours of CPU time; each protocol gives its command and cost.
 
 The PDF of the supplement and the run archives are stored with Git LFS, so run `git lfs pull` after cloning.
 
@@ -57,7 +57,6 @@ Trailer lines were removed from the commit messages; nothing else in them change
 - Some scoring scripts read the raw files from a local folder (`~/research-store/p87`). The same rows are in `data/`.
 - `experiments/p87j/f_search.py` calls a hosted model through a small client that is not part of this repository. The programs it produced are in `results/p87/runs/p87j.tar.gz`.
 - The device scripts need an IQM Resonance account and read the access token from the user's own file.
-
 - The per-instance logs of the memory test (one `.npz` file per instance, under 1 MB in all) are in the Zenodo record as `p87v-mem-logs.tar.gz`; their summary is `results/p87v/runs/mem_memory.jsonl`.
 - The search logs of the random-instance pilot and the price curve (one `.npz` file per instance) and the circuit samples at N = 27 to 35, about 150 MB in all, are not in this repository. They are in the Zenodo record as `p87v-raw-logs.tar.gz`; `experiments/p87v/price_fit.py` and `pilot_fit.py` read them.
 - The weights of the trained models are not included. `experiments/p87u/gen_seed.py` trains them again with the registered seeds in about 4 GPU hours; GPU arithmetic can change the last digits.

@@ -55,7 +55,7 @@ def evolve_sym(N, theta, log=False):
                 xm = np.where(xm >> top[p] & 1, xm ^ cls[p], xm); fixed.append(max(q for q in range(N) if q % 2 == p and q not in sup))
             else:
                 fixed.append(top[p])
-        # flipping a class changes the other class's bits never, so each correction acts on its own sites only
+        # flipping one class never changes the other class's bits, so each correction acts on its own sites only
         holes = np.array(sorted(set(sup) | set(fixed)), dtype=np.int64); assert len(holes) == len(sup) + 2
         apply_sym(psi, holes, xm.astype(np.int64), lo, hi, sgn, cosv, sinv, N - len(holes), 4096)
         if log and gi % 100 == 0:

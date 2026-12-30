@@ -1,5 +1,5 @@
 """P87v memory test, scoring (registered 2026-12-30). python mem_fit.py MIXDIR PILOTMEM.jsonl OUT.json
-Per mixed instance: worth w = q - mu k and price v = mu c of the 10-sweep pool (A10), cutoffs tuned on the 40 instances of its mixture (as price_fit.py);
+Per mixed instance: worth w = q - mu k and price v = mu c of the 10-sweep pool (A10), cutoffs tuned on the 40 instances of its mixture (as in price_fit.py);
 it pays if w > v. P1: AUC of m for paying, over all mixed instances, 95% bootstrap interval. P2: in a logistic model of paying on standardised g0 and m,
 the coefficient of m (bootstrap interval). P3: Spearman of the mixture's median m with its pair weight share; median m of the pure 4-spin mixture.
 P4: the threshold on m with the best balanced accuracy on the mixed instances, applied to the median m of sk_300, sat_200 and p4_70 (pilot instances

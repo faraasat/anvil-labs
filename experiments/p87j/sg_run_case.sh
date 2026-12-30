@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: mc_run_case.sh outdir master kind n arg   (kind: bar|R|SADIV|saw; arg = rep or run). eopt from gen.csv in cwd.
+# usage: sg_run_case.sh outdir master kind n arg   (kind: bar|R|SADIV|saw; arg = rep or run). eopt from gen.csv in cwd.
 od=$1; ms=$2; kind=$3; n=$4; a=$5
 e=$(grep "^gen,$n," gen.csv | head -1 | cut -d, -f3)
 f="$od/${kind}_${n}_${a}.csv"

@@ -1,4 +1,4 @@
-"""P87l: ANVIL on a third problem. +-J spin glass E = sum over edges of w_ij s_i s_j, w=+-1, on random 3-regular graphs (nbr columns 0-2 neighbours, 3-5 weights), with the same memetic tabu search, annealing pool and self-avoiding walk as the LABS study, same counting (one count per neighbour energy). Exact optima from CP-SAT. Usage: python maxcut.py gen|bar|mts|saw ..."""
+"""P87l: ANVIL on a third problem. +-J spin glass E = sum over edges of w_ij s_i s_j, w=+-1, on random 3-regular graphs (nbr columns 0-2 neighbours, 3-5 weights), with the same memetic tabu search, annealing pool and self-avoiding walk as the LABS study, same counting (one count per neighbour energy). Exact optima from CP-SAT. Usage: python sg.py gen|bar|mts|saw ..."""
 import sys, os, time, json, csv, argparse
 import numpy as np
 import p87_runner as pr
@@ -7,7 +7,7 @@ rnd64, rnd_float, rnd_int = pr.rnd64, pr.rnd_float, pr.rnd_int
 
 
 def gen3reg(n, seed):
-    """random 3-regular simple graph by repeated pairing; returns nbr (n,3) int64"""
+    """random 3-regular simple graph by repeated pairing; returns (n,6) int64: neighbours in columns 0-2, weights in 3-5"""
     rng = np.random.default_rng(seed)
     while True:
         pts = np.repeat(np.arange(n), 3); rng.shuffle(pts); pairs = pts.reshape(-1, 2); ok = True; seen = set()
@@ -28,7 +28,7 @@ def gen3reg(n, seed):
 
 
 def exact_opt(nbr, tlim=600):
-    """minimum of E = sum_edges s_i s_j = m - 2*maxcut, proven by CP-SAT; returns (E_opt, proven)"""
+    """minimum of E = sum_edges w_ij s_i s_j = sum(w) - 2*(weighted cut), proven by CP-SAT; returns (E_opt, proven)"""
     from ortools.sat.python import cp_model
     n = len(nbr); m = cp_model.CpModel(); x = [m.NewBoolVar(f"x{i}") for i in range(n)]; terms = []; tot = 0
     for i in range(n):

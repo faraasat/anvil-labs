@@ -13,7 +13,7 @@ for f in sorted({r["fam"] for r in R}):
     S = [r for r in R if r["fam"] == f]; y = [r["pays"] for r in S]
     out[f] = dict(n=len(S), pays=sum(y), median_m=float(np.median([r["m"] for r in S])), auc_m=boot([r["m"] for r in S], y), auc_g0=boot([r["g0"] for r in S], y),
                   median_w=float(np.median([r["w"] for r in S])), median_v=float(np.median([r["v"] for r in S])))
-# pooled after removing family means (within-family ranks)
+# pooled after removing family means (within-family z-scores)
 yy, mm, gg = [], [], []
 for f in out:
     S = [r for r in R if r["fam"] == f]; m = np.array([r["m"] for r in S]); g = np.array([r["g0"] for r in S])
