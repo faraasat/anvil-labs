@@ -583,9 +583,9 @@ Per-run tables of these studies are kept outside the repository (the research st
 | 24 | 5.0 | 15.7 | 58.3 | 30.5 |
 | 26 | 6.4 | 22.7 | 81.8 | 17.7 |
 
-**Results.** Table 6 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length.
+**Results.** Table 6 of the article gives $p_q$, $r$, the price and the charged ratios. Both hypotheses fail: $H_A$ is falsified at $N=27$, 28 and 29 (price 0.45, 0.80 and 0.81 of $T_0$), and $H_B$ is not supported (ratios 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91, all intervals containing 1). The price is 1.10, 2.76 and 1.28 of $T_0$ at $N=30$ to 32, so the bar is missed there at $c=1$. The measured medians at $N=31$ and 32 are $3.0\times10^{5}$ and $7.5\times10^{5}$, and the median at 31 is low for its length. All 200 runs per length reached the optimum, and 0 or 1 of 100 pools held one. The price at $c=N$ is 12 to 86 times $T_0$ at every length. *Withdrawn:* the seeded ratios and medians in this paragraph used pools whose shots were not independent. Section S34 gives the reason and the corrected values.
 
-**Departures and limits.** $N=31$ and 32 were run after the first four lengths and were not separately registered. The medians at 100 runs vary by a factor of 4 across $N=27$ to 32, so only a large effect could be resolved. $N=33$ to 37 were not run. Code: `experiments/p87n/`; per-run tables: `results/p87/runs/p87n.tar.gz`.
+**Departures and limits.** $N=31$ and 32 were run after the first four lengths and were not separately registered. The medians at 100 runs vary by a factor of 4 across $N=27$ to 32, so only a large effect could be resolved. Longer lengths and the corrected seeded runs are in Section S34. Code: `experiments/p87n/`; per-run tables: `results/p87/runs/p87n.tar.gz`.
 
 ## S20 Ten instances per size on maximum cut and the spin glass (P87o)
 
@@ -606,7 +606,9 @@ Per-run tables of these studies are kept outside the repository (the research st
 
 **Registration.** `docs/phases/p87o-energy-matched-control.md`, committed before any run. Arms: Q (circuit pool, existing runs), R (random start, existing), E (new), U (new). E: for run $r$, the 1000 classical sequences are drawn so that their energies equal, as a multiset, the energies of the 1000 circuit shots of run $r$ (reservoir: $2\times10^{6}$ uniform and $2\times10^{6}$ annealed sequences per length, 40$N$ proposals, $T$ 2.0 to 0.2); pool = 100 lowest distinct, charged 1000. U: 100 lowest of 1000 uniform sequences, charged 1000. $N=27$ to 32, 100 runs per arm, cap $2\times10^{8}$, master 20270410. Endpoints: P1 pooled Q/E interval contains 1; P2 its upper bound below 1 would support a circuit-specific effect; P3 E and Q hold an optimum in the same share of pools.
 
-**Table S26.** Kaplan-Meier medians of the charged total (evaluations) and ratios with 95% intervals.
+**Withdrawn.** The runs of this section used pools whose shots were not independent (Section S34, which also gives the corrected runs). The text and Table S26 are kept as the record of what was first reported.
+
+**Table S26.** Kaplan-Meier medians of the charged total (evaluations) and ratios with 95% intervals, first runs, withdrawn.
 
 | $N$ | Q | R | E | U | Q/E | Q/U |
 |---|---|---|---|---|---|---|
@@ -710,9 +712,9 @@ This section reports analyses of data already collected, run after a first draft
 
 **Tails and fixed budgets.** At $N=42$ and 44 fewer than 90% of random-start and pool runs reach the optimum under the cap, so the 90% quantile is beyond the cap and the mean is undefined. The share of runs reaching the optimum within $10^{9}$ evaluations is 0.62 and 0.60 for the random start (300 runs each), 0.72 and 0.64 for the pool, and 1.00 and 1.00 for the walk (100 runs each).
 
-**Pooled quantum ratio.** The six per-length ratios of Section 3.5 combine, with inverse-variance weights on the log scale, to 0.86 (95% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). A gain larger than 28% is excluded, a loss larger than 3% is excluded, and no gain is established. A single length of 100 runs per arm can detect a ratio of 1.9 or more with 80% power, and the pooled test a ratio of 1.3 or more, so the per-length intervals of Table 6 are uninformative about gains below 1.9. Neither the pooled ratio nor the equivalence margin was registered.
+**Pooled quantum ratio.** The six per-length ratios of Section 3.5 combine, with inverse-variance weights on the log scale, to 0.86 (95% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). A gain larger than 28% is excluded, a loss larger than 3% is excluded, and no gain is established. A single length of 100 runs per arm can detect a ratio of 1.9 or more with 80% power, and the pooled test a ratio of 1.3 or more, so the per-length intervals of Table 6 are uninformative about gains below 1.9. Neither the pooled ratio nor the equivalence margin was registered. *Withdrawn:* the seeded ratios and medians in this paragraph used pools whose shots were not independent. Section S34 gives the reason and the corrected values.
 
-**Break-even cost per sample.** For the circuit pools the break-even cost of Section 2.3 is $c^{*}=2.2$, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations per sample at $N=27$ to 32. This is 8% of $N$ at 27 and 1% to 3% of $N$ at 28 to 32. At the convention of one evaluation per sample the pool pays at $N=27$ to 29 and fails at 30 to 32 (Table 6). Under the convention of $N$ evaluations per sample, one full-sequence evaluation, it fails at every length by a factor of 12 to 86.
+**Break-even cost per sample.** For the circuit pools the break-even cost of Section 2.3 is $c^{*}=2.2$, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations per sample at $N=27$ to 32. This is 8% of $N$ at 27 and 1% to 3% of $N$ at 28 to 32. At the convention of one evaluation per sample the pool pays at $N=27$ to 29 and fails at 30 to 32 (Table 6). Under the convention of $N$ evaluations per sample, one full-sequence evaluation, it fails at every length by a factor of 12 to 86. These values use the random-start medians of the first 100 runs. With the medians of Section S34 they are 2.0, 1.5, 1.0, 0.78, 0.29 and 0.77, and the factor at $N$ evaluations per sample is 13 to 105.
 
 **Wall-clock cost per evaluation.** The counts above treat every evaluation alike. A timing run (single laptop core, one Numba build, five repeats after warm-up, no tuning; Online Resource 1, Section S22) was also run. It gives about 22, 27 and 33 ns per counted MTS evaluation at $N=30$, 40 and 50, 36, 43 and 49 ns per annealing proposal, and 214, 284 and 371 ns for one full-sequence energy evaluation. An annealing proposal therefore costs about 1.6 MTS evaluations in time, so charging a sample as $40N+1$ evaluations understates its time cost by that factor. A full-sequence energy costs about 10 MTS evaluations, against the $N$ that the per-qubit convention charges. Pricing the annealing seed by time would raise the charged ratio of the pool at $N=42$ from 0.74 to about 1.1, above 1, and would leave it below 1 at $N=44$ (about 0.5); these are point estimates. These figures belong to our code on one machine and say nothing about other implementations or about hardware shots.
 
@@ -803,13 +805,13 @@ Current hardware cannot run the circuit at the lengths of the published study, s
 
 ### S25.4 Limits of the noiseless simulation (long form of Section 3.5)
 
-Section 3.5 has three limits. First, it is an upper bound for this circuit on a device: the simulation has no gate error, and the hardware runs of Section 3.5 lost the signal at $N=6$ on one device and showed none at $N=9$ to 12 on the other. Second, it rests on our reading of the operator of Gomez Cadavid et al. (2026), with one angle chosen on shorter lengths and a fixed term order, so a different reading or angle could move $p$ by a factor we did not measure. Third, the seeded search has 100 runs per arm at each of six lengths, and the random-start medians vary by a factor of 4 across them, so only a large effect could have been resolved. Lengths $N=33$ to 37 were not run.
+Section 3.5 has three limits. First, it is an upper bound for this circuit on a device: the simulation has no gate error, and the hardware runs of Section 3.5 lost the signal at $N=6$ on one device and showed none at $N=9$ to 12 on the other. Second, it rests on our reading of the operator of Gomez Cadavid et al. (2026), with one angle chosen on shorter lengths and a fixed term order, so a different reading or angle could move $p$ by a factor we did not measure. Third, the seeded search covers six lengths, one instance each. Section S34 has 1,000 runs per arm there and the optimum probability at longer lengths.
 
 ### S25.5 Post hoc checks (long form of Section 3.3)
 
-**Pooled quantum ratio.** The six ratios of Section 3.5 combine, with inverse-variance weights on the log scale, to 0.86 (95% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). No gain is established. The pooled test can detect a ratio of 1.3 or more with 80% power, and a single length only 1.9 or more.
+**Pooled quantum ratio.** The six ratios of Section 3.5 combine, with inverse-variance weights on the log scale, to 0.86 (95% interval 0.72 to 1.03; Cochran $Q=5.7$ on 5 degrees of freedom). No gain is established. The pooled test can detect a ratio of 1.3 or more with 80% power, and a single length only 1.9 or more. *Withdrawn:* the seeded ratios and medians in this paragraph used pools whose shots were not independent. Section S34 gives the reason and the corrected values.
 
-**Cost per sample.** The break-even cost of a circuit sample is 2.2, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations at $N=27$ to 32, so at $N$ evaluations per sample the circuit pool fails at every length by a factor of 12 to 86. In a timing run on one laptop core an annealing proposal cost about 1.6 MTS evaluations in time. Pricing the annealing seed by time would raise the pool's charged ratio at $N=42$ from 0.74 to about 1.1 and leave it below 1 at $N=44$ (about 0.5).
+**Cost per sample.** The break-even cost of a circuit sample is 2.2, 1.2, 1.2, 0.91, 0.36 and 0.78 evaluations at $N=27$ to 32 with the medians of the first 100 runs, so at $N$ evaluations per sample the circuit pool fails at every length by a factor of 12 to 86 (13 to 105 with the medians of Section S34). In a timing run on one laptop core an annealing proposal cost about 1.6 MTS evaluations in time. Pricing the annealing seed by time would raise the pool's charged ratio at $N=42$ from 0.74 to about 1.1 and leave it below 1 at $N=44$ (about 0.5).
 
 **The optimum probability and the forecast.** The 95% Clopper-Pearson intervals (Clopper and Pearson 1934) for $p$ are $3.8$ to $9.9\times10^{-6}$ at $N=40$, $3.6$ to $9.5\times10^{-6}$ at 42, $2.6$ to $7.8\times10^{-6}$ at 44 and $0.2$ to $2.9\times10^{-6}$ at 45. The blind forecast of $T_0$ at the odd lengths was about 50 times too low, and simpler alternatives built from neighbouring lengths or from the walk were also too low. We therefore treat ANVIL as a criterion to be evaluated from measured $p$ and $T_0$, and not as a forecast of $T_0$. Further checks on pool size and on tails are in Online Resource 1.
 
@@ -877,7 +879,7 @@ The registered pool, the 100 lowest of $10^5$ annealing samples, costs $4.4\time
 
 The probability that one circuit sample is an exact optimum, computed over all $2^{N}$ states, is 130 to 390 times the uniform value and falls from $3.9\times10^{-6}$ at $N=27$ to $7.3\times10^{-7}$ at $N=32$ (Table 6). The mean energy of a sample is 0.53 to 0.61 standard deviations below the uniform mean. We price a pool from these samples with the most generous charge, one evaluation per shot ($c=1$), and compare $\ln2/p+1+100$ with the random-start median $T_0$. We measured the median at each length in the seeded-search study below. The quantum pool's price is 0.45, 0.80 and 0.81 of $T_0$ at $N=27$ to 29, so the bar is cleared there, and 1.10, 2.76 and 1.28 at $N=30$ to 32, so it is missed. This falsifies, at $N=27$ to 29, the registered hypothesis that the pool fails the bar at every length. The measured median at $N=31$ ($3.0\times10^{5}$) is low for its length, which accounts for the 2.76. Over $N=27$ to 32 the price grows with base 1.47 and the measured medians with base 1.13, against 1.40 for the random start over $N=27$ to 37, and six single-instance lengths cannot separate these. With one evaluation per qubit for each shot ($c=N$) the price is 12 to 86 times $T_0$ at every length. The price is 6.6 to 13 times lower than that of the annealing pool at the same length, which comes from the charge of about 1,000 evaluations per annealing sample against one per shot.
 
-We ran the seeded search at $N=27$ to 32 with 100 runs per arm; lengths 31 and 32 were run after the first four, with the same code, cap and master seed. A quantum run draws 1,000 shots, keeps the 100 lowest-energy distinct ones as the initial population and charges 1,000 evaluations for the draw; the random-start arm uses the same code and cap ($2\times10^{8}$). All 200 runs per length reached the optimum. The charged median of the quantum arm is 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91 times the random start's (geometric mean 0.86). Every interval contains 1 (Table 6, Figure 5b), so the registered hypothesis that the interval lies above 1 is not supported and no gain is resolved either. The pool held an optimum in 0 or 1 of 100 runs at each length, which is why the search has little to use. The random-start medians themselves vary by a factor of 4 across these six lengths (1.9 to $7.5\times10^{5}$), so the comparison has limited resolving power at 100 runs.
+We ran the seeded search at $N=27$ to 32 with 100 runs per arm; lengths 31 and 32 were run after the first four, with the same code, cap and master seed. A quantum run draws 1,000 shots, keeps the 100 lowest-energy distinct ones as the initial population and charges 1,000 evaluations for the draw; the random-start arm uses the same code and cap ($2\times10^{8}$). All 200 runs per length reached the optimum. The charged median of the quantum arm is 0.66, 1.12, 0.68, 1.10, 0.78 and 0.91 times the random start's (geometric mean 0.86). Every interval contains 1 (Table 6, Figure 5b), so the registered hypothesis that the interval lies above 1 is not supported and no gain is resolved either. The pool held an optimum in 0 or 1 of 100 runs at each length, which is why the search has little to use. The random-start medians themselves vary by a factor of 4 across these six lengths (1.9 to $7.5\times10^{5}$), so the comparison has limited resolving power at 100 runs. *Withdrawn:* the seeded ratios and medians in this paragraph used pools whose shots were not independent. Section S34 gives the reason and the corrected values.
 
 Section 3.3 used one random instance per problem and size. To see how much the verdict depends on that instance, we registered a replication before running it (Online Resource 1, Section S20). It uses ten new random 3-regular instances for each problem at $n=110$ and 150. The exact optimum was proven by CP-SAT for all 40. Each instance has 30 replicates of $10^{5}$ annealing samples for $p$, 100 random-start runs, 100 walks and a sized pool of $\lceil\ln2/\hat p\rceil$ samples with the instance's own $\hat p$ and 100 runs (cap $2\times10^{9}$; 13,240 runs in all). All 4,000 random-start and 4,000 pool runs reached the optimum.
 
@@ -887,7 +889,7 @@ A post hoc random-effects summary separates variation between instances from var
 
 The comparison of Section 3.5 sets the circuit pool against the random start, so it cannot say whether the circuit offers anything beyond low energy. We registered a control for that (Online Resource 1, Section S21). For each of the 100 runs at each length from $N=27$ to 32, we took the energies of that run's 1000 circuit shots and drew 1000 classical sequences with exactly the same multiset of energies, from a reservoir of $2\times10^{6}$ uniform and $2\times10^{6}$ annealed sequences. The control pool (arm E) is the 100 lowest distinct of these, charged 1000 like the circuit pool. Energies missing from the reservoir were replaced by the nearest available one, about once per 1000 draws. A second control (arm U) takes the 100 lowest of 1000 uniform sequences. All other settings are those of Section 3.5.
 
-The matching worked: one pool in 100 held an optimum at $N=27$, 30, 31 and 32 and none at 28 and 29, for the circuit and for the energy-matched pools alike, and none of the uniform pools did. Charged medians of the circuit pool against the energy-matched pool give ratios of 0.84, 1.27, 0.66, 1.20, 0.72 and 0.97 at $N=27$ to 32, and every 95% interval contains 1 (0.50 to 1.01 at $N=29$ is the closest). Pooled over the six lengths, the ratio is 0.87 (0.74 to 1.03; Cochran $Q=8.3$ on 5 degrees of freedom). Against the random start, the energy-matched pool gives 0.78 to 1.09 and the uniform best-of-1000 pool 0.72 to 1.42, with every interval containing 1. So the control finds no sign that the circuit's structure helps beyond its energies, and no sign that its energies help the search either. As the power statement of Section 3.3 says, the pooled test cannot exclude a gain below 1.3.
+The matching worked: one pool in 100 held an optimum at $N=27$, 30, 31 and 32 and none at 28 and 29, for the circuit and for the energy-matched pools alike, and none of the uniform pools did. Charged medians of the circuit pool against the energy-matched pool give ratios of 0.84, 1.27, 0.66, 1.20, 0.72 and 0.97 at $N=27$ to 32, and every 95% interval contains 1 (0.50 to 1.01 at $N=29$ is the closest). Pooled over the six lengths, the ratio is 0.87 (0.74 to 1.03; Cochran $Q=8.3$ on 5 degrees of freedom). Against the random start, the energy-matched pool gives 0.78 to 1.09 and the uniform best-of-1000 pool 0.72 to 1.42, with every interval containing 1. So the control finds no sign that the circuit's structure helps beyond its energies, and no sign that its energies help the search either. As the power statement of Section 3.3 says, the pooled test cannot exclude a gain below 1.3. *Withdrawn:* the seeded ratios and medians in this paragraph used pools whose shots were not independent. Section S34 gives the reason and the corrected values.
 
 ### S26.9 Discussion, limitations and use (Sections 4 and 5)
 
@@ -974,7 +976,7 @@ The saved restart runs hold only the first counter. We therefore convert the rat
 
 ## S30 Material moved from the article (third group)
 
-This section keeps the study log, the detailed tables and the figures that were taken out of the article to shorten it. No number was changed. Numbers in square brackets refer to the reference list of the article.
+This section keeps the study log, the detailed tables and the figures that were taken out of the article to shorten it. The numbers on circuit seeds were updated to the corrected runs of Section S34; no other number was changed. Numbers in square brackets refer to the reference list of the article.
 
 **Table S39.** Studies in the article. "Registered" means that the design and the scoring rule were committed before the data were drawn. The last column gives the section of this document with the details, or the section of the article where marked.
 
@@ -993,8 +995,10 @@ This section keeps the study log, the detailed tables and the figures that were 
 | Section 3.4 | Self-avoiding walk | 100 runs per length | Registered; comparison across studies post hoc | S12 |
 | Section 3.4 | Program-search seeder | 100 runs per arm and length | Registered held-out test | S13 |
 | Section 3.5 | Circuit on two processors, $N\le12$ | Device jobs | Registered arm not feasible as designed | S4, S14 |
-| Section 3.5 | Exact simulation, $N=27$ to 32 | 100 runs per arm and length | Registered for 27 to 30; 31 and 32 added later | S19 |
-| Section 3.5 | Energy-matched control | 100 runs per arm and length | Registered | S21 |
+| Section 3.5 | Exact simulation, $N=27$ to 32 | Exact sums | Registered for 27 to 30; 31 and 32 added later | S19 |
+| Section 3.5 | Circuit-seeded search, $N=27$ to 32 | 1,000 runs per arm and length | Registered; replaces a first set of 100 runs | S34 |
+| Section 3.5 | Price per shot at $N=33$, 34 and 35 | Exact sums | Registered before the circuit was simulated there | S34 |
+| Section 3.5 | Energy-matched control | 1,000 runs per arm and length | Registered; replaces a first set of 100 runs | S34 |
 | Section 3.5 | Time per shot | Saved values | Post hoc | S22, S27 |
 | Section 3.6 | Trained generative models | 144 models, 3 transferred models, 3,200 runs | Registered; time per sample post hoc | S33 |
 
@@ -1061,13 +1065,13 @@ This section keeps the study log, the detailed tables and the figures that were 
 
 **Device runs.** The registered quantum arm could not run as designed, because the best of $10^5$ uniform samples was already optimal at $N=20$. One Trotter step on a superconducting processor (Garnet, from IQM Quantum Computers (IQM)) lowered the mean energy against a sign-scrambled control at $N=5$ ($z=10.7$) and showed no signal at $N=6$ to 8. On a second device (IQM Emerald) the encoded and scrambled circuits could not be told apart at $N=9$, 10 and 12.
 
-**Error-corrected devices.** For an error-corrected device these budgets are out of reach at these lengths. Published estimates take about 1 µs for one surface-code cycle and about 170 µs for one Toffoli gate [44, 45], so a single cycle is already 20 to 125 times the whole budget. Amplitude amplification would need about $\pi/(4\sqrt p)$, or 370 to 920, rounds, while the whole random-start search takes 4 to 17 ms, room for about 25 to 100 Toffoli gates in series. This agrees with the general finding that quadratic speedups are unlikely to pay on early fault-tolerant hardware [44, 45, 46].
+**Error-corrected devices.** For an error-corrected device these budgets are out of reach at these lengths. Published estimates take about 1 µs for one surface-code cycle and about 170 µs for one Toffoli gate [44, 45], so a single cycle is already 23 to 154 times the whole budget. Amplitude amplification would need about $\pi/(4\sqrt p)$, or 370 to 920, rounds, while the whole random-start search takes 4 to 17 ms, room for about 25 to 100 Toffoli gates in series. This agrees with the general finding that quadratic speedups are unlikely to pay on early fault-tolerant hardware [44, 45, 46].
 
 **Break-even time with a head start.** A seed might also pay by a real head start, that is, by a failure of A. If a pool of $S$ shots without an optimum shortens an exponential search by a factor $\rho$, the break-even time per shot is
 
 $$\tau_q<\tau_c\left[\rho\,\frac{a\,T_0}{\ln2}+(1-\rho)\,\frac{T_0}{S}\right].$$
 
-With $S=1000$ and the pooled ratio of 0.86 taken at face value, the second term is 0.6 to 2.3 µs. Even a seed that ended the search at once ($\rho=0$) could cost at most 4 to 17 µs per shot, less than the 20 to 80 µs that a recent device study [40] leaves between shots for qubits to relax. These figures concern $N\le32$ and this circuit. At larger $N$ the outcome depends on how fast $p$ falls compared with how fast $T_0$ grows.
+With $S=1000$ and the pooled ratio of 0.98 (Section S34), the second term is 0.10 to 0.32 µs, and at 0.92, the lower end of its 95% interval, 0.37 to 1.2 µs. Even a seed that ended the search at once ($\rho=0$) could cost at most 5 to 16 µs per shot, less than the 20 to 80 µs that a recent device study [40] leaves between shots for qubits to relax. These figures concern $N\le32$ and this circuit. At larger $N$ the outcome depends on how fast $p$ falls compared with how fast $T_0$ grows.
 
 **Published sampling costs.** The solver reading of Section 2.3 also applies to published sampling costs. In noiseless simulation the cost of sampling a LABS optimum grows as $1.46^N$ for depth-12 QAOA [5] and about $1.40^N$ (1.20 to 1.66) for the pruned circuit of Machiraju and Sreekuttan [4], while the base for memetic tabu search is 1.34 to 1.40 in the study of Gomez Cadavid et al. [2] and in our runs. If A and B hold and the cost of one shot grows only polynomially, a sampler whose cost grows faster than the search cannot pay as its seeder at large $N$, however cheap a shot is. The QAOA figure lies above the search, and the interval for the pruned circuit is too wide to decide. These are fits at small $N$ from different studies, so this is a consequence to test. It does not cover QAOA with quantum minimum finding, reported at $1.21^N$ [5].
 
@@ -1215,3 +1219,143 @@ No prediction was made for the comparison with the circuit or for the transferre
 **Runs whose pool held no optimum.** Ratios to the random start for the transformer, the Born machine and the transferred model: $N=27$: 0.90 (0.55 to 1.50), 1.09 (0.49 to 1.75), 0.77 (0.45 to 1.43); $N=28$: 1.01 (0.65 to 1.66), 0.87 (0.62 to 1.32), 0.73 (0.49 to 1.30); $N=29$: 1.15 (0.75 to 1.92), 0.95 (0.60 to 1.38), 0.82 (0.47 to 1.37); $N=30$: 1.17 (0.84 to 1.61), 1.02 (0.70 to 1.51), 1.10 (0.75 to 1.80); $N=31$: 0.92 (0.61 to 1.62), 1.09 (0.72 to 1.78), 1.29 (0.61 to 1.88); $N=32$: 1.04 (0.78 to 1.72), 1.04 (0.73 to 1.71), 1.25 (0.78 to 2.00).
 
 **Cost.** Training took 4.3 hours of GPU time on a shared NVIDIA L4 and the 3,200 searches 9.2 core hours. Two helper processes ran part of the models and searches with the registered code and seeds; where a case ran twice, one result is kept.
+
+## S34 Corrected circuit-seeded runs, and the price per shot at new lengths (P87v)
+
+**What was wrong.** The simulator of Section S19 returned its shots sorted by basis state, and each run was given 1,000 consecutive shots of the saved file. Within one run two shots differed in 0.39 to 0.42 of their sites, against 0.5 for unrelated sequences, and about five sites were the same in all 1,000 shots. The pools of the first runs were therefore not pools of independent shots. This affects the seeded ratios of Section S19 and the energy-matched control of Section S21. It does not affect the optimum probabilities, the prices or the time per shot, which come from exact sums over states, nor the trained models of Section S33, which draw new samples for every run. The error was found on 29 December 2026, before any of the new runs, and the first ratios were withdrawn whatever the new ones would show.
+
+**New runs.** Shots come in random order from the second simulator described below. There are 1,000 runs per arm and length for the circuit pool (Q), the random start (R), the energy-matched pool (E) and the 100 lowest of 1,000 uniform sequences (U), with the search code, the charge of 1,000 evaluations and the cap unchanged and new random seeds for Q and R. Every run reached the optimum.
+
+**Table S51.** Medians of the charged total (evaluations), ratios with 95% bootstrap intervals, and the number of pools, of 1,000, that held an optimum in arms Q and E.
+
+| $N$ | Q | R | E | U | Q/R | Q/E | E/R | U/R | Held, Q and E |
+|---|---|---|---|---|---|---|---|---|---|
+| 27 | $4.02\times10^{5}$ | $3.59\times10^{5}$ | $3.68\times10^{5}$ | $3.48\times10^{5}$ | 1.12 (0.98 to 1.26) | 1.09 (0.97 to 1.24) | 1.02 (0.89 to 1.16) | 0.97 (0.85 to 1.08) | 1, 1 |
+| 28 | $2.16\times10^{5}$ | $2.20\times10^{5}$ | $2.12\times10^{5}$ | $2.26\times10^{5}$ | 0.98 (0.85 to 1.13) | 1.02 (0.87 to 1.17) | 0.96 (0.88 to 1.08) | 1.02 (0.91 to 1.14) | 6, 6 |
+| 29 | $2.97\times10^{5}$ | $3.25\times10^{5}$ | $3.21\times10^{5}$ | $3.17\times10^{5}$ | 0.91 (0.80 to 1.03) | 0.93 (0.81 to 1.07) | 0.99 (0.86 to 1.11) | 0.97 (0.86 to 1.11) | 0, 0 |
+| 30 | $2.38\times10^{5}$ | $2.42\times10^{5}$ | $2.28\times10^{5}$ | $2.45\times10^{5}$ | 0.98 (0.83 to 1.13) | 1.04 (0.90 to 1.19) | 0.94 (0.81 to 1.06) | 1.01 (0.86 to 1.14) | 0, 0 |
+| 31 | $2.20\times10^{5}$ | $2.46\times10^{5}$ | $2.52\times10^{5}$ | $2.51\times10^{5}$ | 0.90 (0.78 to 1.03) | 0.87 (0.79 to 1.01) | 1.03 (0.88 to 1.14) | 1.02 (0.89 to 1.14) | 1, 1 |
+| 32 | $7.41\times10^{5}$ | $7.33\times10^{5}$ | $7.25\times10^{5}$ | $7.20\times10^{5}$ | 1.01 (0.88 to 1.14) | 1.02 (0.90 to 1.16) | 0.99 (0.86 to 1.11) | 0.98 (0.85 to 1.16) | 1, 1 |
+
+**Table S52.** Ratios pooled over the six lengths (geometric mean, bootstrap over runs). The last column applies the registered rule: equivalent if the 90% interval lies within 0.80 to 1.25.
+
+| Comparison | Pooled ratio | 90% interval | 95% interval | Equivalent |
+|---|---|---|---|---|
+| Circuit / random start | 0.980 | 0.931 to 1.025 | 0.924 to 1.033 | yes |
+| Circuit / energy-matched | 0.992 | 0.951 to 1.041 | 0.944 to 1.050 | yes |
+| Energy-matched / random start | 0.988 | 0.938 to 1.025 | 0.931 to 1.034 | yes |
+| Uniform best 100 of 1,000 / random start | 0.996 | 0.947 to 1.038 | 0.939 to 1.047 | yes |
+| Circuit without an optimum in the pool / random start | 0.984 | 0.934 to 1.025 | 0.926 to 1.036 | yes |
+
+**The margin.** The margin of 0.80 to 1.25 was fixed before these runs but after the faulty ratios had been seen. The 90% interval of the main comparison would also pass a margin of 10% either way (0.90 to 1.11), which was not set in advance.
+
+**Second simulator.** The circuit commutes with two bit-flip symmetries, so the state can be stored on a quarter of the basis states; amplitudes are held in single precision. At $N=27$ to 32 the optimum probability agrees with that of Section S19 to about $4\times10^{-6}$ relatively, with the same number of optimal sequences and the same mean-energy gain. The state takes about 17 GB at $N=34$ and 34 GB at $N=35$, and would take 69 and 137 GB at 36 and 37.
+
+**Price registered in advance.** Before any run at $N\ge33$ we fitted $\log p$ against $N$ on $N=27$ to 32 only, where $p$ falls by a factor of 1.47 per site, and stored the prediction with its hash. The price is $p/\mu$, with $1/\mu$ the mean cost of the random start restarted every $10^7$ evaluations. That cost had been measured before (Section S31, 100 runs per length), so the prediction is a prediction of $p$. Intervals are 95% prediction intervals of the fit widened by the sampling error of the mean cost.
+
+**Table S53.** Predicted and measured highest price per shot, in evaluations, for a source without a head start.
+
+| $N$ | Mean restarted cost | $p$ predicted | $p$ measured | $p/p_U$ | Price predicted (95% interval) | Price measured |
+|---|---|---|---|---|---|---|
+| 33 | $2.73\times10^{6}$ | $5.04\times10^{-7}$ | $5.69\times10^{-7}$ | 611 | 1.38 (0.44 to 4.3) | 1.55 |
+| 34 | $4.18\times10^{6}$ | $3.43\times10^{-7}$ | $3.35\times10^{-7}$ | 720 | 1.43 (0.41 to 5.1) | 1.40 |
+| 35 | $6.51\times10^{6}$ | $2.33\times10^{-7}$ | $2.25\times10^{-7}$ | 965 | 1.52 (0.37 to 6.2) | 1.46 |
+| 36 | $5.51\times10^{6}$ | $1.59\times10^{-7}$ | not run |  | 0.88 (0.18 to 4.2) |  |
+| 37 | $6.57\times10^{6}$ | $1.08\times10^{-7}$ | not run |  | 0.71 (0.13 to 4.0) |  |
+
+All three lengths run lie inside the interval, and the geometric mean of measured over predicted is 1.02. The intervals span a factor of about 10 at $N=33$ and 30 at $N=37$, so this is a weak test of the size and a fair one of the trend. A second statement, registered earlier the same day and before the measured costs were looked up, said that $p$ stays above 100 times the uniform value and that at one evaluation per shot the pool costs more than the random start at every $N$ from 33 to 37. Its first half holds at the lengths run and its second half does not.
+
+Code: `experiments/p87v/qsym.py`, `score_equiv.py`, `predict_price.py`; results: `results/p87v/`; registration and log: `docs/phases/p87v-learned-seed-price.md`.
+
+## S35 Annealed pools on random instances and a learned stopping rule (P87v)
+
+This section gives the design, the checks and the full results behind Section 3.7 and Table 7 of the paper. The design, the sizes and three gates were registered on 29 December 2026, before any pilot run (repository file `docs/phases/p87v-learned-seed-price.md`, with a dated log of every later change).
+
+**Instances.** Three families of random instances: the $\pm1$ Sherrington-Kirkpatrick spin glass (SK), maximum 3-satisfiability at 4.27 clauses per variable (Max-3-SAT) and a sparse 4-spin glass with $3n$ random terms. Two sizes per family were chosen on separate instances, as those whose median best-restart cost lay nearest to $10^6$ and $5\times10^6$ evaluations. Each size has 40 instances. The target of an instance is the lowest energy seen in any of its runs. It is a best-known value and not a proven optimum, and an instance is used only if at least three runs reach it; no instance was dropped.
+
+**Runs.** The memetic tabu search of the paper, with 200 runs from a random pool (R), 100 from a pool of 100 annealing samples of 10 sweeps (A1, the cheap pool) and 60 from the 100 lowest distinct of 1,000 samples of 40 sweeps (A2, the strong pool), each to $3\times10^{7}$ evaluations. Every block pays for its own pool. The population was read at 26 cost marks: 12 features of the state (elapsed cost, best and mean energy, spread of energies and of sequences, time since the last improvement, recent gains and the quality of recent offspring), with each reading charged at 100 evaluations.
+
+**Learned rule.** Going backwards from the last mark, gradient-boosted trees estimate the value of continuing, the probability of success minus a price times the expected further cost, and the run stops where it is not positive. The price multiplier is chosen in three inner folds. The baseline is the fixed cutoff with the lowest mean log cost on the training instances, tuned for each arm, and the comparison is best arm against best arm. Scores are on instances left out in five folds split by instance; intervals are bootstrap intervals of the geometric mean over instances.
+
+**Gates.** (1) The held-out AUC for success before the next mark is higher with the state than with elapsed cost and size alone. (2) The learned rule costs at most 0.80 times the tuned cutoff, interval below 1, in at least two families. (3) For pools without the target, the success rate per evaluation over that of the random pool ($\rho$) has an interval above 1 in at least one family. If gate 2 failed, the learned rule was to be reported as a limit and no larger network trained for it.
+
+**Check on synthetic data.** Before any pilot output was read, the analysis was run on synthetic logs with a known answer (Table S54). The first version failed this check and was corrected (dated in the log); the second passed. Where nothing can be learned, the learned rule still scores 0.92 to 0.96 of the tuned cutoff, so the scores slightly favour it. A gain under 10% would therefore not have been claimed, and the failure of gate 2 on the real data is not caused by this bias.
+
+**Table S54.** Synthetic check (40 synthetic instances each). Learned over tuned cutoff, best arm, and $\rho$ of the cheap pool, with 95% intervals.
+
+| Synthetic case | True answer | Learned / tuned cutoff | $\rho$, cheap pool |
+|---|---|---|---|
+| Nothing to learn | ratio 1, $\rho=1$ | 0.92 (0.84 to 1.00) | 0.98 (0.93 to 1.03) |
+| State shows hopeless runs | ratio below 1, $\rho=1$ | 0.36 (0.30 to 0.42) | 0.99 (0.85 to 1.18) |
+| Head start | ratio 1, $\rho=2$ | 0.98 (0.93 to 1.04) | 2.02 (1.94 to 2.11) |
+
+**Results.** Table S55 gives the gates and Table S56 the costs, worth and price for each size. Gate 1 passes at every size, by 0.01 to 0.03 in AUC. Gate 2 fails at every size. Gate 3 passes in all three families for both pools; for the cheap pool the 4-spin glass passes at $n=60$ only.
+
+**Table S55.** Gates per size (40 instances each, 95% intervals over instances).
+
+| Family | $n$ | AUC, state | AUC, clock | Learned / tuned cutoff | $\rho$, cheap pool | $\rho$, strong pool |
+|---|---|---|---|---|---|---|
+| Max-3-SAT | 175 | 0.808 | 0.798 | 1.02 (1.00 to 1.03) | 1.74 (1.59 to 1.89) | 6.14 (4.72 to 8.40) |
+| Max-3-SAT | 200 | 0.838 | 0.828 | 1.01 (0.99 to 1.03) | 1.60 (1.47 to 1.74) | 4.75 (3.82 to 6.08) |
+| SK | 300 | 0.884 | 0.853 | 1.00 (1.00 to 1.01) | 1.47 (1.40 to 1.55) | 7.82 (6.90 to 8.87) |
+| SK | 400 | 0.906 | 0.894 | 1.01 (1.00 to 1.02) | 1.24 (1.19 to 1.29) | 5.17 (4.73 to 5.67) |
+| 4-spin | 60 | 0.644 | 0.623 | 0.94 (0.79 to 1.10) | 1.33 (1.12 to 1.61) | 3.21 (2.43 to 4.53) |
+| 4-spin | 70 | 0.640 | 0.626 | 0.95 (0.81 to 1.11) | 1.04 (0.91 to 1.18) | 2.84 (2.24 to 3.59) |
+
+**Worth and price (defined after the pilot data were seen).** The worth of a pool is $q-\mu^{*}k$ and its price $\mu^{*}$ times the cost of drawing it, both in units of one restarted search (Section 3.7 of the paper). A pool lowers the expected cost exactly when its worth exceeds its price. "Pays in" counts the instances where it does.
+
+**Table S56.** Costs with the seed charged, over the random start at its tuned cutoff, and worth and price (95% intervals over instances).
+
+| Family | $n$ | Pool | Cost / random start | Worth | Price | Pays in | Target in pool |
+|---|---|---|---|---|---|---|---|
+| Max-3-SAT | 175 | cheap | 0.65 (0.61 to 0.70) | 0.35 (0.29 to 0.41) | 0.05 (0.04 to 0.06) | 38 of 40 | 0.03% |
+| Max-3-SAT | 175 | strong | 1.18 (0.93 to 1.53) | 0.89 (0.82 to 0.94) | 1.91 (1.51 to 2.34) | 11 of 40 | 59.75% |
+| Max-3-SAT | 200 | cheap | 0.68 (0.63 to 0.74) | 0.29 (0.23 to 0.35) | 0.03 (0.02 to 0.03) | 39 of 40 | 0.00% |
+| Max-3-SAT | 200 | strong | 0.88 (0.73 to 1.07) | 0.80 (0.72 to 0.87) | 1.09 (0.85 to 1.36) | 18 of 40 | 37.62% |
+| SK | 300 | cheap | 0.74 (0.71 to 0.76) | 0.29 (0.26 to 0.33) | 0.05 (0.04 to 0.07) | 40 of 40 | 0.00% |
+| SK | 300 | strong | 1.70 (1.51 to 1.94) | 0.88 (0.85 to 0.90) | 2.11 (1.66 to 2.68) | 2 of 40 | 11.54% |
+| SK | 400 | cheap | 0.84 (0.80 to 0.88) | 0.13 (0.10 to 0.16) | 0.01 (0.01 to 0.02) | 36 of 40 | 0.00% |
+| SK | 400 | strong | 0.71 (0.66 to 0.78) | 0.75 (0.71 to 0.79) | 0.54 (0.46 to 0.63) | 36 of 40 | 0.29% |
+| 4-spin | 60 | cheap | 0.84 (0.65 to 1.07) | 0.02 (-0.02 to 0.05) | 0.02 (0.02 to 0.03) | 15 of 40 | 0.43% |
+| 4-spin | 60 | strong | 1.16 (0.91 to 1.45) | 0.50 (0.41 to 0.59) | 0.89 (0.71 to 1.10) | 7 of 40 | 39.58% |
+| 4-spin | 70 | cheap | 1.15 (0.93 to 1.42) | 0.00 (-0.01 to 0.01) | 0.01 (0.00 to 0.01) | 20 of 40 | 0.22% |
+| 4-spin | 70 | strong | 1.17 (0.98 to 1.39) | 0.20 (0.15 to 0.25) | 0.26 (0.18 to 0.35) | 18 of 40 | 14.29% |
+
+**A prediction for the largest size.** The SK size $n=400$ was scored last. Before it was read we predicted from $n=300$ that the cheap pool would pay (cost ratio below 1), that the strong pool would not, and that the learned rule would cost 0.95 to 1.05 times the tuned cutoff. The first and third parts hold. The second fails: the strong pool costs 0.71 (0.66 to 0.78) of the random start at $n=400$, against 1.70 (1.51 to 1.94) at $n=300$.
+
+
+**Price curve (registered).** The design, the frozen cutoffs (sha256 of the cutoff file beginning 2cd5d618fe71) and four checks were registered before any of its runs and before the $n=400$ spin glass was scored. New instances 40 to 79 of the spin glass ($n=300$), of satisfiability ($n=200$) and of the 4-spin glass ($n=70$) were searched from the random start and from pools of 100 annealing samples of 1, 3, 10, 30, 100 and 300 sweeps, with 100 runs per arm and instance and a cap of $3\times10^{7}$. Every cutoff was taken from the pilot, so nothing was tuned on the new runs. The scoring script was committed before any output was read; where the wording of a check allowed two readings it takes the stricter one.
+
+- C1, the 10-sweep pool costs less than the random start on the spin glass and on satisfiability, with the target in under 1% of runs: **holds**.
+- C2, the cost is lowest at neither end of the sweep range on both: **holds** (lowest at 100 sweeps on both).
+- C3, the worth rises from 1 to 100 sweeps on both, and the 300-sweep pool on the spin glass costs more than the random start: **holds** (the rise is monotone; at 300 sweeps the interval also lies above 1).
+- C4, the worth of the 10-sweep pool agrees with the pilot (the two intervals overlap) in all three families: **holds**.
+
+On the 4-spin glass the random start reached the target within its frozen cutoff of $3.4\times10^{5}$ evaluations in only 29 of 40 instances. Worth and price are defined only where it did, and the cost ratios below 1 there come from the instances where the random start found nothing within its cutoff; we do not read them as a gain.
+
+**Table S57.** Price curve (40 new instances per problem; 95% intervals over instances). Cost is the expected cost with the seed charged over that of the random start. Worth and price are in units of one restarted search; a pool pays on an instance when its worth exceeds its price. "Held" is the share of runs whose pool contained the target.
+
+| Problem and size | Sweeps | Cost over random start | Worth | Price | Held | Pays in |
+|---|---|---|---|---|---|---|
+| SK, 300 | 1 | 1.00 (0.96 to 1.05) | 0.00 (-0.03 to 0.03) | 0.005 (0.004 to 0.005) | 0.00% | 20 of 40 |
+| SK, 300 | 3 | 0.95 (0.91 to 1.00) | 0.06 (0.02 to 0.10) | 0.014 (0.011 to 0.016) | 0.00% | 27 of 40 |
+| SK, 300 | 10 | 0.79 (0.76 to 0.82) | 0.24 (0.20 to 0.27) | 0.045 (0.038 to 0.053) | 0.00% | 39 of 40 |
+| SK, 300 | 30 | 0.66 (0.64 to 0.69) | 0.45 (0.41 to 0.50) | 0.135 (0.113 to 0.158) | 0.15% | 40 of 40 |
+| SK, 300 | 100 | 0.66 (0.61 to 0.70) | 0.75 (0.70 to 0.79) | 0.451 (0.378 to 0.529) | 13.25% | 37 of 40 |
+| SK, 300 | 300 | 1.16 (1.03 to 1.32) | 0.90 (0.87 to 0.93) | 1.352 (1.134 to 1.588) | 44.67% | 14 of 40 |
+| Max-3-SAT, 200 | 1 | 0.92 (0.87 to 0.98) | 0.05 (0.02 to 0.07) | 0.003 (0.002 to 0.003) | 0.00% | 29 of 40 |
+| Max-3-SAT, 200 | 3 | 0.88 (0.82 to 0.95) | 0.14 (0.10 to 0.17) | 0.008 (0.007 to 0.010) | 0.00% | 34 of 40 |
+| Max-3-SAT, 200 | 10 | 0.72 (0.66 to 0.79) | 0.28 (0.23 to 0.34) | 0.028 (0.023 to 0.033) | 0.00% | 37 of 40 |
+| Max-3-SAT, 200 | 30 | 0.55 (0.49 to 0.62) | 0.50 (0.43 to 0.57) | 0.084 (0.069 to 0.099) | 2.45% | 36 of 40 |
+| Max-3-SAT, 200 | 100 | 0.46 (0.41 to 0.52) | 0.78 (0.69 to 0.85) | 0.279 (0.230 to 0.331) | 44.42% | 40 of 40 |
+| Max-3-SAT, 200 | 300 | 0.77 (0.67 to 0.90) | 0.89 (0.81 to 0.96) | 0.838 (0.688 to 0.994) | 82.52% | 26 of 40 |
+| 4-spin, 70 | 1 | 0.76 (0.53 to 1.05) | 0.00 (-0.02 to 0.02) | 0.001 (0.000 to 0.001) | 0.00% | 13 of 29 |
+| 4-spin, 70 | 3 | 0.74 (0.52 to 1.02) | 0.00 (-0.02 to 0.02) | 0.002 (0.001 to 0.002) | 0.00% | 13 of 29 |
+| 4-spin, 70 | 10 | 0.73 (0.53 to 0.96) | 0.01 (0.00 to 0.03) | 0.006 (0.005 to 0.008) | 0.07% | 17 of 29 |
+| 4-spin, 70 | 30 | 0.82 (0.61 to 1.03) | 0.02 (0.00 to 0.04) | 0.018 (0.014 to 0.023) | 0.73% | 13 of 29 |
+| 4-spin, 70 | 100 | 0.72 (0.52 to 0.95) | 0.06 (0.04 to 0.09) | 0.061 (0.048 to 0.075) | 4.47% | 14 of 29 |
+| 4-spin, 70 | 300 | 0.83 (0.60 to 1.06) | 0.16 (0.13 to 0.20) | 0.183 (0.146 to 0.226) | 12.53% | 13 of 29 |
+
+The figures are in `results/p87v/price_curve.json` and `price_curve_scores.json`, and the code in `experiments/p87v/price_fit.py`, `fig_price.py` and `score_curve.py`.
+
+**Code and data.** `experiments/p87v/` (pilot_log.py, pilot_fit.py, price_fit.py, fit_check.py) and `results/p87v/` (fit_*.json, price_pilot_*.json, fit_check.txt) in the code repository.

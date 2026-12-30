@@ -1,0 +1,3 @@
+# Seeded-search ratios in this folder are superseded
+
+In versions up to 1.8.0 the circuit-seeded searches and the energy-matched control gave each run 1,000 shots that were consecutive in a sorted file, so the shots of one run were not independent draws. The seeded and matched ratios stored here come from those runs. They were repeated with shots in random order and 1,000 runs per arm; the repeated runs are in `results/p87v/runs/` (`qr_N.csv` seeded, `eu_N.csv` energy-matched) and their scores in `results/p87v/equiv.json`. Optimum probabilities, prices and times per shot in this folder do not use the faulty files and are unchanged.
